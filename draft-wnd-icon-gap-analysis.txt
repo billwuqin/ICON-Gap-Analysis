@@ -406,10 +406,19 @@ Table of Contents
    understand the status of relevant operations and their potential
    impact on network state.
 
-   Fourth, feedback on intervention results needs to be clarified.  The
-   Supervisory System may need to know whether an intervention
-   instruction has been received and applied, and what operational
-   status resulted from the intervention.
+   Fourth, feedback on intervention execution needs to accommodate
+   asynchronous, bounded-latency operation rather than assuming
+   synchronous real-time control.  The Supervisory System must be able
+   to distinguish acknowledging receipt of an intervention request from
+   confirming whether and how it took effect given the agent's current
+   execution context—including completed, partial, failed, superseded,
+   or unknown outcomes.  Furthermore, because an agent's workflow may
+   span heterogeneous execution components (such as orchestration
+   frameworks, sandboxes, tool interfaces, and delegated sub-agents)
+   with different lifecycles, intervention feedback must clarify the
+   target, execution scope, and enforcement guarantees established by
+   the response so the supervisor knows whether downstream operations
+   remain active.
 
    Finally, simply interrupting an agent may not be sufficient when its
    previous operations have already affected network state.  In such
