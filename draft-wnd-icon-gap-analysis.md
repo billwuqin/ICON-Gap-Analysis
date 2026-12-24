@@ -24,40 +24,24 @@ author:
     email: "TODO - Email Address"
 
 normative:
-  RFC2119:
-  RFC8174:
 
 informative:
-  I-D.wnd-opsawg-icon-ps:
-    title: "Problem Statement for Observability, Intervention and Control (I&C) in Multi-Agent Autonomous Networks"
-    author:
-      - ins: Q. Wu
-      - ins: D. Ceccarelli
-      - ins: Z. Li
-      - ins: L. M. Contreras
-      - ins: D. King
-    date: "2026"
-    seriesinfo:
-      Internet-Draft: draft-wnd-opsawg-icon-ps-01
+
   OTel:
     title: "OpenTelemetry"
     target: "https://opentelemetry.io/"
+  
   AAIF-O-T:
     title: "Observability & Traceability Working Group Charter"
     target: "https://github.com/aaif/wg-observability-and-traceability/blob/main/charter/CHARTER.md"
+  
   OWASP-AOS:
     title: "Agent Observability Standard"
     target: "https://aos.owasp.org/aos/"
+  
   OWASP-ACS:
     title: "Agent Control Standard (ACS)"
     target: "https://genai.owasp.org/resource/agent-control-standard-acs/"
-  I-D.kuehlewind-audit-architecture:
-    title: "An Architecture for Auditing Agent Delegation and Interactions"
-    author:
-      - ins: M. Kuehlewind
-      - ins: H. Birkholz
-    seriesinfo:
-      Internet-Draft: Work in Progress
 
 ...
 
@@ -85,9 +69,9 @@ This document analyzes the gaps between existing approaches and the requirements
 
 # Conventions and Definitions
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals.
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 {{!RFC2119}} {{!RFC8174}} when, and only when, they appear in all capitals.
 
-This document uses the following terms as defined in the ICON Problem Statement [I-D.wnd-opsawg-icon-ps] and does not redefine them:
+This document uses the following terms as defined in the ICON Problem Statement {{?I-D.wnd-opsawg-icon-ps}} and does not redefine them:
 
 - **Autonomous Agent**
 - **Observability**
