@@ -77,12 +77,15 @@ This document uses the following terms as defined in the ICON Problem Statement 
 - **Observability**
 - **Control**
 - **Intervention**
+- **Accountability**
+- **Attribution**
+- **Agent Drift**
 
 This document defines the following additional terms in the context of autonomous network operations:
 
 **Network Operations Agent:** An Autonomous Agent operating in network operations scenarios. It can analyze network conditions, make decisions, and invoke network management or control capabilities to perform relevant operations. Its operations may affect network resources, device configurations, or network services.
 
-**Supervisory System:** A system responsible for supervising the runtime behavior of Network Operations Agents. It includes relevant supervisory functions and human operators. The Supervisory System can obtain agent runtime information and apply control policies or initiate interventions based on predefined policies or decisions made by human operators.
+**Supervisory System:** A logical system responsible for governing the runtime behavior of Network Operations Agents, corresponding to the Agent Supervisory Plane together with Human Oversight roles as defined in the ICON architecture. It receives runtime observability data from the Agent Enforcement Plane (where the agent runtime, mediating gateways, and tool interfaces reside) and issues dynamic policy constraints or runtime intervention commands based on automated policies or human operator decisions.
 
 **Observability Information:** Information generated or collected during the operation of a Network Operations Agent and provided to the Supervisory System. It may include agent status, operational context, operation events, execution progress, anomaly information, and operation results.
 
