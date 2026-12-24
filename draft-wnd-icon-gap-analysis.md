@@ -30,15 +30,15 @@ informative:
   OTel:
     title: "OpenTelemetry"
     target: "https://opentelemetry.io/"
-  
+
   AAIF-O-T:
     title: "Observability & Traceability Working Group Charter"
     target: "https://github.com/aaif/wg-observability-and-traceability/blob/main/charter/CHARTER.md"
-  
+
   OWASP-AOS:
     title: "Agent Observability Standard"
     target: "https://aos.owasp.org/aos/"
-  
+
   OWASP-ACS:
     title: "Agent Control Standard (ACS)"
     target: "https://genai.owasp.org/resource/agent-control-standard-acs/"
