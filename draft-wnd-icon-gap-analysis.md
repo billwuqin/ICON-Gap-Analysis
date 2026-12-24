@@ -19,6 +19,10 @@ keyword:
 
 author:
   -
+    fullname: Cheng Zhou
+    organization: China Mobile
+    email: zhouchengyjy@chinamobile.com
+  -
     fullname: "TODO - Author Name"
     organization: "TODO - Organization"
     email: "TODO - Email Address"
