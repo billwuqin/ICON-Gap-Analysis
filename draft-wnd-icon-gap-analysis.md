@@ -193,9 +193,7 @@ For Network Operations Agents, identity and authorization information is relevan
 
 First, the relationship between agent identity and individual network operations needs to be made explicit. The Supervisory System may need to identify which agent initiated a particular operation, especially when multiple agents or external execution components are involved.
 
-Second, the authorization associated with an operation needs to be traceable. Knowing the identity of an agent alone may not be sufficient to determine whether a particular operation was performed under the applicable authorization. The authorization context associated with the operation may also need to be available to the Supervisory System.
-
-It may also need to associate each operation with the identity of the agent that initiated it and the authorization under which the operation was performed.
+Second, the authorization context and granular decision outcomes associated with an operation need to be traceable. Existing identity and policy systems typically treat access decisions as binary verdicts (permit or deny) at the point of execution, without natively conveying intermediate states—such as holding a high-risk network operation pending explicit human-in-the-loop approval—or preserving the ordered record of individual policy checks evaluated (including whether each check was attempted, its result, and any human approval outcome) so the Supervisory System can trace a network change back to its exact authorization chain.
 
 Third, delegated operations introduce additional complexity. When an agent invokes another agent or an external capability to perform an operation, the relationship between the initiating agent, the delegated entity, and the authorization under which the operation is performed may need to be represented consistently.
 
