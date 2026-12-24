@@ -143,6 +143,26 @@ Third, the information required to support such supervision needs to be clarifie
 
 Therefore, further clarification is needed on the observability information and interaction requirements associated with Agent Drift Analysis in network operations scenarios, particularly the association between behavioral deviations, network operational context, and subsequent supervisory actions.
 
+
+## Gap in Quality gates
+
+Three limitations characterize current implementation of quality gate.
+
+- Implementation dependency on framework primitives. Quality gate behavior is entirely developer-constructed from
+  framework-specific primitives. There is no standard quality gate interface, no standard evaluation schema, no standard
+  routing decision vocabulary, and no standard AUDIT record format. A quality gate implemented in LangGraph is architecturally
+  incompatible with one implemented in CrewAI or AutoGen. They cannot be governed, observed, or audited through common
+  infrastructure.
+
+- Absence of external observability: Quality gate evaluations remain internal to the agent workflow. No current framework
+  exposes standardized observable events showing which evaluation dimension was assessed (performance drift vs. failure/safety
+  violation), what criteria or score applied, or why a specific routing or hold decision occurred.
+
+- No central intervention and control. Quality gate outcomes particularly human review and/or rejection decisions
+  are not connected to a central control infrastructure. A gate that routes to human review pauses execution within the agent
+  framework, but that pause is not expressed as a standardized intervention signal that a central control authority can monitor,
+  escalate, or resolve. The gate operates in isolation from the broader management and control stack.
+
 ## Gap in the Existing Intervention Approaches
 
 Existing approaches to agent intervention provide mechanisms for interrupting or modifying agent behavior when certain conditions are met. Depending on the implementation, intervention may include stopping an agent's operation, interrupting an ongoing interaction, or preventing further actions.
