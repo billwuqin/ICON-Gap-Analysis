@@ -79,10 +79,11 @@ Table of Contents
      3.1.  Gap in OpenTelemetry for Agent Observability
      3.2.  Gap in AI Guardrails
      3.3.  Gap in Agent Drift Analysis
-     3.4.  Gap in the Existing Intervention Approaches
-     3.5.  Gap in the Existing Identity and Access Management
+     3.4.  Gap in Quality gates
+     3.5.  Gap in the Existing Intervention Approaches
+     3.6.  Gap in the Existing Identity and Access Management
            Approaches
-     3.6.  Gap in the AUDIT Architecture Approach
+     3.7.  Gap in the AUDIT Architecture Approach
    4.  Standardization Considerations
      4.1.  Observability for Network Operations Agents
      4.2.  Control for Network Operations Agents
@@ -339,7 +340,37 @@ Table of Contents
    association between behavioral deviations, network operational
    context, and subsequent supervisory actions.
 
-3.4.  Gap in the Existing Intervention Approaches
+3.4.  Gap in Quality gates
+
+   Three limitations characterize current implementation of quality
+   gate.
+
+   *  Implementation dependency on framework primitives.  Quality gate
+      behavior is entirely developer-constructed from framework-specific
+      primitives.  There is no standard quality gate interface, no
+      standard evaluation schema, no standard routing decision
+      vocabulary, and no standard AUDIT record format.  A quality gate
+      implemented in LangGraph is architecturally incompatible with one
+      implemented in CrewAI or AutoGen.  They cannot be governed,
+      observed, or audited through common infrastructure.
+
+   *  Absence of external observability: Quality gate evaluations remain
+      internal to the agent workflow.  No current framework exposes
+      standardized observable events showing which evaluation dimension
+      was assessed (performance drift vs. failure/safety violation),
+      what criteria or score applied, or why a specific routing or hold
+      decision occurred.
+
+   *  No central intervention and control.  Quality gate outcomes
+      particularly human review and/or rejection decisions are not
+      connected to a central control infrastructure.  A gate that routes
+      to human review pauses execution within the agent framework, but
+      that pause is not expressed as a standardized intervention signal
+      that a central control authority can monitor, escalate, or
+      resolve.  The gate operates in isolation from the broader
+      management and control stack.
+
+3.5.  Gap in the Existing Intervention Approaches
 
    Existing approaches to agent intervention provide mechanisms for
    interrupting or modifying agent behavior when certain conditions are
@@ -392,7 +423,7 @@ Table of Contents
    for Network Operations Agents, including coordination with relevant
    network recovery capabilities where necessary.
 
-3.5.  Gap in the Existing Identity and Access Management Approaches
+3.6.  Gap in the Existing Identity and Access Management Approaches
 
    Identity and Access Management mechanisms provide functions for
    identifying agents and other entities, managing permissions, and
@@ -440,7 +471,7 @@ Table of Contents
    and made available to the Supervisory System, while reusing existing
    identity and access management mechanisms where applicable.
 
-3.6.  Gap in the AUDIT Architecture Approach
+3.7.  Gap in the AUDIT Architecture Approach
 
    The AUDIT architecture addresses agent delegation and interaction
    traceability.  It provides a basis for recording and verifying
