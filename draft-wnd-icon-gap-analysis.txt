@@ -4,8 +4,8 @@
 
 Network Working Group                                       T. - A. Name
 Internet-Draft                                       TODO - Organization
-Intended status: Informational                          22 December 2026
-Expires: 25 June 2027
+Intended status: Informational                          24 December 2026
+Expires: 27 June 2027
 
 
   Gap Analysis of Observability, Control, and Intervention for Network
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 25 June 2027.
+   This Internet-Draft will expire on 27 June 2027.
 
 Copyright Notice
 
@@ -143,7 +143,7 @@ Table of Contents
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
    "OPTIONAL" in this document are to be interpreted as described in BCP
-   14 RFC2119 [RFC8174] when, and only when, they appear in all
+   14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals.
 
    This document uses the following terms as defined in the ICON Problem
@@ -722,19 +722,14 @@ Table of Contents
               n.d., <https://github.com/aaif/wg-observability-and-
               traceability/blob/main/charter/CHARTER.md>.
 
-   [I-D.kuehlewind-audit-architecture]
-              Kuehlewind, M. and H. Birkholz, "An Architecture for
-              Auditing Agent Delegation and Interactions", Work in
-              Progress, Internet-Draft, Work in Progress, n.d.,
-              <https://datatracker.ietf.org/doc/html/Work in Progress>.
-
    [I-D.wnd-opsawg-icon-ps]
               Wu, Q., Ceccarelli, D., Li, Z., Contreras, L. M., and D.
-              King, "Problem Statement for Observability, Intervention
-              and Control (I&C) in Multi-Agent Autonomous Networks",
-              Work in Progress, Internet-Draft, draft-wnd-opsawg-icon-
-              ps-01, 2026, <https://datatracker.ietf.org/doc/html/draft-
-              wnd-opsawg-icon-ps-01>.
+              King, "Problem Statement for Autonomous Agent
+              Observability, Intervention and Control (I&C) in Multi-
+              Agent Autonomous Networks", Work in Progress, Internet-
+              Draft, draft-wnd-opsawg-icon-ps-02, 16 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-
+              icon-ps-02>.
 
    [OTel]     "OpenTelemetry", n.d., <https://opentelemetry.io/>.
 
