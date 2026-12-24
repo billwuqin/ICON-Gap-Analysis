@@ -107,7 +107,9 @@ Second, the association between agent behavior and network operation results nee
 
 Third, the collection of telemetry information does not itself provide runtime supervision or behavior control. Although telemetry can expose agent activities and related events, additional mechanisms are needed to evaluate the observed behavior against applicable operation boundaries and to support subsequent control or intervention.
 
-Finally, the information needed by the Supervisory System to understand operation outcomes and abnormal conditions requires further clarification. In particular, operation progress, execution status, anomalies, and final results may need to be represented and associated consistently.
+Fourth, the information needed by the Supervisory System to understand operation outcomes and abnormal conditions requires further clarification. In particular, operation progress, execution status, anomalies, and final results may need to be represented and associated consistently.
+
+Finally, general-purpose telemetry instrumentation frequently relies on in-process SDKs or logs emitted from the supervised agent's own runtime environment. When supervising third-party, unmanaged, or self-managed agents across trust boundaries, the Supervisory System cannot rely solely on records generated inside an agent's mutable execution state; supervisory observability, authorization-decision, and intervention records must be captured independently at mediating gateways and enforcement boundaries.
 
 Therefore, further clarification is needed on the network-oriented observability information and correlation requirements for Network Operations Agents. Such clarification should build on existing telemetry mechanisms, including OpenTelemetry, rather than redefine general-purpose telemetry collection.
 
@@ -123,7 +125,9 @@ Second, checking individual operations against predefined rules may not be suffi
 
 Third, the relationship between guardrail mechanisms and the Supervisory System needs to be clarified. Guardrails may operate within an agent framework or execution environment, but their check results are not necessarily exposed to an external Supervisory System in a consistent manner. The Supervisory System should be able to understand the outcome of guardrail checks and obtain feedback on whether the corresponding operation was allowed, rejected, or otherwise handled.
 
-Finally, guardrail checks are primarily intended to constrain or validate behavior. They do not necessarily provide the mechanisms required for runtime intervention when abnormal behavior, unexpected deviations, or potential risks are identified.
+Fourth, guardrail checks are primarily intended to constrain or validate behavior. They do not necessarily provide the mechanisms required for runtime intervention when abnormal behavior, unexpected deviations, or potential risks are identified.
+
+Finally, while internal model weights and transient inference context remain outside supervisory scope, Network Operations Agents frequently read from and write to persistent or shared memory stores (such as external vector databases or cross-session context repositories). General-purpose guardrails rarely enforce policy boundaries or emit state-modification events on these externalized memory stores, leaving workflows vulnerable to corrupted or poisoned context propagating across tasks and collaborating agents.
 
 Therefore, further clarification is needed on how guardrail mechanisms can be applied to Network Operations Agents, including the expression of network-oriented operation constraints, the consideration of operation context, and the feedback of guardrail-check outcomes to the Supervisory System.
 
