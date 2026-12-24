@@ -79,7 +79,7 @@ This document uses the following terms as defined in the ICON Problem Statement 
 - **Intervention**
 - **Accountability**
 - **Attribution**
-- **Agent Drift** 
+- **Agent Drift**
 
 This document defines the following additional terms in the context of autonomous network operations:
 
