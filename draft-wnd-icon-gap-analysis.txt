@@ -236,11 +236,20 @@ Table of Contents
    operation boundaries and to support subsequent control or
    intervention.
 
-   Finally, the information needed by the Supervisory System to
+   Fourth, the information needed by the Supervisory System to
    understand operation outcomes and abnormal conditions requires
    further clarification.  In particular, operation progress, execution
    status, anomalies, and final results may need to be represented and
    associated consistently.
+
+   Finally, general-purpose telemetry instrumentation frequently relies
+   on in-process SDKs or logs emitted from the supervised agent's own
+   runtime environment.  When supervising third-party, unmanaged, or
+   self-managed agents across trust boundaries, the Supervisory System
+   cannot rely solely on records generated inside an agent's mutable
+   execution state; supervisory observability, authorization-decision,
+   and intervention records must be captured independently at mediating
+   gateways and enforcement boundaries.
 
    Therefore, further clarification is needed on the network-oriented
    observability information and correlation requirements for Network
@@ -285,10 +294,19 @@ Table of Contents
    whether the corresponding operation was allowed, rejected, or
    otherwise handled.
 
-   Finally, guardrail checks are primarily intended to constrain or
+   Fourth, guardrail checks are primarily intended to constrain or
    validate behavior.  They do not necessarily provide the mechanisms
    required for runtime intervention when abnormal behavior, unexpected
    deviations, or potential risks are identified.
+
+   Finally, while internal model weights and transient inference context
+   remain outside supervisory scope, Network Operations Agents
+   frequently read from and write to persistent or shared memory stores
+   (such as external vector databases or cross-session context
+   repositories).  General-purpose guardrails rarely enforce policy
+   boundaries or emit state-modification events on these externalized
+   memory stores, leaving workflows vulnerable to corrupted or poisoned
+   context propagating across tasks and collaborating agents.
 
    Therefore, further clarification is needed on how guardrail
    mechanisms can be applied to Network Operations Agents, including the
