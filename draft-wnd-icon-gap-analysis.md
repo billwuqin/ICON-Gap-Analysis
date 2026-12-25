@@ -19,45 +19,33 @@ keyword:
 
 author:
   -
+    fullname: Cheng Zhou
+    organization: China Mobile
+    email: zhouchengyjy@chinamobile.com
+  -
     fullname: "TODO - Author Name"
     organization: "TODO - Organization"
     email: "TODO - Email Address"
 
 normative:
-  RFC2119:
-  RFC8174:
 
 informative:
-  I-D.wnd-opsawg-icon-ps:
-    title: "Problem Statement for Observability, Intervention and Control (I&C) in Multi-Agent Autonomous Networks"
-    author:
-      - ins: Q. Wu
-      - ins: D. Ceccarelli
-      - ins: Z. Li
-      - ins: L. M. Contreras
-      - ins: D. King
-    date: "2026"
-    seriesinfo:
-      Internet-Draft: draft-wnd-opsawg-icon-ps-01
+
   OTel:
     title: "OpenTelemetry"
     target: "https://opentelemetry.io/"
+
   AAIF-O-T:
     title: "Observability & Traceability Working Group Charter"
     target: "https://github.com/aaif/wg-observability-and-traceability/blob/main/charter/CHARTER.md"
+
   OWASP-AOS:
     title: "Agent Observability Standard"
     target: "https://aos.owasp.org/aos/"
+
   OWASP-ACS:
     title: "Agent Control Standard (ACS)"
     target: "https://genai.owasp.org/resource/agent-control-standard-acs/"
-  I-D.kuehlewind-audit-architecture:
-    title: "An Architecture for Auditing Agent Delegation and Interactions"
-    author:
-      - ins: M. Kuehlewind
-      - ins: H. Birkholz
-    seriesinfo:
-      Internet-Draft: Work in Progress
 
 ...
 
@@ -85,20 +73,23 @@ This document analyzes the gaps between existing approaches and the requirements
 
 # Conventions and Definitions
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals.
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 {{!RFC2119}} {{!RFC8174}} when, and only when, they appear in all capitals.
 
-This document uses the following terms as defined in the ICON Problem Statement [I-D.wnd-opsawg-icon-ps] and does not redefine them:
+This document uses the following terms as defined in the ICON Problem Statement {{?I-D.wnd-opsawg-icon-ps}} and does not redefine them:
 
 - **Autonomous Agent**
 - **Observability**
 - **Control**
 - **Intervention**
+- **Accountability**
+- **Attribution**
+- **Agent Drift**
 
 This document defines the following additional terms in the context of autonomous network operations:
 
 **Network Operations Agent:** An Autonomous Agent operating in network operations scenarios. It can analyze network conditions, make decisions, and invoke network management or control capabilities to perform relevant operations. Its operations may affect network resources, device configurations, or network services.
 
-**Supervisory System:** A system responsible for supervising the runtime behavior of Network Operations Agents. It includes relevant supervisory functions and human operators. The Supervisory System can obtain agent runtime information and apply control policies or initiate interventions based on predefined policies or decisions made by human operators.
+**Supervisory System:** A logical system responsible for governing the runtime behavior of Network Operations Agents, corresponding to the Agent Supervisory Plane together with Human Oversight roles as defined in the ICON architecture. It receives runtime observability data from the Agent Enforcement Plane (where the agent runtime, mediating gateways, and tool interfaces reside) and issues dynamic policy constraints or runtime intervention commands based on automated policies or human operator decisions.
 
 **Observability Information:** Information generated or collected during the operation of a Network Operations Agent and provided to the Supervisory System. It may include agent status, operational context, operation events, execution progress, anomaly information, and operation results.
 
@@ -175,95 +166,226 @@ redefine the general-purpose agent trace model.
 
 ## Gap in AI Guardrails
 
-AI Guardrails provide mechanisms to constrain or check agent behavior against predefined policies and rules. They can be used to inspect agent inputs, outputs, or proposed operations and determine whether the corresponding behavior complies with applicable constraints.
+AI Guardrails provide mechanisms to constrain or check agent behavior against predefined policies
+and rules. They can be used to inspect agent inputs, outputs, or proposed operations and determine
+whether the corresponding behavior complies with applicable constraints.
 
-For Network Operations Agents, guardrails can provide a basis for checking operations that may affect network resources, device configurations, or network services. However, several gaps need to be considered when applying general-purpose guardrail mechanisms to network operations.
+For Network Operations Agents, guardrails can provide a basis for checking operations that may
+affect network resources, device configurations, or network services. However, several gaps need
+to be considered when applying general-purpose guardrail mechanisms to network operations.
 
-First, general-purpose guardrails do not necessarily define how operation constraints should be expressed in network operations scenarios. Different operations may involve different targets, network resources, and potential impacts. The applicable constraints may therefore depend on the operation type and its network context, rather than only on the agent's input or output.
+First, general-purpose guardrails do not necessarily define how operation constraints should be
+expressed in network operations scenarios. Different operations may involve different targets,
+network resources, and potential impacts. The applicable constraints may therefore depend on the
+operation type and its network context, rather than only on the agent's input or output.
 
-Second, checking individual operations against predefined rules may not be sufficient to evaluate the potential impact of a sequence of operations. A series of individually permitted operations may produce an unexpected result when considered together or in a particular network context. The relationship between operation sequences and their potential impact on network operations may therefore need further consideration.
+Second, checking individual operations against predefined rules may not be sufficient to evaluate
+the potential impact of a sequence of operations. A series of individually permitted operations
+may produce an unexpected result when considered together or in a particular network context. The
+relationship between operation sequences and their potential impact on network operations may
+therefore need further consideration.
 
-Third, the relationship between guardrail mechanisms and the Supervisory System needs to be clarified. Guardrails may operate within an agent framework or execution environment, but their check results are not necessarily exposed to an external Supervisory System in a consistent manner. The Supervisory System should be able to understand the outcome of guardrail checks and obtain feedback on whether the corresponding operation was allowed, rejected, or otherwise handled.
+Third, the relationship between guardrail mechanisms and the Supervisory System needs to be
+clarified. Guardrails may operate within an agent framework or execution environment, but
+their check results are not necessarily exposed to an external Supervisory System in a consistent
+manner. The Supervisory System should be able to understand the outcome of guardrail checks and
+obtain feedback on whether the corresponding operation was allowed, rejected, or otherwise handled.
 
-Finally, guardrail checks are primarily intended to constrain or validate behavior. They do not necessarily provide the mechanisms required for runtime intervention when abnormal behavior, unexpected deviations, or potential risks are identified.
+Fourth, guardrail checks are primarily intended to constrain or validate behavior. They do not
+necessarily provide the mechanisms required for runtime intervention when abnormal behavior,
+unexpected deviations, or potential risks are identified.
 
-Therefore, further clarification is needed on how guardrail mechanisms can be applied to Network Operations Agents, including the expression of network-oriented operation constraints, the consideration of operation context, and the feedback of guardrail-check outcomes to the Supervisory System.
+Finally, while internal model weights and transient inference context remain outside supervisory
+scope, Network Operations Agents frequently read from and write to persistent or shared memory
+stores (such as external vector databases or cross-session context repositories). General-purpose
+guardrails rarely enforce policy boundaries or emit state-modification events on these externalized
+memory stores, leaving workflows vulnerable to corrupted or poisoned context propagating across
+tasks and collaborating agents.
+
+Therefore, further clarification is needed on how guardrail mechanisms can be applied to Network
+Operations Agents, including the expression of network-oriented operation constraints, the
+consideration of operation context, and the feedback of guardrail-check outcomes to the Supervisory
+System.
 
 ## Gap in Agent Drift Analysis
 
-Agent Drift Analysis concerns changes in agent behavior over time, including deviations from expected behavior or previously established behavioral patterns. Such analysis can help identify abnormal behavior that may not be detected by checking individual operations against predefined rules.
+Agent Drift Analysis concerns changes in agent behavior over time, including deviations from expected
+behavior or previously established behavioral patterns. Such analysis can help identify abnormal behavior
+that may not be detected by checking individual operations against predefined rules.
 
-For Network Operations Agents, changes in behavior may affect the reliability and predictability of network operations. For example, an agent may begin to invoke operations in an unexpected manner, exhibit different decision patterns, or behave inconsistently with its expected operational characteristics.
+For Network Operations Agents, changes in behavior may affect the reliability and predictability of
+network operations. For example, an agent may begin to invoke operations in an unexpected manner, exhibit
+different decision patterns, or behave inconsistently with its expected operational characteristics.
 
-Existing approaches to Agent Drift Analysis can provide a basis for identifying behavioral deviations. However, their applicability to network operations needs further clarification.
+Existing approaches to Agent Drift Analysis can provide a basis for identifying behavioral deviations.
+However, their applicability to network operations needs further clarification.
 
-First, a detected behavioral deviation does not necessarily indicate a direct impact on network operation. The significance of a deviation may depend on the operations performed by the agent, the network resources involved, and the potential consequences for network operation. The relationship between detected drift and network operational impact therefore needs to be considered.
+First, a detected behavioral deviation does not necessarily indicate a direct impact on network operation.
+The significance of a deviation may depend on the operations performed by the agent, the network resources
+involved, and the potential consequences for network operation. The relationship between detected drift and
+network operational impact therefore needs to be considered.
 
-Second, identifying behavioral drift does not by itself define how the Supervisory System should respond. Further clarification is needed on how detected deviations can be provided to the Supervisory System and associated with the relevant agent activities and operation context, so that appropriate control or intervention can be considered.
+Second, identifying behavioral drift does not by itself define how the Supervisory System should respond.
+Further clarification is needed on how detected deviations can be provided to the Supervisory System and
+associated with the relevant agent activities and operation context, so that appropriate control or intervention
+can be considered.
 
-Third, the information required to support such supervision needs to be clarified. The Supervisory System may need to obtain information about detected behavioral deviations and understand their relationship to the agent's operational behavior and relevant network operations.
+Third, the information required to support such supervision needs to be clarified. The Supervisory System
+may need to obtain information about detected behavioral deviations and understand their relationship to the
+agent's operational behavior and relevant network operations.
 
-Therefore, further clarification is needed on the observability information and interaction requirements associated with Agent Drift Analysis in network operations scenarios, particularly the association between behavioral deviations, network operational context, and subsequent supervisory actions.
+Therefore, further clarification is needed on the observability information and interaction requirements
+associated with Agent Drift Analysis in network operations scenarios, particularly the association between
+behavioral deviations, network operational context, and subsequent supervisory actions.
+
+
+## Gap in Quality gates
+
+Three limitations characterize current implementation of quality gate.
+
+- Implementation dependency on framework primitives. Quality gate behavior is entirely developer-constructed from
+  framework-specific primitives. There is no standard quality gate interface, no standard evaluation schema, no standard
+  routing decision vocabulary, and no standard AUDIT record format. A quality gate implemented in LangGraph is architecturally
+  incompatible with one implemented in CrewAI or AutoGen. They cannot be governed, observed, or audited through common
+  infrastructure.
+
+- Absence of external observability: Quality gate evaluations remain internal to the agent workflow. No current framework
+  exposes standardized observable events showing which evaluation dimension was assessed (performance drift vs. failure/safety
+  violation), what criteria or score applied, or why a specific routing or hold decision occurred.
+
+- No central intervention and control. Quality gate outcomes particularly human review and/or rejection decisions
+  are not connected to a central control infrastructure. A gate that routes to human review pauses execution within the agent
+  framework, but that pause is not expressed as a standardized intervention signal that a central control authority can monitor,
+  escalate, or resolve. The gate operates in isolation from the broader management and control stack.
 
 ## Gap in the Existing Intervention Approaches
 
-Existing approaches to agent intervention provide mechanisms for interrupting or modifying agent behavior when certain conditions are met. Depending on the implementation, intervention may include stopping an agent's operation, interrupting an ongoing interaction, or preventing further actions.
+Existing approaches to agent intervention provide mechanisms for interrupting or modifying agent
+behavior when certain conditions are met. Depending on the implementation, intervention may include
+stopping an agent's operation, interrupting an ongoing interaction, or preventing further actions.
 
-For Network Operations Agents, intervention needs to take account of the potential impact of operations on network resources, device configurations, and network services. Existing intervention approaches provide useful mechanisms, but several aspects require further clarification.
+For Network Operations Agents, intervention needs to take account of the potential impact of
+operations on network resources, device configurations, and network services. Existing intervention
+approaches provide useful mechanisms, but several aspects require further clarification.
 
-First, a consistent interaction mechanism between the Supervisory System and a Network Operations Agent for initiating intervention is not necessarily defined. Intervention mechanisms may be provided within individual agent frameworks or execution environments. The information and interaction semantics needed for an external Supervisory System to initiate intervention and obtain feedback may therefore differ across implementations.
+First, a consistent interaction mechanism between the Supervisory System and a Network Operations
+Agent for initiating intervention is not necessarily defined. Intervention mechanisms may be provided
+within individual agent frameworks or execution environments. The information and interaction semantics
+needed for an external Supervisory System to initiate intervention and obtain feedback may therefore
+differ across implementations.
 
-Second, intervention requirements may extend beyond simply stopping an agent. Depending on the operational situation, it may be necessary to suspend ongoing operations, prevent subsequent operations, or take other appropriate actions. The types and semantics of intervention applicable to network operations need further clarification.
+Second, intervention requirements may extend beyond simply stopping an agent. Depending on the
+operational situation, it may be necessary to suspend ongoing operations, prevent subsequent
+operations, or take other appropriate actions. The types and semantics of intervention applicable
+to network operations need further clarification.
 
-Third, interrupting an agent does not necessarily indicate the status of operations that have already been initiated. An operation may have completed, been partially applied, or been interrupted while in progress. The Supervisory System needs sufficient information to understand the status of relevant operations and their potential impact on network state.
+Third, interrupting an agent does not necessarily indicate the status of operations that have
+already been initiated. An operation may have completed, been partially applied, or been interrupted
+while in progress. The Supervisory System needs sufficient information to understand the status of
+relevant operations and their potential impact on network state.
 
-Fourth, feedback on intervention results needs to be clarified. The Supervisory System may need to know whether an intervention instruction has been received and applied, and what operational status resulted from the intervention.
+Fourth, feedback on intervention execution needs to accommodate asynchronous, bounded-latency
+operation rather than assuming synchronous real-time control. The Supervisory System must be able
+to distinguish acknowledging receipt of an intervention request from confirming whether and how
+it took effect given the agent's current execution context—including completed, partial, failed,
+superseded, or unknown outcomes. Furthermore, because an agent's workflow may span heterogeneous
+execution components (such as orchestration frameworks, sandboxes, tool interfaces, and delegated
+sub-agents) with different lifecycles, intervention feedback must clarify the target, execution
+scope, and enforcement guarantees established by the response so the supervisor knows whether
+downstream operations remain active.
 
-Finally, simply interrupting an agent may not be sufficient when its previous operations have already affected network state. In such cases, an appropriate network recovery action may be required. The relationship between agent intervention and existing network management or control mechanisms for recovery therefore needs to be considered.
+Finally, simply interrupting an agent may not be sufficient when its previous operations have
+already affected network state. In such cases, an appropriate network recovery action may be
+required. The relationship between agent intervention and existing network management or
+control mechanisms for recovery therefore needs to be considered.
 
-Therefore, further clarification is needed on the intervention types, interaction semantics, execution status, and feedback requirements for Network Operations Agents, including coordination with relevant network recovery capabilities where necessary.
+Therefore, further clarification is needed on the intervention types, interaction semantics,
+execution status, and feedback requirements for Network Operations Agents, including
+coordination with relevant network recovery capabilities where necessary.
 
 ## Gap in the Existing Identity and Access Management Approaches
 
-Identity and Access Management mechanisms provide functions for identifying agents and other entities, managing permissions, and controlling access to resources. These mechanisms are important when an agent invokes external capabilities or performs operations on behalf of another entity.
+Identity and Access Management mechanisms provide functions for identifying agents and other
+entities, managing permissions, and controlling access to resources. These mechanisms are
+important when an agent invokes external capabilities or performs operations on behalf of
+another entity.
 
-For Network Operations Agents, identity and authorization information is relevant to determining whether an agent is permitted to perform a particular network operation. However, existing identity and access management approaches do not necessarily define all the information associations required for supervising individual network operations.
+For Network Operations Agents, identity and authorization information is relevant to determining
+whether an agent is permitted to perform a particular network operation. However, existing
+identity and access management approaches do not necessarily define all the information associations
+required for supervising individual network operations.
 
-First, the relationship between agent identity and individual network operations needs to be made explicit. The Supervisory System may need to identify which agent initiated a particular operation, especially when multiple agents or external execution components are involved.
+First, the relationship between agent identity and individual network operations needs to be made
+explicit. The Supervisory System may need to identify which agent initiated a particular operation,
+especially when multiple agents or external execution components are involved.
 
-Second, the authorization associated with an operation needs to be traceable. Knowing the identity of an agent alone may not be sufficient to determine whether a particular operation was performed under the applicable authorization. The authorization context associated with the operation may also need to be available to the Supervisory System.
+Second, the authorization context and granular decision outcomes associated with an operation need
+to be traceable. Existing identity and policy systems typically treat access decisions as binary
+verdicts (permit or deny) at the point of execution, without natively conveying intermediate
+states—such as holding a high-risk network operation pending explicit human-in-the-loop approval—or
+preserving the ordered record of individual policy checks evaluated (including whether each check
+was attempted, its result, and any human approval outcome) so the Supervisory System can trace a
+network change back to its exact authorization chain.
 
-It may also need to associate each operation with the identity of the agent that initiated it and the authorization under which the operation was performed.
+Third, delegated operations introduce additional complexity. When an agent invokes another agent
+or an external capability to perform an operation, the relationship between the initiating agent,
+the delegated entity, and the authorization under which the operation is performed may need to be
+represented consistently.
 
-Third, delegated operations introduce additional complexity. When an agent invokes another agent or an external capability to perform an operation, the relationship between the initiating agent, the delegated entity, and the authorization under which the operation is performed may need to be represented consistently.
+Finally, different identity and authorization models may be used across agent frameworks and
+network management domains. Further clarification may be needed on the information and interaction
+requirements that allow the Supervisory System to understand identity and authorization information
+across these environments.
 
-Finally, different identity and authorization models may be used across agent frameworks and network management domains. Further clarification may be needed on the information and interaction requirements that allow the Supervisory System to understand identity and authorization information across these environments.
-
-Therefore, further clarification is needed on how identity and authorization information can be associated with network operations and made available to the Supervisory System, while reusing existing identity and access management mechanisms where applicable.
+Therefore, further clarification is needed on how identity and authorization information can be
+associated with network operations and made available to the Supervisory System, while reusing
+existing identity and access management mechanisms where applicable.
 
 ## Gap in the AUDIT Architecture Approach
 
-The AUDIT architecture addresses agent delegation and interaction traceability. It provides a basis for recording and verifying relevant interactions, including information related to identity, delegation, and authorization.
+The AUDIT architecture addresses agent delegation and interaction traceability. It provides a basis
+for recording and verifying relevant interactions, including information related to identity,
+delegation, and authorization.
 
-For Network Operations Agents, such capabilities can support the traceability of interactions and provide information that may be useful for auditing and accountability. However, the relationship between the AUDIT architecture and the runtime supervision requirements of autonomous network operations needs further clarification.
+For Network Operations Agents, such capabilities can support the traceability of interactions and
+provide information that may be useful for auditing and accountability. However, the relationship
+between the AUDIT architecture and the runtime supervision requirements of autonomous network operations
+needs further clarification.
 
-First, interaction records and traceability information do not necessarily provide all the runtime information required by a Supervisory System. The Supervisory System may also need to understand the current operational status of an agent, the progress of its operations, and the associated network context.
+First, interaction records and traceability information do not necessarily provide all the runtime
+information required by a Supervisory System. The Supervisory System may also need to understand the
+current operational status of an agent, the progress of its operations, and the associated network
+context.
 
-Second, the relationship between AUDIT-related identity, delegation, and authorization information and the control of network operations needs to be clarified. Such information may support the verification of an operation, but the requirements for establishing and applying operation permissions and behavior boundaries are related runtime control considerations.
+Second, the relationship between AUDIT-related identity, delegation, and authorization information and
+the control of network operations needs to be clarified. Such information may support the verification
+of an operation, but the requirements for establishing and applying operation permissions and behavior
+boundaries are related runtime control considerations.
 
-Third, the relationship between AUDIT-related traceability and runtime intervention needs further consideration. Recording agent interactions can support subsequent verification and accountability, while the initiation and execution of intervention require corresponding runtime interaction mechanisms. These are related but distinct requirements.
+Third, the relationship between AUDIT-related traceability and runtime intervention needs further
+consideration. Recording agent interactions can support subsequent verification and accountability,
+while the initiation and execution of intervention require corresponding runtime interaction mechanisms.
+These are related but distinct requirements.
 
-Finally, the association between interaction records and network operation results may need to be clarified. For network operations, the Supervisory System may need to correlate an agent interaction with the corresponding operation status, execution result, and any subsequent handling.
+Finally, the association between interaction records and network operation results may need to be
+clarified. For network operations, the Supervisory System may need to correlate an agent interaction
+with the corresponding operation status, execution result, and any subsequent handling.
 
-These considerations should be addressed without assuming that AUDIT is intended to provide runtime control or intervention functions that are outside its defined scope.
+These considerations should be addressed without assuming that AUDIT is intended to provide runtime
+control or intervention functions that are outside its defined scope.
 
-Therefore, further clarification is needed on how AUDIT-related traceability information can complement the observability, control, and intervention requirements of Network Operations Agents, and how relevant information can be associated with network operation context and results.
+Therefore, further clarification is needed on how AUDIT-related traceability information can complement
+the observability, control, and intervention requirements of Network Operations Agents, and how relevant
+information can be associated with network operation context and results.
 
 # Standardization Considerations
 
-Based on the gap analysis, ICON can build on existing agent technologies and further clarify the requirements for observability, control, and intervention of Network Operations Agents.
+Based on the gap analysis, ICON can build on existing agent technologies and further clarify the
+requirements for observability, control, and intervention of Network Operations Agents.
 
-The standardization considerations in this section focus on the information and interaction requirements between a Supervisory System and Network Operations Agents. They do not intend to redefine general-purpose telemetry, identity management, authorization, or security mechanisms.
+The standardization considerations in this section focus on the information and interaction
+requirements between a Supervisory System and Network Operations Agents. They do not intend to
+redefine general-purpose telemetry, identity management, authorization, or security mechanisms.
 
 ## Observability for Network Operations Agents
 
