@@ -1290,10 +1290,10 @@ network operations.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 network-oriented operational context required by a Supervisory System.
 In particular, the information associated with an agent operation may
 need to identify the target network resource, the configuration change
-applied, the blast radius of the operation, and the relevant multi-
-domain operational intent.  Without such mapping, a Supervisory System
-may have difficulty translating agent trajectories into network
-operational risk.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
+applied, the blast radius of the operation, and the relevant operational
+intent across multi-domain network operations. Without such mapping, a
+Supervisory System may have difficulty translating agent trajectories
+into network operational risk.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
 <p id="section-3.2-4">Second, the work focuses primarily on passive observability and audit
 logging and does not by itself provide runtime supervision or behavior
 control.  Although traces can expose agent activities and cross-
@@ -1301,8 +1301,8 @@ boundary interactions, additional mechanisms are needed to support
 intervention--such as pause, escalate, roll back, or terminate--
 requested by an external Supervisory System.  Trace data alone cannot
 enforce safe operational boundaries.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.2-5">Third, the AAIF framework does not address multi-Supervisory-System
-coordination and conflict resolution.  In multi-domain network
+<p id="section-3.2-5">Third, the AAIF framework does not address coordination and conflict
+resolution among multiple Supervisory Systems. In multi-domain network
 operations, several supervisory entities may evaluate the same agent
 activity, and the framework does not define how their policies or
 control requests should be reconciled.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
