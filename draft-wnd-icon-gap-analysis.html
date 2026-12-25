@@ -6,6 +6,7 @@
 <meta content="initial-scale=1.0" name="viewport">
 <title>Gap Analysis of Observability, Control, and Intervention for Network Operations Agents in Autonomous Networks</title>
 <meta content="Cheng Zhou" name="author">
+<meta content="Danyang Chen" name="author">
 <meta content="TODO - Author Name" name="author">
 <meta content="
        With the development of autonomous networks, AI agents are increasingly involved in network analysis, decision-making, and operational activities. A Network Operations Agent may analyze network conditions and invoke network management or control capabilities to perform operations that affect network resources, device configurations, or network services. These operations require appropriate observability, control, and intervention capabilities to ensure that agent behavior remains within defined boundaries and that potential risks can be addressed. 
@@ -1052,7 +1053,7 @@ svg {
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
-<td class="left">Zhou &amp; Name</td>
+<td class="left">Zhou, et al.</td>
 <td class="center">Expires 28 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
@@ -1076,6 +1077,10 @@ svg {
 <dd class="authors">
 <div class="author">
       <div class="author-name">C. Zhou</div>
+<div class="org">China Mobile</div>
+</div>
+<div class="author">
+      <div class="author-name">D. Chen</div>
 <div class="org">China Mobile</div>
 </div>
 <div class="author">
@@ -1411,27 +1416,25 @@ behavioral deviations, network operational context, and subsequent supervisory a
         <h3 id="name-gap-in-quality-gates">
 <a href="#section-3.5" class="section-number selfRef">3.5. </a><a href="#name-gap-in-quality-gates" class="section-name selfRef">Gap in Quality gates</a>
         </h3>
-<p id="section-3.5-1">Three limitations characterize current implementation of quality gate.<a href="#section-3.5-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.5-2.1">
-            <p id="section-3.5-2.1.1">Implementation dependency on framework primitives. Quality gate behavior is entirely developer-constructed from
-framework-specific primitives. There is no standard quality gate interface, no standard evaluation schema, no standard
-routing decision vocabulary, and no standard AUDIT record format. A quality gate implemented in LangGraph is architecturally
-incompatible with one implemented in CrewAI or AutoGen. They cannot be governed, observed, or audited through common
-infrastructure.<a href="#section-3.5-2.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-3.5-2.2">
-            <p id="section-3.5-2.2.1">Absence of external observability: Quality gate evaluations remain internal to the agent workflow. No current framework
-exposes standardized observable events showing which evaluation dimension was assessed (performance drift vs. failure/safety
-violation), what criteria or score applied, or why a specific routing or hold decision occurred.<a href="#section-3.5-2.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-3.5-2.3">
-            <p id="section-3.5-2.3.1">No central intervention and control. Quality gate outcomes particularly human review and/or rejection decisions
-are not connected to a central control infrastructure. A gate that routes to human review pauses execution within the agent
-framework, but that pause is not expressed as a standardized intervention signal that a central control authority can monitor,
-escalate, or resolve. The gate operates in isolation from the broader management and control stack.<a href="#section-3.5-2.3.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
+<p id="section-3.5-1">Quality gates for autonomous operations define pre-conditions, risk checks, approval points, and exit criteria for
+automated operational workflows. They help ensure that autonomous actions are executed only when predefined safety
+and policy conditions are satisfied.<a href="#section-3.5-1" class="pilcrow">¶</a></p>
+<p id="section-3.5-2">For Network Operations Agents, quality gates provide a valuable mechanism to constrain unsafe or high-risk changes
+before execution. However, several aspects remain insufficient to support the supervision of network operations.<a href="#section-3.5-2" class="pilcrow">¶</a></p>
+<p id="section-3.5-3">First, existing quality gate concepts are typically workflow-bound and pre-execution oriented. They generally
+evaluate a planned action before it runs, but they do not provide continuous runtime supervision while an
+agent executes a multi-step network operation; an agent may deviate from the approved plan after passing a gate.<a href="#section-3.5-3" class="pilcrow">¶</a></p>
+<p id="section-3.5-4">Second, quality gates generally do not define standardized, interoperable control points through which a Supervisory
+System can inject dynamic policy updates or interrupt an ongoing operation. They are commonly embedded in the
+workflow definition rather than exposed as reusable supervision interfaces.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
+<p id="section-3.5-5">Third, the association between quality gate verdicts and agent execution state is not standardized. A Supervisory
+System may need to correlate gate outcomes with agent checkpoints, ongoing reasoning, and network state evolution,
+and such correlation is not yet defined in a vendor-neutral way.<a href="#section-3.5-5" class="pilcrow">¶</a></p>
+<p id="section-3.5-6">Finally, quality gate frameworks often rely on static or precomputed risk rules and do not natively support
+the continuous, context-aware evaluation of agent trajectories against dynamic network operational policies.<a href="#section-3.5-6" class="pilcrow">¶</a></p>
+<p id="section-3.5-7">Therefore, further clarification is needed on the network-oriented quality gates and stage-transition requirements
+for Network Operations Agents. Such clarification should build on existing quality gate risk concepts, rather
+than redefine safety evaluation from scratch.<a href="#section-3.5-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="gap-in-the-existing-intervention-approaches">
@@ -1767,6 +1770,14 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 <div class="email">
 <span>Email:</span>
 <a href="mailto:zhouchengyjy@chinamobile.com" class="email">zhouchengyjy@chinamobile.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Danyang Chen</span></div>
+<div dir="auto" class="left"><span class="org">China Mobile</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:chendanyang@chinamobile.com" class="email">chendanyang@chinamobile.com</a>
 </div>
 </address>
 <address class="vcard">
