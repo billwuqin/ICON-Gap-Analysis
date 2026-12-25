@@ -5,8 +5,8 @@
 Network Working Group                                            C. Zhou
 Internet-Draft                                              China Mobile
 Intended status: Informational                              T. - A. Name
-Expires: 27 June 2027                                TODO - Organization
-                                                        24 December 2026
+Expires: 28 June 2027                                TODO - Organization
+                                                        25 December 2026
 
 
   Gap Analysis of Observability, Control, and Intervention for Network
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 27 June 2027.
+   This Internet-Draft will expire on 28 June 2027.
 
 Copyright Notice
 
@@ -78,13 +78,14 @@ Table of Contents
    2.  Conventions and Definitions
    3.  Gap Analysis of the Current Approaches
      3.1.  Gap in OpenTelemetry for Agent Observability
-     3.2.  Gap in AI Guardrails
-     3.3.  Gap in Agent Drift Analysis
-     3.4.  Gap in Quality gates
-     3.5.  Gap in the Existing Intervention Approaches
-     3.6.  Gap in the Existing Identity and Access Management
+     3.2.  Gap in AAIF for Agent Observability
+     3.3.  Gap in AI Guardrails
+     3.4.  Gap in Agent Drift Analysis
+     3.5.  Gap in Quality gates
+     3.6.  Gap in the Existing Intervention Approaches
+     3.7.  Gap in the Existing Identity and Access Management
            Approaches
-     3.7.  Gap in the AUDIT Architecture Approach
+     3.8.  Gap in the AUDIT Architecture Approach
    4.  Standardization Considerations
      4.1.  Observability for Network Operations Agents
      4.2.  Control for Network Operations Agents
@@ -208,57 +209,84 @@ Table of Contents
    representing telemetry data, including traces, metrics, and logs.
    Its instrumentation and context propagation capabilities can be used
    to observe application behavior and correlate operations across
-   components.
+   distributed components.
 
-   For Network Operations Agents, OpenTelemetry can provide a general
-   foundation for collecting runtime information and recording agent
-   activities.  However, several aspects require further clarification
-   to support the supervision of network operations.
+   For Network Operations Agents, OpenTelemetry provides a foundational
+   transport and instrumentation layer for capturing runtime execution.
+   However, several aspects remain insufficient to support the
+   supervision of network operations.
 
-   First, general-purpose telemetry mechanisms do not necessarily
-   provide the network-oriented operational context required by a
-   Supervisory System.  In particular, the information associated with
-   an agent operation may need to identify the operation type, its
-   target network resource or device, and the relevant network context.
-   Without such information, the Supervisory System may have difficulty
-   understanding the operational significance of an agent's activities.
+   First, general-purpose telemetry mechanisms do not define the
+   foundational network operational context required by a Supervisory
+   System.  In particular, telemetry associated with an agent activity
+   needs to consistently identify the operation type, the target network
+   resource or device, and the relevant network topology context.
+   Without these semantics, a Supervisory System cannot readily
+   determine the operational significance of raw telemetry events.
 
-   Second, the association between agent behavior and network operation
-   results needs to be clarified.  The Supervisory System may need to
-   understand which agent initiated an operation, which operation was
-   performed, and what result or network-state change followed.  General
-   telemetry collection and correlation mechanisms do not by themselves
-   define all the information relationships required for this purpose.
+   Second, generic context propagation does not establish the causal
+   binding between an initiating agent and resulting network-state
+   changes.  A Supervisory System requires unambiguous correlation
+   between the identity of the Network Operations Agent, the specific
+   operation invoked, and the immediate execution status or abnormal
+   conditions reported by the infrastructure.
 
-   Third, the collection of telemetry information does not itself
-   provide runtime supervision or behavior control.  Although telemetry
-   can expose agent activities and related events, additional mechanisms
-   are needed to evaluate the observed behavior against applicable
-   operation boundaries and to support subsequent control or
-   intervention.
+   Third, telemetry collection is inherently passive and does not
+   provide mechanisms for evaluating observed behavior against
+   operational boundaries or triggering runtime control.
 
-   Fourth, the information needed by the Supervisory System to
-   understand operation outcomes and abnormal conditions requires
-   further clarification.  In particular, operation progress, execution
-   status, anomalies, and final results may need to be represented and
-   associated consistently.
+   Therefore, further clarification is needed on how network-oriented
+   observability attributes and causal correlations are represented for
+   Network Operations Agents.  Such clarification should build on
+   OpenTelemetry instrumentation and semantic conventions rather than
+   redefine general-purpose telemetry collection.
 
-   Finally, general-purpose telemetry instrumentation frequently relies
-   on in-process SDKs or logs emitted from the supervised agent's own
-   runtime environment.  When supervising third-party, unmanaged, or
-   self-managed agents across trust boundaries, the Supervisory System
-   cannot rely solely on records generated inside an agent's mutable
-   execution state; supervisory observability, authorization-decision,
-   and intervention records must be captured independently at mediating
-   gateways and enforcement boundaries.
+3.2.  Gap in AAIF for Agent Observability
+
+   Building on the OpenTelemetry GenAI semantic conventions, the Agentic
+   AI Foundation (AAIF) Working Group on Observability and Traceability
+   defines agent-oriented trace models, session and turn correlation,
+   execution-trajectory contracts, and audit-evidence schemas.  While
+   these specifications address several generic agent-modeling gaps left
+   by base OpenTelemetry and improve portability across heterogeneous
+   agent implementations, they remain insufficient for supervising
+   network operations.
+
+   First, the AAIF specifications target general agent workflows and
+   lack the domain-specific risk semantics required by a Supervisory
+   System.  Beyond identifying a tool call, supervision of network
+   operations requires mapping agent operations to the specific
+   configuration change applied, the blast radius of the operation, and
+   the relevant operational intent across multi-domain network
+   operations.  Without such mapping, a Supervisory System cannot
+   reliably translate agent trajectories into network operational risk.
+
+   Second, while AAIF defines audit-evidence schemas for post-hoc
+   accountability, it does not define active supervision-signaling
+   mechanisms.  Exposing cross-boundary interactions in trace logs is
+   insufficient when a Supervisory System must enforce safe operational
+   boundaries in real time through explicit intervention actions such as
+   pause, escalate, roll back, or terminate.
+
+   Third, the AAIF framework does not address coordination and conflict
+   resolution among multiple Supervisory Systems.  In multi-domain
+   network operations, multiple supervisory entities may evaluate the
+   same agent activity simultaneously, and the framework does not
+   specify how their policies or control requests are reconciled.
+
+   Finally, the AAIF trace and audit model is not tailored to the full
+   lifecycle of network operational changes.  A consistent schema is
+   needed to correlate agent execution trajectories with target network
+   configuration diffs, pre- and post-change operational state, and
+   service-level validation outcomes.
 
    Therefore, further clarification is needed on the network-oriented
-   observability information and correlation requirements for Network
-   Operations Agents.  Such clarification should build on existing
-   telemetry mechanisms, including OpenTelemetry, rather than redefine
-   general-purpose telemetry collection.
+   observability, lifecycle correlation, and supervision-signaling
+   requirements for Network Operations Agents.  Such clarification
+   should extend AAIF trace and audit schemas where applicable rather
+   than redefine the general-purpose agent trace model.
 
-3.2.  Gap in AI Guardrails
+3.3.  Gap in AI Guardrails
 
    AI Guardrails provide mechanisms to constrain or check agent behavior
    against predefined policies and rules.  They can be used to inspect
@@ -315,7 +343,7 @@ Table of Contents
    consideration of operation context, and the feedback of guardrail-
    check outcomes to the Supervisory System.
 
-3.3.  Gap in Agent Drift Analysis
+3.4.  Gap in Agent Drift Analysis
 
    Agent Drift Analysis concerns changes in agent behavior over time,
    including deviations from expected behavior or previously established
@@ -359,7 +387,7 @@ Table of Contents
    association between behavioral deviations, network operational
    context, and subsequent supervisory actions.
 
-3.4.  Gap in Quality gates
+3.5.  Gap in Quality gates
 
    Three limitations characterize current implementation of quality
    gate.
@@ -389,7 +417,7 @@ Table of Contents
       resolve.  The gate operates in isolation from the broader
       management and control stack.
 
-3.5.  Gap in the Existing Intervention Approaches
+3.6.  Gap in the Existing Intervention Approaches
 
    Existing approaches to agent intervention provide mechanisms for
    interrupting or modifying agent behavior when certain conditions are
@@ -451,7 +479,7 @@ Table of Contents
    for Network Operations Agents, including coordination with relevant
    network recovery capabilities where necessary.
 
-3.6.  Gap in the Existing Identity and Access Management Approaches
+3.7.  Gap in the Existing Identity and Access Management Approaches
 
    Identity and Access Management mechanisms provide functions for
    identifying agents and other entities, managing permissions, and
@@ -499,7 +527,7 @@ Table of Contents
    and made available to the Supervisory System, while reusing existing
    identity and access management mechanisms where applicable.
 
-3.7.  Gap in the AUDIT Architecture Approach
+3.8.  Gap in the AUDIT Architecture Approach
 
    The AUDIT architecture addresses agent delegation and interaction
    traceability.  It provides a basis for recording and verifying
