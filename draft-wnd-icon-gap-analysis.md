@@ -124,6 +124,54 @@ Finally, the information needed by the Supervisory System to understand operatio
 
 Therefore, further clarification is needed on the network-oriented observability information and correlation requirements for Network Operations Agents. Such clarification should build on existing telemetry mechanisms, including OpenTelemetry, rather than redefine general-purpose telemetry collection.
 
+## Gap in AAIF for Agent Observability
+
+The Agentic AI Foundation (AAIF) Working Group on Observability and
+Traceability defines agent-oriented trace models, session and turn
+correlation, execution-trajectory contracts, and audit-evidence schemas,
+building on the OpenTelemetry GenAI semantic conventions.  Its
+specifications are intended to improve the portability of observability
+data across heterogeneous agent implementations.
+
+For Network Operations Agents, this work provides a useful foundation
+for capturing agent reasoning and tool-call activities.  However,
+several aspects remain insufficient to support the supervision of
+network operations.
+
+First, the work targets general agent workflows and does not define the
+network-oriented operational context required by a Supervisory System.
+In particular, the information associated with an agent operation may
+need to identify the target network resource, the configuration change
+applied, the blast radius of the operation, and the relevant multi-
+domain operational intent.  Without such mapping, a Supervisory System
+may have difficulty translating agent trajectories into network
+operational risk.
+
+Second, the work focuses primarily on passive observability and audit
+logging and does not by itself provide runtime supervision or behavior
+control.  Although traces can expose agent activities and cross-
+boundary interactions, additional mechanisms are needed to support
+intervention--such as pause, escalate, roll back, or terminate--
+requested by an external Supervisory System.  Trace data alone cannot
+enforce safe operational boundaries.
+
+Third, the AAIF framework does not address multi-Supervisory-System
+coordination and conflict resolution.  In multi-domain network
+operations, several supervisory entities may evaluate the same agent
+activity, and the framework does not define how their policies or
+control requests should be reconciled.
+
+Finally, the trace and audit model is not tailored to the lifecycle of
+network operational changes.  In particular, the association between
+agent execution state, network configuration diffs, and post-change
+validation outcomes may need to be represented and linked consistently.
+
+Therefore, further clarification is needed on the network-oriented
+observability, correlation, and supervision-signalling requirements for
+Network Operations Agents.  Such clarification should build on AAIF
+trace and audit schemas where applicable, rather than redefine the
+general-purpose agent trace model.
+
 ## Gap in AI Guardrails
 
 AI Guardrails provide mechanisms to constrain or check agent behavior against predefined policies and rules. They can be used to inspect agent inputs, outputs, or proposed operations and determine whether the corresponding behavior complies with applicable constraints.
