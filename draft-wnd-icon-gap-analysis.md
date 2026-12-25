@@ -142,10 +142,10 @@ First, the work targets general agent workflows and does not define the
 network-oriented operational context required by a Supervisory System.
 In particular, the information associated with an agent operation may
 need to identify the target network resource, the configuration change
-applied, the blast radius of the operation, and the relevant multi-
-domain operational intent.  Without such mapping, a Supervisory System
-may have difficulty translating agent trajectories into network
-operational risk.
+applied, the blast radius of the operation, and the relevant operational
+intent across multi-domain network operations. Without such mapping, a
+Supervisory System may have difficulty translating agent trajectories
+into network operational risk.
 
 Second, the work focuses primarily on passive observability and audit
 logging and does not by itself provide runtime supervision or behavior
@@ -155,8 +155,8 @@ intervention--such as pause, escalate, roll back, or terminate--
 requested by an external Supervisory System.  Trace data alone cannot
 enforce safe operational boundaries.
 
-Third, the AAIF framework does not address multi-Supervisory-System
-coordination and conflict resolution.  In multi-domain network
+Third, the AAIF framework does not address coordination and conflict
+resolution among multiple Supervisory Systems. In multi-domain network
 operations, several supervisory entities may evaluate the same agent
 activity, and the framework does not define how their policies or
 control requests should be reconciled.
