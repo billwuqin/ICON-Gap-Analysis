@@ -162,9 +162,10 @@ activity, and the framework does not define how their policies or
 control requests should be reconciled.
 
 Finally, the trace and audit model is not tailored to the lifecycle of
-network operational changes.  In particular, the association between
-agent execution state, network configuration diffs, and post-change
-validation outcomes may need to be represented and linked consistently.
+network operational changes. In particular, a consistent schema is
+needed to correlate agent execution trajectories with target network
+configuration diffs, pre- and post-change operational state, and
+service-level validation outcomes.
 
 Therefore, further clarification is needed on the network-oriented
 observability, correlation, and supervision-signalling requirements for
