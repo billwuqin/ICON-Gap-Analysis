@@ -23,6 +23,10 @@ author:
     organization: China Mobile
     email: zhouchengyjy@chinamobile.com
   -
+    fullname: Danyang Chen
+    organization: China Mobile
+    email: chendanyang@chinamobile.com
+  -
     fullname: "TODO - Author Name"
     organization: "TODO - Organization"
     email: "TODO - Email Address"
@@ -241,22 +245,31 @@ behavioral deviations, network operational context, and subsequent supervisory a
 
 ## Gap in Quality gates
 
-Three limitations characterize current implementation of quality gate.
+Quality gates for autonomous operations define pre-conditions, risk checks, approval points, and exit criteria for
+automated operational workflows. They help ensure that autonomous actions are executed only when predefined safety
+and policy conditions are satisfied.
 
-- Implementation dependency on framework primitives. Quality gate behavior is entirely developer-constructed from
-  framework-specific primitives. There is no standard quality gate interface, no standard evaluation schema, no standard
-  routing decision vocabulary, and no standard AUDIT record format. A quality gate implemented in LangGraph is architecturally
-  incompatible with one implemented in CrewAI or AutoGen. They cannot be governed, observed, or audited through common
-  infrastructure.
+For Network Operations Agents, quality gates provide a valuable mechanism to constrain unsafe or high-risk changes
+before execution. However, several aspects remain insufficient to support the supervision of network operations.
 
-- Absence of external observability: Quality gate evaluations remain internal to the agent workflow. No current framework
-  exposes standardized observable events showing which evaluation dimension was assessed (performance drift vs. failure/safety
-  violation), what criteria or score applied, or why a specific routing or hold decision occurred.
+First, existing quality gate concepts are typically workflow-bound and pre-execution oriented. They generally
+evaluate a planned action before it runs, but they do not provide continuous runtime supervision while an
+agent executes a multi-step network operation; an agent may deviate from the approved plan after passing a gate.
 
-- No central intervention and control. Quality gate outcomes particularly human review and/or rejection decisions
-  are not connected to a central control infrastructure. A gate that routes to human review pauses execution within the agent
-  framework, but that pause is not expressed as a standardized intervention signal that a central control authority can monitor,
-  escalate, or resolve. The gate operates in isolation from the broader management and control stack.
+Second, quality gates generally do not define standardized, interoperable control points through which a Supervisory
+System can inject dynamic policy updates or interrupt an ongoing operation. They are commonly embedded in the
+workflow definition rather than exposed as reusable supervision interfaces.
+
+Third, the association between quality gate verdicts and agent execution state is not standardized. A Supervisory
+System may need to correlate gate outcomes with agent checkpoints, ongoing reasoning, and network state evolution,
+and such correlation is not yet defined in a vendor-neutral way.
+
+Finally, quality gate frameworks often rely on static or precomputed risk rules and do not natively support
+the continuous, context-aware evaluation of agent trajectories against dynamic network operational policies.
+
+Therefore, further clarification is needed on the network-oriented quality gates and stage-transition requirements
+for Network Operations Agents. Such clarification should build on existing quality gate risk concepts, rather
+than redefine safety evaluation from scratch.
 
 ## Gap in the Existing Intervention Approaches
 
