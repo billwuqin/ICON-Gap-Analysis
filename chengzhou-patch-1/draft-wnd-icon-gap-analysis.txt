@@ -2,10 +2,11 @@
 
 
 
-Network Working Group                                       T. - A. Name
-Internet-Draft                                       TODO - Organization
-Intended status: Informational                          25 December 2026
-Expires: 28 June 2027
+Network Working Group                                            C. Zhou
+Internet-Draft                                              China Mobile
+Intended status: Informational                              T. - A. Name
+Expires: 28 June 2027                                TODO - Organization
+                                                        25 December 2026
 
 
   Gap Analysis of Observability, Control, and Intervention for Network
@@ -80,10 +81,11 @@ Table of Contents
      3.2.  Gap in AAIF for Agent Observability
      3.3.  Gap in AI Guardrails
      3.4.  Gap in Agent Drift Analysis
-     3.5.  Gap in the Existing Intervention Approaches
-     3.6.  Gap in the Existing Identity and Access Management
+     3.5.  Gap in Quality gates
+     3.6.  Gap in the Existing Intervention Approaches
+     3.7.  Gap in the Existing Identity and Access Management
            Approaches
-     3.7.  Gap in the AUDIT Architecture Approach
+     3.8.  Gap in the AUDIT Architecture Approach
    4.  Standardization Considerations
      4.1.  Observability for Network Operations Agents
      4.2.  Control for Network Operations Agents
@@ -96,7 +98,7 @@ Table of Contents
      7.1.  Normative References
      7.2.  Informative References
    Acknowledgments
-   Author's Address
+   Authors' Addresses
 
 1.  Introduction
 
@@ -144,7 +146,7 @@ Table of Contents
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
    "OPTIONAL" in this document are to be interpreted as described in BCP
-   14 RFC2119 [RFC8174] when, and only when, they appear in all
+   14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals.
 
    This document uses the following terms as defined in the ICON Problem
@@ -158,6 +160,12 @@ Table of Contents
 
    *  *Intervention*
 
+   *  *Accountability*
+
+   *  *Attribution*
+
+   *  *Agent Drift*
+
    This document defines the following additional terms in the context
    of autonomous network operations:
 
@@ -167,12 +175,14 @@ Table of Contents
    perform relevant operations.  Its operations may affect network
    resources, device configurations, or network services.
 
-   *Supervisory System:* A system responsible for supervising the
-   runtime behavior of Network Operations Agents.  It includes relevant
-   supervisory functions and human operators.  The Supervisory System
-   can obtain agent runtime information and apply control policies or
-   initiate interventions based on predefined policies or decisions made
-   by human operators.
+   *Supervisory System:* A logical system responsible for governing the
+   runtime behavior of Network Operations Agents, corresponding to the
+   Agent Supervisory Plane together with Human Oversight roles as
+   defined in the ICON architecture.  It receives runtime observability
+   data from the Agent Enforcement Plane (where the agent runtime,
+   mediating gateways, and tool interfaces reside) and issues dynamic
+   policy constraints or runtime intervention commands based on
+   automated policies or human operator decisions.
 
    *Observability Information:* Information generated or collected
    during the operation of a Network Operations Agent and provided to
@@ -313,10 +323,19 @@ Table of Contents
    whether the corresponding operation was allowed, rejected, or
    otherwise handled.
 
-   Finally, guardrail checks are primarily intended to constrain or
+   Fourth, guardrail checks are primarily intended to constrain or
    validate behavior.  They do not necessarily provide the mechanisms
    required for runtime intervention when abnormal behavior, unexpected
    deviations, or potential risks are identified.
+
+   Finally, while internal model weights and transient inference context
+   remain outside supervisory scope, Network Operations Agents
+   frequently read from and write to persistent or shared memory stores
+   (such as external vector databases or cross-session context
+   repositories).  General-purpose guardrails rarely enforce policy
+   boundaries or emit state-modification events on these externalized
+   memory stores, leaving workflows vulnerable to corrupted or poisoned
+   context propagating across tasks and collaborating agents.
 
    Therefore, further clarification is needed on how guardrail
    mechanisms can be applied to Network Operations Agents, including the
@@ -368,7 +387,37 @@ Table of Contents
    association between behavioral deviations, network operational
    context, and subsequent supervisory actions.
 
-3.5.  Gap in the Existing Intervention Approaches
+3.5.  Gap in Quality gates
+
+   Three limitations characterize current implementation of quality
+   gate.
+
+   *  Implementation dependency on framework primitives.  Quality gate
+      behavior is entirely developer-constructed from framework-specific
+      primitives.  There is no standard quality gate interface, no
+      standard evaluation schema, no standard routing decision
+      vocabulary, and no standard AUDIT record format.  A quality gate
+      implemented in LangGraph is architecturally incompatible with one
+      implemented in CrewAI or AutoGen.  They cannot be governed,
+      observed, or audited through common infrastructure.
+
+   *  Absence of external observability: Quality gate evaluations remain
+      internal to the agent workflow.  No current framework exposes
+      standardized observable events showing which evaluation dimension
+      was assessed (performance drift vs. failure/safety violation),
+      what criteria or score applied, or why a specific routing or hold
+      decision occurred.
+
+   *  No central intervention and control.  Quality gate outcomes
+      particularly human review and/or rejection decisions are not
+      connected to a central control infrastructure.  A gate that routes
+      to human review pauses execution within the agent framework, but
+      that pause is not expressed as a standardized intervention signal
+      that a central control authority can monitor, escalate, or
+      resolve.  The gate operates in isolation from the broader
+      management and control stack.
+
+3.6.  Gap in the Existing Intervention Approaches
 
    Existing approaches to agent intervention provide mechanisms for
    interrupting or modifying agent behavior when certain conditions are
@@ -404,10 +453,19 @@ Table of Contents
    understand the status of relevant operations and their potential
    impact on network state.
 
-   Fourth, feedback on intervention results needs to be clarified.  The
-   Supervisory System may need to know whether an intervention
-   instruction has been received and applied, and what operational
-   status resulted from the intervention.
+   Fourth, feedback on intervention execution needs to accommodate
+   asynchronous, bounded-latency operation rather than assuming
+   synchronous real-time control.  The Supervisory System must be able
+   to distinguish acknowledging receipt of an intervention request from
+   confirming whether and how it took effect given the agent's current
+   execution context—including completed, partial, failed, superseded,
+   or unknown outcomes.  Furthermore, because an agent's workflow may
+   span heterogeneous execution components (such as orchestration
+   frameworks, sandboxes, tool interfaces, and delegated sub-agents)
+   with different lifecycles, intervention feedback must clarify the
+   target, execution scope, and enforcement guarantees established by
+   the response so the supervisor knows whether downstream operations
+   remain active.
 
    Finally, simply interrupting an agent may not be sufficient when its
    previous operations have already affected network state.  In such
@@ -421,7 +479,7 @@ Table of Contents
    for Network Operations Agents, including coordination with relevant
    network recovery capabilities where necessary.
 
-3.6.  Gap in the Existing Identity and Access Management Approaches
+3.7.  Gap in the Existing Identity and Access Management Approaches
 
    Identity and Access Management mechanisms provide functions for
    identifying agents and other entities, managing permissions, and
@@ -441,16 +499,16 @@ Table of Contents
    especially when multiple agents or external execution components are
    involved.
 
-   Second, the authorization associated with an operation needs to be
-   traceable.  Knowing the identity of an agent alone may not be
-   sufficient to determine whether a particular operation was performed
-   under the applicable authorization.  The authorization context
-   associated with the operation may also need to be available to the
-   Supervisory System.
-
-   It may also need to associate each operation with the identity of the
-   agent that initiated it and the authorization under which the
-   operation was performed.
+   Second, the authorization context and granular decision outcomes
+   associated with an operation need to be traceable.  Existing identity
+   and policy systems typically treat access decisions as binary
+   verdicts (permit or deny) at the point of execution, without natively
+   conveying intermediate states—such as holding a high-risk network
+   operation pending explicit human-in-the-loop approval—or preserving
+   the ordered record of individual policy checks evaluated (including
+   whether each check was attempted, its result, and any human approval
+   outcome) so the Supervisory System can trace a network change back to
+   its exact authorization chain.
 
    Third, delegated operations introduce additional complexity.  When an
    agent invokes another agent or an external capability to perform an
@@ -469,7 +527,7 @@ Table of Contents
    and made available to the Supervisory System, while reusing existing
    identity and access management mechanisms where applicable.
 
-3.7.  Gap in the AUDIT Architecture Approach
+3.8.  Gap in the AUDIT Architecture Approach
 
    The AUDIT architecture addresses agent delegation and interaction
    traceability.  It provides a basis for recording and verifying
@@ -759,19 +817,14 @@ Table of Contents
               n.d., <https://github.com/aaif/wg-observability-and-
               traceability/blob/main/charter/CHARTER.md>.
 
-   [I-D.kuehlewind-audit-architecture]
-              Kuehlewind, M. and H. Birkholz, "An Architecture for
-              Auditing Agent Delegation and Interactions", Work in
-              Progress, Internet-Draft, Work in Progress, n.d.,
-              <https://datatracker.ietf.org/doc/html/Work in Progress>.
-
    [I-D.wnd-opsawg-icon-ps]
               Wu, Q., Ceccarelli, D., Li, Z., Contreras, L. M., and D.
-              King, "Problem Statement for Observability, Intervention
-              and Control (I&C) in Multi-Agent Autonomous Networks",
-              Work in Progress, Internet-Draft, draft-wnd-opsawg-icon-
-              ps-01, 2026, <https://datatracker.ietf.org/doc/html/draft-
-              wnd-opsawg-icon-ps-01>.
+              King, "Problem Statement for Autonomous Agent
+              Observability, Intervention and Control (I&C) in Multi-
+              Agent Autonomous Networks", Work in Progress, Internet-
+              Draft, draft-wnd-opsawg-icon-ps-02, 16 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-
+              icon-ps-02>.
 
    [OTel]     "OpenTelemetry", n.d., <https://opentelemetry.io/>.
 
@@ -788,7 +841,12 @@ Acknowledgments
 
    TODO acknowledge.
 
-Author's Address
+Authors' Addresses
+
+   Cheng Zhou
+   China Mobile
+   Email: zhouchengyjy@chinamobile.com
+
 
    TODO - Author Name
    TODO - Organization
