@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-24T04:24:15.695469+00:00",
+  "timestamp": "2026-12-27T03:44:02.949173+00:00",
   "repo": "billwuqin/ICON-Gap-Analysis",
   "labels": [
     {
@@ -55,5 +55,231 @@
     }
   ],
   "issues": [],
-  "pulls": []
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOWbyO688AAAABZxv6tQ",
+      "title": "Update terminology section to align with problem statement",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/1",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-24T10:14:34Z",
+      "updatedAt": "2026-12-24T10:16:40Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "bf1df517aeb522264edcb698f1ee57232b1527d1",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-1",
+      "headRefOid": "9ef7cded7cb9d835c52c528251c3d34fa38c1042",
+      "closedAt": "2026-12-24T10:16:40Z",
+      "mergedAt": "2026-12-24T10:16:40Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "b2f667abdb77c42780286ff0c7be5e0c11815e96"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABgxx8tQ",
+          "commit": {
+            "abbreviatedOid": "e3505c4"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-24T10:15:08Z",
+          "updatedAt": "2026-12-24T10:15:08Z",
+          "comments": [
+            {
+              "originalPosition": 6,
+              "body": "````suggestion\n- **Agent Drift**\n````",
+              "createdAt": "2026-12-24T10:15:08Z",
+              "updatedAt": "2026-12-24T10:15:08Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "PR_kwDOWbyO688AAAABZx1psw",
+      "title": "Gap in Quality gates",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/2",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-24T10:20:18Z",
+      "updatedAt": "2026-12-24T10:21:45Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "b2f667abdb77c42780286ff0c7be5e0c11815e96",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-2",
+      "headRefOid": "38c2251305a2fc72cf82c21963a52992d82efd1d",
+      "closedAt": "2026-12-24T10:21:44Z",
+      "mergedAt": "2026-12-24T10:21:44Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "348cfc69991d30873f4175d7157d1c8e3c600253"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 3,
+      "id": "PR_kwDOWbyO688AAAABZx7YdQ",
+      "title": "asynchronous bounded-latency timing, non-binary outcome states",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/3",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-24T10:25:54Z",
+      "updatedAt": "2026-12-24T10:50:10Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "348cfc69991d30873f4175d7157d1c8e3c600253",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-3",
+      "headRefOid": "5481f39d714cc6c90125d9f3619d9c544aa7defa",
+      "closedAt": "2026-12-24T10:50:10Z",
+      "mergedAt": "2026-12-24T10:50:10Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "ed1ca9f252740bd72364d8aee552db71ad91ce75"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 4,
+      "id": "PR_kwDOWbyO688AAAABZyd8Ew",
+      "title": "Untrusted Self-Reporting & Shared Memory",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/4",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-24T10:58:58Z",
+      "updatedAt": "2026-12-24T11:01:14Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "ed1ca9f252740bd72364d8aee552db71ad91ce75",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-4",
+      "headRefOid": "96bc346605f40efc828390348426871dda58f6e4",
+      "closedAt": "2026-12-24T11:01:13Z",
+      "mergedAt": "2026-12-24T11:01:13Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "177a317c1bd0aa658f5c782938ce05c18d395492"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 5,
+      "id": "PR_kwDOWbyO688AAAABZyiC9w",
+      "title": "Update the gap in IAM",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/5",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-24T11:02:41Z",
+      "updatedAt": "2026-12-24T11:03:46Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "177a317c1bd0aa658f5c782938ce05c18d395492",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-5",
+      "headRefOid": "2d5a30379e99034df59b8380b62301f0faea425d",
+      "closedAt": "2026-12-24T11:03:45Z",
+      "mergedAt": "2026-12-24T11:03:45Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "35465fbb7ebdd52a0111c96e85945c04b652bf09"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 6,
+      "id": "PR_kwDOWbyO688AAAABaFk3KQ",
+      "title": "Update author info and enhance quality gates section",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/6",
+      "state": "MERGED",
+      "author": "Dreamer-danyang",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Added new author information and expanded on the limitations of quality gates for autonomous operations, detailing the need for standardized interfaces and continuous supervision.",
+      "createdAt": "2026-12-25T09:56:58Z",
+      "updatedAt": "2026-12-25T11:03:44Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "1c4a6cabf493d288a50be17ad3478da478655314",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "danyang-patch-1",
+      "headRefOid": "a57a6307d5499b45295a8f6ac0bdb735658d8834",
+      "closedAt": "2026-12-25T11:03:44Z",
+      "mergedAt": "2026-12-25T11:03:44Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "43e5e9683d13cc2013108887fe9211588ed15529"
+      },
+      "comments": [
+        {
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Fine with the updates.",
+          "createdAt": "2026-12-25T10:31:34Z",
+          "updatedAt": "2026-12-25T10:31:34Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 7,
+      "id": "PR_kwDOWbyO688AAAABaF4ygQ",
+      "title": "add Gap in AAIF for Agent Observability - Update draft-wnd-icon-gap-a\u2026",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/7",
+      "state": "MERGED",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "\u2026nalysis.md\n\nadd section of Gap in AAIF for Agent Observability",
+      "createdAt": "2026-12-25T10:22:48Z",
+      "updatedAt": "2026-12-25T11:03:36Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "1c4a6cabf493d288a50be17ad3478da478655314",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "chengzhou-patch-1",
+      "headRefOid": "e26763b16da067a94f39d70476c647b7b1520a58",
+      "closedAt": "2026-12-25T11:03:36Z",
+      "mergedAt": "2026-12-25T11:03:36Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "a186fe0c1954458dbfb4cba2285f721cb9157d4c"
+      },
+      "comments": [],
+      "reviews": []
+    }
+  ]
 }
