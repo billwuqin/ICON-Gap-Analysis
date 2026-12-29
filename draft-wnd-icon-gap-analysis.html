@@ -1090,6 +1090,7 @@ svg {
 </div>
 <div class="author">
       <div class="author-name">J. Kintzele</div>
+<div class="org">J. DIESEL NY</div>
 </div>
 </dd>
 </dl>
@@ -1246,9 +1247,9 @@ svg {
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
 <p id="section-1-1">With the development of autonomous networks, AI agents are increasingly being applied to network analysis, decision-making, and operational activities. A Network Operations Agent can analyze network conditions and invoke network management or control capabilities to perform operations such as fault handling, network resource adjustment, performance analysis, and network optimization.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">Unlike general information processing, operations performed by a Network Operations Agent may affect network resources, device configurations, and network services. Some operations may have a significant impact on network operation. Therefore, recording only an agent's inputs, outputs, and execution logs may be insufficient to meet the observability and governance requirements of autonomous network operations.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-2">Unlike general information processing, operations performed by a Network Operations Agent may affect network resources, device configurations, and network services. Some operations may have a significant impact on network operation. Therefore, recording only an agent's inputs, outputs, and execution logs may be insufficient to meet the observability and governance requirements <span>[<a href="#I-D.mcw-opsawg-icon-requirements" class="cite xref">I-D.mcw-opsawg-icon-requirements</a>]</span> of autonomous network operations.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">The behavior of a Network Operations Agent needs to be observable so that a Supervisory System can understand its operational status, relevant context, operation events, and results. Its operations also need to be subject to appropriate control so that the agent acts within defined permissions and behavior boundaries. When abnormal behavior, unexpected deviations, or potential risks occur, the Supervisory System needs to be able to initiate intervention and obtain feedback on the intervention results.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">Existing work has addressed different aspects of agent observability and governance, including OpenTelemetry-based observability, AI Guardrails, Agent Drift Analysis, intervention approaches, identity and access management, and auditability. These efforts provide useful technical foundations. However, the requirements for applying these approaches to Network Operations Agents need to be further clarified.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-4">Existing work has addressed different aspects of agent observability and governance, including OpenTelemetry-based observability, AI Guardrails, Agent Drift Analysis, intervention approaches, identity and access management, and auditability. These efforts provide useful technical foundations. However, the requirements <span>[<a href="#I-D.mcw-opsawg-icon-requirements" class="cite xref">I-D.mcw-opsawg-icon-requirements</a>]</span> for applying these approaches to Network Operations Agents need to be further clarified.<a href="#section-1-4" class="pilcrow">¶</a></p>
 <p id="section-1-5">This document analyzes the gaps between existing approaches and the requirements for Network Operations Agents in autonomous network operations scenarios. Based on this analysis, it identifies potential areas for standardization within ICON, focusing on the observability, control, and intervention of Network Operations Agents and the interactions between the Supervisory System and the agents.<a href="#section-1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1575,12 +1576,12 @@ requirements for Network Operations Agents, including coordination with relevant
 <p id="section-3.7-1">Agent Identity and Authorization Mechanisms address the limitations of traditional Identity and Access Management (IAM) models-
 which assume static human users or deterministic software processes - by governing dynamic, autonomous agents at the identity,
 runtime-isolation, and policy-decision layers. In current deployments, these mechanisms combine runtime sandbox isolation,
-least-privilege workload identities and short-lived credentials (such as WIMSE, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> scopes, and narrow-scope
-JWTs), and external Policy Decision Points (PDPs) that dynamically adjust permissions based on real-time behavioral trust scores.
-Rather than embedding custom access control inside the agent framework, emerging architectures decouple policy evaluation into an
-external authorization layer that returns explicit outcomes—including allow, deny, or deferral ("held for human decision") for
-high-impact actions—enabling a supervision plane to pause execution for human-in-the-loop approval and record the end-to-end
-approval chain.<a href="#section-3.7-1" class="pilcrow">¶</a></p>
+least-privilege workload identities and short-lived credentials (such as WIMSE <span>[<a href="#I-D.ietf-wimse-arch" class="cite xref">I-D.ietf-wimse-arch</a>]</span>, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>
+scopes, and narrow-scope JWTs), and external Policy Decision Points (PDPs) that dynamically adjust permissions based on real-time
+behavioral trust scores. Rather than embedding custom access control inside the agent framework, emerging architectures decouple
+policy evaluation into an external authorization layer that returns explicit outcomes—including allow, deny, or deferral ("held
+for human decision") for high-impact actions—enabling a supervision plane to pause execution for human-in-the-loop approval and
+record the end-to-end approval chain.<a href="#section-3.7-1" class="pilcrow">¶</a></p>
 <p id="section-3.7-2">For Network Operations Agents, identity and authorization information is essential to determining whether an agent is permitted
 to perform a particular network operation. However, existing identity and access management approaches do not necessarily define
 all the information associations required for supervising individual network operations:<a href="#section-3.7-2" class="pilcrow">¶</a></p>
@@ -1620,9 +1621,9 @@ where applicable.<a href="#section-3.7-4" class="pilcrow">¶</a></p>
         <h3 id="name-gap-in-agent-to-human-a2h-p">
 <a href="#section-3.8" class="section-number selfRef">3.8. </a><a href="#name-gap-in-agent-to-human-a2h-p" class="section-name selfRef">Gap in Agent-to-Human (A2H) Protocol</a>
         </h3>
-<p id="section-3.8-1">The Agent-to-Human (A2H) protocol defines an open, channel-agnostic communication and consent interface that enables
+<p id="section-3.8-1">The Agent-to-Human (A2H) protocol <span>[<a href="#A2H" class="cite xref">A2H</a>]</span> defines an open, channel-agnostic communication and consent interface that enables
 autonomous agents to interact with human reviewers across messaging channels (such as SMS, push notifications, voice, or email).
-Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT—A2H allows an agent to
+Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT - A2H allows an agent to
 pause its own workflow, request human input or cryptographically signed approval (e.g., via JWS or WebAuthn), and track
 message-delivery states (PENDING, SENT, WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).<a href="#section-3.8-1" class="pilcrow">¶</a></p>
 <p id="section-3.8-2">For Network Operations Agents, A2H provides a useful transport mechanism for delivering human-in-the-loop approval prompts and
@@ -1663,7 +1664,7 @@ focus on the supervisory control, out-of-band enforcement, and outcome-verificat
         <h3 id="name-gap-in-sandbox-runtime-enfo">
 <a href="#section-3.9" class="section-number selfRef">3.9. </a><a href="#name-gap-in-sandbox-runtime-enfo" class="section-name selfRef">Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)</a>
         </h3>
-<p id="section-3.9-1">Sandbox runtime environments—such as NVIDIA OpenShell—operate as OS- and network-level Policy Enforcement Points (PEPs) for
+<p id="section-3.9-1">Sandbox runtime environments—such as NVIDIA OpenShell <span>[<a href="#NVIDIA-OPENSHELL" class="cite xref">NVIDIA-OPENSHELL</a>]</span> - operate as OS- and network-level Policy Enforcement Points (PEPs) for
 individual agent workloads within an enforcement plane. By isolating the agent inside a network-severed sandbox and enforcing
 Linux Landlock filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules outside the agent's process space, sandbox
 runtimes provide non-bypassable containment and emit host- and proxy-level boundary telemetry (process executions, filesystem
@@ -1704,8 +1705,8 @@ supervisory semantics, control interfaces, and audit correlations around them.<a
 <a href="#section-3.10" class="section-number selfRef">3.10. </a><a href="#name-gap-in-external-policy-deci" class="section-name selfRef">Gap in External Policy Decision Points (Cedar and Rego)</a>
         </h3>
 <p id="section-3.10-1">Operational and safety policies can be authored in declarative policy languages such as Rego (evaluated by Open Policy Agent, OPA) or
-Cedar. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
-engine. Instead, engines such as Cedar and OPA act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
+Cedar <span>[<a href="#CEDAR" class="cite xref">CEDAR</a>]</span>. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
+engine. Instead, engines such as Cedar and OPA <span>[<a href="#OPA-REGO" class="cite xref">OPA-REGO</a>]</span> act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
 policy-evaluation functions consumed by ICON's supervisory and enforcement planes—including pre-action authorization checks, deterministic
 guardrail validation, least-privilege access evaluation, rule precedence resolution, and structured decision logging.<a href="#section-3.10-1" class="pilcrow">¶</a></p>
 <p id="section-3.10-2">For Network Operations Agents, external PDPs provide a mature foundation for evaluating individual policy rules. However, several gaps
@@ -1790,7 +1791,7 @@ out-of-band supervisory interfaces, enforcement seams, and outcome-verification 
         <h3 id="name-gap-in-the-audit-architectu">
 <a href="#section-3.12" class="section-number selfRef">3.12. </a><a href="#name-gap-in-the-audit-architectu" class="section-name selfRef">Gap in the AUDIT Architecture Approach</a>
         </h3>
-<p id="section-3.12-1">The AUDIT architecture addresses agent delegation and interaction traceability. It provides
+<p id="section-3.12-1">The AUDIT architecture <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span> addresses agent delegation and interaction traceability. It provides
 a basis for recording and verifying relevant interactions, including information related
 to identity, delegation, and authorization.<a href="#section-3.12-1" class="pilcrow">¶</a></p>
 <p id="section-3.12-2">For Network Operations Agents, such capabilities can support interaction traceability and
@@ -2010,13 +2011,41 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="A2H">[A2H]</dt>
+        <dd>
+<span class="refAuthor">Twilio Labs / A2H Protocol Working Group</span>, <span class="refTitle">"Agent-to-Human (A2H) Protocol Specification"</span>, <time datetime="2026-02" class="refDate">February 2026</time>, <span>&lt;<a href="https://github.com/twilio-labs/Agent2Human">https://github.com/twilio-labs/Agent2Human</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="AAIF-O-T">[AAIF-O-T]</dt>
         <dd>
 <span class="refTitle">"Observability &amp; Traceability Working Group Charter"</span>, <span>n.d.</span>, <span>&lt;<a href="https://github.com/aaif/wg-observability-and-traceability/blob/main/charter/CHARTER.md">https://github.com/aaif/wg-observability-and-traceability/blob/main/charter/CHARTER.md</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="CEDAR">[CEDAR]</dt>
+        <dd>
+<span class="refAuthor">Cedar Policy Authors</span>, <span class="refTitle">"Cedar Policy Language Reference Guide"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://cedarpolicy.com">https://cedarpolicy.com</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-wimse-arch">[I-D.ietf-wimse-arch]</dt>
+        <dd>
+<span class="refAuthor">Salowey, J. A.</span>, <span class="refAuthor">Rosomakho, Y.</span>, and <span class="refAuthor">H. Tschofenig</span>, <span class="refTitle">"Workload Identity in a Multi System Environment (WIMSE) Architecture"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-wimse-arch-09</span>, <time datetime="2026-11-16" class="refDate">16 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-wimse-arch-09">https://datatracker.ietf.org/doc/html/draft-ietf-wimse-arch-09</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.kuehlewind-audit-architecture">[I-D.kuehlewind-audit-architecture]</dt>
+        <dd>
+<span class="refAuthor">Kühlewind, M.</span> and <span class="refAuthor">H. Birkholz</span>, <span class="refTitle">"An Architecture for Auditing Agent Delegation and Interactions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-kuehlewind-audit-architecture-01</span>, <time datetime="2026-09-07" class="refDate">7 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01">https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.mcw-opsawg-icon-requirements">[I-D.mcw-opsawg-icon-requirements]</dt>
+        <dd>
+<span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Ceccarelli, D.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">King, D.</span>, <span class="refAuthor">Fioccola, G.</span>, and <span class="refAuthor">C. Zhou</span>, <span class="refTitle">"Architecture and Requirements for Autonomous Agent Observability, Control and Intervention"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-mcw-opsawg-icon-requirements-05</span>, <time datetime="2026-12-27" class="refDate">27 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-mcw-opsawg-icon-requirements-05">https://datatracker.ietf.org/doc/html/draft-mcw-opsawg-icon-requirements-05</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.wnd-opsawg-icon-ps">[I-D.wnd-opsawg-icon-ps]</dt>
         <dd>
 <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Ceccarelli, D.</span>, <span class="refAuthor">Li, Z.</span>, <span class="refAuthor">Contreras, L. M.</span>, and <span class="refAuthor">D. King</span>, <span class="refTitle">"Problem Statement for Autonomous Agent Observability, Intervention and Control (I&amp;C) in Multi-Agent Autonomous Networks"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-wnd-opsawg-icon-ps-02</span>, <time datetime="2026-11-16" class="refDate">16 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-icon-ps-02">https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-icon-ps-02</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="NVIDIA-OPENSHELL">[NVIDIA-OPENSHELL]</dt>
+        <dd>
+<span class="refAuthor">NVIDIA Corporation</span>, <span class="refTitle">"NVIDIA OpenShell: Open, Secure Runtime for AI Agents"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://docs.nvidia.com/openshell/">https://docs.nvidia.com/openshell/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OPA-REGO">[OPA-REGO]</dt>
+        <dd>
+<span class="refAuthor">Cloud Native Computing Foundation (CNCF)</span>, <span class="refTitle">"Open Policy Agent (OPA) Policy Language (Rego) Documentation"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://openpolicyagent.org">https://openpolicyagent.org</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="OTel">[OTel]</dt>
         <dd>
@@ -2078,6 +2107,7 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 </address>
 <address class="vcard">
         <div dir="auto" class="left"><span class="fn nameRole">Justin Kintzele</span></div>
+<div dir="auto" class="left"><span class="org">J. DIESEL NY</span></div>
 </address>
 </section>
 </div>

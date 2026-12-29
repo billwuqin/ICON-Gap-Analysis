@@ -8,6 +8,7 @@ Intended status: Informational                              China Mobile
 Expires: 2 July 2027                                               X. Li
                                                                   Huawei
                                                              J. Kintzele
+                                                            J. DIESEL NY
                                                         29 December 2026
 
 
@@ -120,8 +121,8 @@ Table of Contents
    configurations, and network services.  Some operations may have a
    significant impact on network operation.  Therefore, recording only
    an agent's inputs, outputs, and execution logs may be insufficient to
-   meet the observability and governance requirements of autonomous
-   network operations.
+   meet the observability and governance requirements
+   [I-D.mcw-opsawg-icon-requirements] of autonomous network operations.
 
    The behavior of a Network Operations Agent needs to be observable so
    that a Supervisory System can understand its operational status,
@@ -136,9 +137,9 @@ Table of Contents
    and governance, including OpenTelemetry-based observability, AI
    Guardrails, Agent Drift Analysis, intervention approaches, identity
    and access management, and auditability.  These efforts provide
-   useful technical foundations.  However, the requirements for applying
-   these approaches to Network Operations Agents need to be further
-   clarified.
+   useful technical foundations.  However, the requirements
+   [I-D.mcw-opsawg-icon-requirements] for applying these approaches to
+   Network Operations Agents need to be further clarified.
 
    This document analyzes the gaps between existing approaches and the
    requirements for Network Operations Agents in autonomous network
@@ -568,16 +569,16 @@ Table of Contents
    governing dynamic, autonomous agents at the identity, runtime-
    isolation, and policy-decision layers.  In current deployments, these
    mechanisms combine runtime sandbox isolation, least-privilege
-   workload identities and short-lived credentials (such as WIMSE, OAuth
-   2.0 [RFC6749] scopes, and narrow-scope JWTs), and external Policy
-   Decision Points (PDPs) that dynamically adjust permissions based on
-   real-time behavioral trust scores.  Rather than embedding custom
-   access control inside the agent framework, emerging architectures
-   decouple policy evaluation into an external authorization layer that
-   returns explicit outcomes—including allow, deny, or deferral ("held
-   for human decision") for high-impact actions—enabling a supervision
-   plane to pause execution for human-in-the-loop approval and record
-   the end-to-end approval chain.
+   workload identities and short-lived credentials (such as WIMSE
+   [I-D.ietf-wimse-arch], OAuth 2.0 [RFC6749] scopes, and narrow-scope
+   JWTs), and external Policy Decision Points (PDPs) that dynamically
+   adjust permissions based on real-time behavioral trust scores.
+   Rather than embedding custom access control inside the agent
+   framework, emerging architectures decouple policy evaluation into an
+   external authorization layer that returns explicit outcomes—including
+   allow, deny, or deferral ("held for human decision") for high-impact
+   actions—enabling a supervision plane to pause execution for human-in-
+   the-loop approval and record the end-to-end approval chain.
 
    For Network Operations Agents, identity and authorization information
    is essential to determining whether an agent is permitted to perform
@@ -625,15 +626,15 @@ Table of Contents
 
 3.8.  Gap in Agent-to-Human (A2H) Protocol
 
-   The Agent-to-Human (A2H) protocol defines an open, channel-agnostic
-   communication and consent interface that enables autonomous agents to
-   interact with human reviewers across messaging channels (such as SMS,
-   push notifications, voice, or email).  Through structured interaction
-   intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and
-   SEND_RESULT—A2H allows an agent to pause its own workflow, request
-   human input or cryptographically signed approval (e.g., via JWS or
-   WebAuthn), and track message-delivery states (PENDING, SENT,
-   WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).
+   The Agent-to-Human (A2H) protocol [A2H] defines an open, channel-
+   agnostic communication and consent interface that enables autonomous
+   agents to interact with human reviewers across messaging channels
+   (such as SMS, push notifications, voice, or email).  Through
+   structured interaction intents—including INFORM, COLLECT, AUTHORIZE,
+   ESCALATE, and SEND_RESULT - A2H allows an agent to pause its own
+   workflow, request human input or cryptographically signed approval
+   (e.g., via JWS or WebAuthn), and track message-delivery states
+   (PENDING, SENT, WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).
 
    For Network Operations Agents, A2H provides a useful transport
    mechanism for delivering human-in-the-loop approval prompts and
@@ -682,15 +683,15 @@ Table of Contents
 
 3.9.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
 
-   Sandbox runtime environments—such as NVIDIA OpenShell—operate as OS-
-   and network-level Policy Enforcement Points (PEPs) for individual
-   agent workloads within an enforcement plane.  By isolating the agent
-   inside a network-severed sandbox and enforcing Linux Landlock
-   filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules
-   outside the agent's process space, sandbox runtimes provide non-
-   bypassable containment and emit host- and proxy-level boundary
-   telemetry (process executions, filesystem access, and proxy allow/
-   deny logs).
+   Sandbox runtime environments—such as NVIDIA OpenShell
+   [NVIDIA-OPENSHELL] - operate as OS- and network-level Policy
+   Enforcement Points (PEPs) for individual agent workloads within an
+   enforcement plane.  By isolating the agent inside a network-severed
+   sandbox and enforcing Linux Landlock filesystem rules, seccomp
+   syscall filters, and L7 HTTP proxy rules outside the agent's process
+   space, sandbox runtimes provide non-bypassable containment and emit
+   host- and proxy-level boundary telemetry (process executions,
+   filesystem access, and proxy allow/deny logs).
 
    For Network Operations Agents, sandbox runtimes provide a strong
    local enforcement boundary for containing untrusted or compromised
@@ -736,15 +737,16 @@ Table of Contents
 3.10.  Gap in External Policy Decision Points (Cedar and Rego)
 
    Operational and safety policies can be authored in declarative policy
-   languages such as Rego (evaluated by Open Policy Agent, OPA) or
-   Cedar.  Within the ICON architecture, the Policy Control Component is
-   policy-language agnostic and does not mandate a specific evaluation
-   engine.  Instead, engines such as Cedar and OPA act as pluggable,
-   external Policy Decision Points (PDPs) that fulfill discrete policy-
-   evaluation functions consumed by ICON's supervisory and enforcement
-   planes—including pre-action authorization checks, deterministic
-   guardrail validation, least-privilege access evaluation, rule
-   precedence resolution, and structured decision logging.
+   languages such as Rego (evaluated by Open Policy Agent, OPA) or Cedar
+   [CEDAR].  Within the ICON architecture, the Policy Control Component
+   is policy-language agnostic and does not mandate a specific
+   evaluation engine.  Instead, engines such as Cedar and OPA [OPA-REGO]
+   act as pluggable, external Policy Decision Points (PDPs) that fulfill
+   discrete policy-evaluation functions consumed by ICON's supervisory
+   and enforcement planes—including pre-action authorization checks,
+   deterministic guardrail validation, least-privilege access
+   evaluation, rule precedence resolution, and structured decision
+   logging.
 
    For Network Operations Agents, external PDPs provide a mature
    foundation for evaluating individual policy rules.  However, several
@@ -848,10 +850,10 @@ Table of Contents
 
 3.12.  Gap in the AUDIT Architecture Approach
 
-   The AUDIT architecture addresses agent delegation and interaction
-   traceability.  It provides a basis for recording and verifying
-   relevant interactions, including information related to identity,
-   delegation, and authorization.
+   The AUDIT architecture [I-D.kuehlewind-audit-architecture] addresses
+   agent delegation and interaction traceability.  It provides a basis
+   for recording and verifying relevant interactions, including
+   information related to identity, delegation, and authorization.
 
    For Network Operations Agents, such capabilities can support
    interaction traceability and provide information useful for auditing
@@ -1133,9 +1135,41 @@ Table of Contents
 
 7.2.  Informative References
 
+   [A2H]      Twilio Labs / A2H Protocol Working Group, "Agent-to-Human
+              (A2H) Protocol Specification", February 2026,
+              <https://github.com/twilio-labs/Agent2Human>.
+
    [AAIF-O-T] "Observability & Traceability Working Group Charter",
               n.d., <https://github.com/aaif/wg-observability-and-
               traceability/blob/main/charter/CHARTER.md>.
+
+   [CEDAR]    Cedar Policy Authors, "Cedar Policy Language Reference
+              Guide", 2026, <https://cedarpolicy.com>.
+
+   [I-D.ietf-wimse-arch]
+              Salowey, J. A., Rosomakho, Y., and H. Tschofenig,
+              "Workload Identity in a Multi System Environment (WIMSE)
+              Architecture", Work in Progress, Internet-Draft, draft-
+              ietf-wimse-arch-09, 16 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-wimse-
+              arch-09>.
+
+   [I-D.kuehlewind-audit-architecture]
+              Kühlewind, M. and H. Birkholz, "An Architecture for
+              Auditing Agent Delegation and Interactions", Work in
+              Progress, Internet-Draft, draft-kuehlewind-audit-
+              architecture-01, 7 September 2026,
+              <https://datatracker.ietf.org/doc/html/draft-kuehlewind-
+              audit-architecture-01>.
+
+   [I-D.mcw-opsawg-icon-requirements]
+              Wu, Q., Ceccarelli, D., Contreras, L. M., King, D.,
+              Fioccola, G., and C. Zhou, "Architecture and Requirements
+              for Autonomous Agent Observability, Control and
+              Intervention", Work in Progress, Internet-Draft, draft-
+              mcw-opsawg-icon-requirements-05, 27 December 2026,
+              <https://datatracker.ietf.org/doc/html/draft-mcw-opsawg-
+              icon-requirements-05>.
 
    [I-D.wnd-opsawg-icon-ps]
               Wu, Q., Ceccarelli, D., Li, Z., Contreras, L. M., and D.
@@ -1145,6 +1179,15 @@ Table of Contents
               Draft, draft-wnd-opsawg-icon-ps-02, 16 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-
               icon-ps-02>.
+
+   [NVIDIA-OPENSHELL]
+              NVIDIA Corporation, "NVIDIA OpenShell: Open, Secure
+              Runtime for AI Agents", December 2026,
+              <https://docs.nvidia.com/openshell/>.
+
+   [OPA-REGO] Cloud Native Computing Foundation (CNCF), "Open Policy
+              Agent (OPA) Policy Language (Rego) Documentation", 2026,
+              <https://openpolicyagent.org>.
 
    [OTel]     "OpenTelemetry", n.d., <https://opentelemetry.io/>.
 
@@ -1183,3 +1226,4 @@ Authors' Addresses
 
 
    Justin Kintzele
+   J. DIESEL NY
