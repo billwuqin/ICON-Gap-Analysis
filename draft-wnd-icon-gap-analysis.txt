@@ -116,6 +116,7 @@ Table of Contents
    7.  References
      7.1.  Normative References
      7.2.  Informative References
+   Appendix A.  Summary of Requirements-to-Gap Mapping
    Acknowledgments
    Authors' Addresses
 
@@ -1367,6 +1368,115 @@ Table of Contents
    [RFC6749]  Hardt, D., Ed., "The OAuth 2.0 Authorization Framework",
               RFC 6749, DOI 10.17487/RFC6749, October 2012,
               <https://www.rfc-editor.org/rfc/rfc6749>.
+
+Appendix A.  Summary of Requirements-to-Gap Mapping
+
+   The following table summarizes how the requirement groups in
+   [I-D.mcw-opsawg-icon-requirements] relate to the gaps analyzed in
+   this document.  Requirements are grouped by operational theme rather
+   than listed one by one; the normative requirement text remains in the
+   requirements document.
+
+   +=================+=================================================+
+   | Requirements    | Corresponding Gaps Analyzed in This Document    |
+   | from ICON Req   |                                                 |
+   | -05             |                                                 |
+   +=================+=================================================+
+   | Execution       | General agent traces and tool logs do not       |
+   | evidence,       | consistently bind reasoning, delegation,        |
+   | delegation      | context provenance, configuration diffs,        |
+   | context, and    | affected resources, and service outcomes.       |
+   | network-outcome | Successful tool or API execution is not         |
+   | correlation:    | equivalent to network-state convergence or      |
+   | OBS-1 to OBS-5, | SLA recovery.  Correlation identifiers and      |
+   | OBS-10, and     | reuse of existing network telemetry, alarm,     |
+   | OBS-13          | topology, and configuration-state mechanisms    |
+   |                 | remain to be clarified.  See OpenTelemetry      |
+   |                 | and AAIF gaps.                                  |
+   +-----------------+-------------------------------------------------+
+   | Evidence        | Audit and delegation records support post-      |
+   | protection,     | hoc attribution but do not by themselves        |
+   | privacy, and    | provide runtime policy enforcement or           |
+   | accountability: | intervention.  ICON still needs tamper-         |
+   | OBS-6 to OBS-9  | evident action records, data minimization       |
+   |                 | and redaction, and reverse correlation from     |
+   |                 | network events or alarms to the responsible     |
+   |                 | agent action, while reusing dedicated audit     |
+   |                 | frameworks where applicable.  See AUDIT gap.    |
+   +-----------------+-------------------------------------------------+
+   | Timing,         | Existing agent observability tools do not       |
+   | telemetry       | fully define network-oriented health and        |
+   | resilience,     | outcome metrics, telemetry backpressure and     |
+   | metrics, and    | loss detection, authoritative time-domain       |
+   | verification:   | association, or operator-verifiable             |
+   | OBS-11, OBS-12, | acceptance criteria.  Existing time             |
+   | OBS-14, OBS-18, | synchronization, network telemetry,             |
+   | and OBS-19      | benchmarking, and BPM-related work should be    |
+   |                 | reused rather than replaced.  These items       |
+   |                 | are cross-cutting rather than tied to a         |
+   |                 | single surveyed tool category.                  |
+   +-----------------+-------------------------------------------------+
+   | Drift, quality  | Drift detection is not consistently mapped      |
+   | gates, and      | to network impact, supervisory escalation,      |
+   | externalized    | or runtime intervention.  Quality gates         |
+   | memory: OBS-15  | remain largely workflow-bound and pre-          |
+   | to OBS-17       | execution oriented, while externalized or       |
+   |                 | shared agent memory writes lack standardized    |
+   |                 | state-change events, policy checks, and         |
+   |                 | rollback correlation.  See AI Guardrails,       |
+   |                 | Agent Drift Analysis, and Quality Gates         |
+   |                 | gaps.                                           |
+   +-----------------+-------------------------------------------------+
+   | Risk control,   | Inline guardrails and PDPs mainly evaluate      |
+   | action          | discrete payloads or actions.  Remaining        |
+   | validity, and   | gaps include network-specific risk and          |
+   | intent          | blast-radius semantics, cumulative multi-       |
+   | alignment:      | step impact, rate and concurrency control,      |
+   | CTL-1 to CTL-5  | temporal and context validity, cancellation     |
+   | and CTL-15      | semantics for queued/executing/completed        |
+   |                 | work, and continuous validation against         |
+   |                 | network intent.  See Guardrails, In-Band        |
+   |                 | Guardrail Servers, External PDP, and            |
+   |                 | Intervention gaps.                              |
+   +-----------------+-------------------------------------------------+
+   | Identity,       | Existing IAM, OAuth/WIMSE, NACM, PDP, and       |
+   | authorization,  | human-interaction mechanisms can be reused,     |
+   | approval, and   | but ICON needs per-action agent binding,        |
+   | escalation:     | separation of duties, fine-grained network      |
+   | CTL-6 to CTL-11 | permissions, held-approval state,               |
+   | and INT-3       | progressive authorization and revocation,       |
+   |                 | delegation boundaries, ordered decision         |
+   |                 | records, and preservation of runtime context    |
+   |                 | during escalation.  See IAM, External PDP,      |
+   |                 | and A2H gaps.                                   |
+   +-----------------+-------------------------------------------------+
+   | Policy          | A single policy engine or agent runtime does    |
+   | precedence,     | not resolve cross-domain supervisor             |
+   | concurrency,    | precedence, shared-resource conflicts,          |
+   | resilience, and | change attribution, degraded control-plane      |
+   | federation:     | behavior, management-plane recovery, dynamic    |
+   | CTL-12 to       | boundary adaptation, or federated authority.    |
+   | CTL-14 and      | Local domains retain execution authority,       |
+   | CTL-16 to       | while cross-domain supervision requires         |
+   | CTL-20          | mediated policy, conflict, transaction, and     |
+   |                 | recovery semantics.  See External PDP,          |
+   |                 | Sandbox, and Intervention gaps.                 |
+   +-----------------+-------------------------------------------------+
+   | Runtime         | Framework-specific pause, cancel, kill-         |
+   | interruption,   | switch, and compensation mechanisms lack a      |
+   | rollback,       | common supervisory interface and receipts       |
+   | recovery, and   | distinguishing command acceptance,              |
+   | correction:     | enforcement, in-flight network-operation        |
+   | INT-1, INT-2,   | state, partial completion, rollback or          |
+   | and INT-4       | compensation result, and post-action            |
+   |                 | verification.  Correction also requires         |
+   |                 | standardized ways to refine intent, add         |
+   |                 | constraints, update context, or modify          |
+   |                 | pending actions.  See Intervention and          |
+   |                 | Sandbox Runtime Enforcement gaps.               |
+   +-----------------+-------------------------------------------------+
+
+        Table 5: Summary of ICON Requirements and Corresponding Gaps
 
 Acknowledgments
 
