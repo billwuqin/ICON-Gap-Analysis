@@ -1491,41 +1491,56 @@ from scratch.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
         <h3 id="name-gap-in-the-existing-interve">
 <a href="#section-3.6" class="section-number selfRef">3.6. </a><a href="#name-gap-in-the-existing-interve" class="section-name selfRef">Gap in the Existing Intervention Approaches</a>
         </h3>
-<p id="section-3.6-1">Existing approaches to agent intervention provide mechanisms for interrupting or modifying agent
-behavior when certain conditions are met. Depending on the implementation, intervention may include
-stopping an agent's operation, interrupting an ongoing interaction, or preventing further actions.<a href="#section-3.6-1" class="pilcrow">¶</a></p>
-<p id="section-3.6-2">For Network Operations Agents, intervention needs to take account of the potential impact of
-operations on network resources, device configurations, and network services. Existing intervention
-approaches provide useful mechanisms, but several aspects require further clarification.<a href="#section-3.6-2" class="pilcrow">¶</a></p>
-<p id="section-3.6-3">First, a consistent interaction mechanism between the Supervisory System and a Network Operations
-Agent for initiating intervention is not necessarily defined. Intervention mechanisms may be provided
-within individual agent frameworks or execution environments. The information and interaction semantics
-needed for an external Supervisory System to initiate intervention and obtain feedback may therefore
-differ across implementations.<a href="#section-3.6-3" class="pilcrow">¶</a></p>
-<p id="section-3.6-4">Second, intervention requirements may extend beyond simply stopping an agent. Depending on the
-operational situation, it may be necessary to suspend ongoing operations, prevent subsequent
-operations, or take other appropriate actions. The types and semantics of intervention applicable
-to network operations need further clarification.<a href="#section-3.6-4" class="pilcrow">¶</a></p>
-<p id="section-3.6-5">Third, interrupting an agent does not necessarily indicate the status of operations that have
-already been initiated. An operation may have completed, been partially applied, or been interrupted
-while in progress. The Supervisory System needs sufficient information to understand the status of
-relevant operations and their potential impact on network state.<a href="#section-3.6-5" class="pilcrow">¶</a></p>
-<p id="section-3.6-6">Fourth, feedback on intervention execution needs to accommodate asynchronous, bounded-latency
-operation rather than assuming synchronous real-time control. The Supervisory System must be able
-to distinguish acknowledging receipt of an intervention request from confirming whether and how
-it took effect given the agent's current execution context—including completed, partial, failed,
-superseded, or unknown outcomes. Furthermore, because an agent's workflow may span heterogeneous
-execution components (such as orchestration frameworks, sandboxes, tool interfaces, and delegated
-sub-agents) with different lifecycles, intervention feedback must clarify the target, execution
-scope, and enforcement guarantees established by the response so the supervisor knows whether
-downstream operations remain active.<a href="#section-3.6-6" class="pilcrow">¶</a></p>
-<p id="section-3.6-7">Finally, simply interrupting an agent may not be sufficient when its previous operations have
-already affected network state. In such cases, an appropriate network recovery action may be
-required. The relationship between agent intervention and existing network management or
-control mechanisms for recovery therefore needs to be considered.<a href="#section-3.6-7" class="pilcrow">¶</a></p>
-<p id="section-3.6-8">Therefore, further clarification is needed on the intervention types, interaction semantics,
-execution status, and feedback requirements for Network Operations Agents, including
-coordination with relevant network recovery capabilities where necessary.<a href="#section-3.6-8" class="pilcrow">¶</a></p>
+<p id="section-3.6-1">Agent Runtime Intervention provides structured mechanisms to pause, redirect, roll back, or terminate an autonomous agent's
+execution when it encounters infinite reasoning loops, behavioral drift, operational deadlocks, or policy boundary violations.
+Unlike brute-force infrastructure overrides - such as process termination or credential revocation, which destroy execution
+state and can leave network configurations partially applied - runtime intervention aims to support graceful task suspension,
+state-aware recovery, and mid-workflow command or human-in-the-loop (HITL) guidance injection. In current practice, intervention
+is realized through three primary approaches: repurposed infrastructure-level controls (process kills or account suspension),
+framework-specific interaction primitives (such as native checkpointing and pause/resume hooks in LangGraph or iteration limits
+in CrewAI), and emerging external kill-switch toolkits (such as the Microsoft Agent Control Toolkit), which remain largely
+bound to single-vendor or single-framework ecosystems.<a href="#section-3.6-1" class="pilcrow">¶</a></p>
+<p id="section-3.6-2">For Network Operations Agents, intervention needs to take account of the potential impact of operations on network resources,
+device configurations, and network services. Existing intervention approaches provide useful mechanisms, but several aspects
+require further clarification:<a href="#section-3.6-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.6-3.1">
+            <p id="section-3.6-3.1.1">Lack of Standardized Supervision-to-Agent Intervention Interfaces: A consistent interaction mechanism between the Supervisory
+System and a Network Operations Agent for initiating intervention is not necessarily defined. Intervention mechanisms are
+often embedded within individual agent frameworks or execution environments, meaning the information and interaction semantics
+needed for an external Supervisory System to initiate intervention and obtain feedback differ across implementations.<a href="#section-3.6-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.6-3.2">
+            <p id="section-3.6-3.2.1">Insufficient Network-Specific Intervention Semantics: Intervention requirements extend beyond simply stopping an agent.
+Depending on the operational situation, it may be necessary to suspend ongoing operations, prevent subsequent operations,
+or apply other graded control actions. The types and semantics of intervention applicable to network operations need further
+clarification.<a href="#section-3.6-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.6-3.3">
+            <p id="section-3.6-3.3.1">Ambiguity in In-Flight Network Operation Status: Interrupting an agent does not necessarily indicate the status of operations
+that have already been initiated. An operation may have completed, been partially applied, or been interrupted while in progress.
+The Supervisory System needs sufficient information to understand the status of relevant operations and their potential impact
+on network state.<a href="#section-3.6-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.6-3.4">
+            <p id="section-3.6-3.4.1">Asynchronous Feedback and Multi-Component Enforcement Guarantees: Feedback on intervention execution needs to accommodate
+asynchronous, bounded-latency operation rather than assuming synchronous real-time control. The Supervisory System must be
+able to distinguish acknowledging receipt of an intervention request from confirming whether and how it took effect given
+the agent's current execution context—including completed, partial, failed, superseded, or unknown outcomes. Furthermore,
+because an agent's workflow may span heterogeneous execution components (such as orchestration frameworks, sandboxes, tool
+interfaces, and delegated sub-agents) with different lifecycles, intervention feedback must clarify the target, execution
+scope, and enforcement guarantees established by the response so the supervisor knows whether downstream operations remain
+active.<a href="#section-3.6-3.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.6-3.5">
+            <p id="section-3.6-3.5.1">Unclear Coordination with Network State Recovery: Simply interrupting an agent may not be sufficient when its previous
+operations have already affected network state. In such cases, an appropriate network recovery action may be required.
+The relationship between agent intervention and existing network management or control mechanisms for recovery therefore
+needs to be considered.<a href="#section-3.6-3.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.6-4">Therefore, further clarification is needed on the intervention types, interaction semantics, execution status, and feedback
+requirements for Network Operations Agents, including coordination with relevant network recovery capabilities where necessary.<a href="#section-3.6-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="gap-in-the-existing-identity-and-access-management-approaches">
@@ -1533,35 +1548,47 @@ coordination with relevant network recovery capabilities where necessary.<a href
         <h3 id="name-gap-in-the-existing-identit">
 <a href="#section-3.7" class="section-number selfRef">3.7. </a><a href="#name-gap-in-the-existing-identit" class="section-name selfRef">Gap in the Existing Identity and Access Management Approaches</a>
         </h3>
-<p id="section-3.7-1">Identity and Access Management mechanisms provide functions for identifying agents and other
-entities, managing permissions, and controlling access to resources. These mechanisms are
-important when an agent invokes external capabilities or performs operations on behalf of
-another entity.<a href="#section-3.7-1" class="pilcrow">¶</a></p>
-<p id="section-3.7-2">For Network Operations Agents, identity and authorization information is relevant to determining
-whether an agent is permitted to perform a particular network operation. However, existing
-identity and access management approaches do not necessarily define all the information associations
-required for supervising individual network operations.<a href="#section-3.7-2" class="pilcrow">¶</a></p>
-<p id="section-3.7-3">First, the relationship between agent identity and individual network operations needs to be made
-explicit. The Supervisory System may need to identify which agent initiated a particular operation,
-especially when multiple agents or external execution components are involved.<a href="#section-3.7-3" class="pilcrow">¶</a></p>
-<p id="section-3.7-4">Second, the authorization context and granular decision outcomes associated with an operation need
-to be traceable. Existing identity and policy systems typically treat access decisions as binary
-verdicts (permit or deny) at the point of execution, without natively conveying intermediate
-states—such as holding a high-risk network operation pending explicit human-in-the-loop approval—or
-preserving the ordered record of individual policy checks evaluated (including whether each check
-was attempted, its result, and any human approval outcome) so the Supervisory System can trace a
-network change back to its exact authorization chain.<a href="#section-3.7-4" class="pilcrow">¶</a></p>
-<p id="section-3.7-5">Third, delegated operations introduce additional complexity. When an agent invokes another agent
-or an external capability to perform an operation, the relationship between the initiating agent,
-the delegated entity, and the authorization under which the operation is performed may need to be
-represented consistently.<a href="#section-3.7-5" class="pilcrow">¶</a></p>
-<p id="section-3.7-6">Finally, different identity and authorization models may be used across agent frameworks and
-network management domains. Further clarification may be needed on the information and interaction
-requirements that allow the Supervisory System to understand identity and authorization information
-across these environments.<a href="#section-3.7-6" class="pilcrow">¶</a></p>
-<p id="section-3.7-7">Therefore, further clarification is needed on how identity and authorization information can be
-associated with network operations and made available to the Supervisory System, while reusing
-existing identity and access management mechanisms where applicable.<a href="#section-3.7-7" class="pilcrow">¶</a></p>
+<p id="section-3.7-1">Agent Identity and Authorization Mechanisms address the limitations of traditional Identity and Access Management (IAM) models-
+which assume static human users or deterministic software processes - by governing dynamic, autonomous agents at the identity,
+runtime-isolation, and policy-decision layers. In current deployments, these mechanisms combine runtime sandbox isolation,
+least-privilege workload identities and short-lived credentials (such as WIMSE, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> scopes, and narrow-scope
+JWTs), and external Policy Decision Points (PDPs) that dynamically adjust permissions based on real-time behavioral trust scores.
+Rather than embedding custom access control inside the agent framework, emerging architectures decouple policy evaluation into an
+external authorization layer that returns explicit outcomes—including allow, deny, or deferral ("held for human decision") for
+high-impact actions—enabling a supervision plane to pause execution for human-in-the-loop approval and record the end-to-end
+approval chain.<a href="#section-3.7-1" class="pilcrow">¶</a></p>
+<p id="section-3.7-2">For Network Operations Agents, identity and authorization information is essential to determining whether an agent is permitted
+to perform a particular network operation. However, existing identity and access management approaches do not necessarily define
+all the information associations required for supervising individual network operations:<a href="#section-3.7-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.7-3.1">
+            <p id="section-3.7-3.1.1">Missing Explicit Binding Between Agent Identity and Individual Operations: The relationship between agent identity and
+individual network operations needs to be made explicit. The Supervisory System must be able to identify which specific
+agent instance initiated a particular operation, especially when multiple agents or external execution components are
+involved.<a href="#section-3.7-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.7-3.2">
+            <p id="section-3.7-3.2.1">Incomplete Authorization Context and Granular Decision Traceability: Existing identity and policy systems typically treat access
+decisions as binary verdicts (permit or deny) at the point of execution, without natively conveying intermediate states -
+such as holding a high-risk network operation pending explicit human-in-the-loop approval—or preserving the ordered record of
+individual policy checks evaluated (including whether each check was attempted, its result, and any human approval outcome)
+so the Supervisory System can trace a network change back to its exact authorization chain.<a href="#section-3.7-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.7-3.3">
+            <p id="section-3.7-3.3.1">Unstandardized Representation of Delegated Authority: Delegated operations introduce additional complexity. When an agent
+invokes another agent or an external capability to perform an operation, the relationship between the initiating agent, the
+delegated entity, and the authorization scope under which the operation is performed must be represented consistently.<a href="#section-3.7-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.7-3.4">
+            <p id="section-3.7-3.4.1">Cross-Domain Identity and Policy Model Heterogeneity: Different identity and authorization models may be used across agent
+frameworks and network management domains. Further clarification is needed on the information and interaction requirements
+that allow the Supervisory System to interpret and correlate identity and authorization records across heterogeneous
+environments.<a href="#section-3.7-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.7-4">Therefore, further clarification is needed on how identity and authorization information can be associated with network
+operations and made available to the Supervisory System, while reusing existing identity and access management mechanisms
+where applicable.<a href="#section-3.7-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="gap-in-the-audit-architecture-approach">
@@ -1792,8 +1819,12 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 <span class="refTitle">"Agent Control Standard (ACS)"</span>, <span>n.d.</span>, <span>&lt;<a href="https://genai.owasp.org/resource/agent-control-standard-acs/">https://genai.owasp.org/resource/agent-control-standard-acs/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="OWASP-AOS">[OWASP-AOS]</dt>
-      <dd>
+        <dd>
 <span class="refTitle">"Agent Observability Standard"</span>, <span>n.d.</span>, <span>&lt;<a href="https://aos.owasp.org/aos/">https://aos.owasp.org/aos/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6749">[RFC6749]</dt>
+      <dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
