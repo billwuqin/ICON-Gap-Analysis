@@ -5,9 +5,9 @@
 Network Working Group                                            C. Zhou
 Internet-Draft                                                   D. Chen
 Intended status: Informational                              China Mobile
-Expires: 28 June 2027                                       T. - A. Name
-                                                     TODO - Organization
-                                                        25 December 2026
+Expires: 2 July 2027                                               X. Li
+                                                                  Huawei
+                                                        29 December 2026
 
 
   Gap Analysis of Observability, Control, and Intervention for Network
@@ -57,7 +57,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 28 June 2027.
+   This Internet-Draft will expire on 2 July 2027.
 
 Copyright Notice
 
@@ -865,6 +865,6 @@ Authors' Addresses
    Email: chendanyang@chinamobile.com
 
 
-   TODO - Author Name
-   TODO - Organization
-   Email: TODO - Email Address
+   Xiao Li
+   Huawei
+   Email: lixiao33@huawei.com
