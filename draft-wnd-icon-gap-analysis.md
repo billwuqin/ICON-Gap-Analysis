@@ -27,9 +27,13 @@ author:
     organization: China Mobile
     email: chendanyang@chinamobile.com
   -
-    fullname: "Xiao Li"
-    organization: "Huawei"
-    email: "lixiao33@huawei.com"
+    fullname: Xiao Li
+    organization: Huawei
+    email: lixiao33@huawei.com
+  -
+    fullname: Justin Kintzele
+    orgnization: J DIESEL NY
+    Email: jkintzele@jdieselny.com
 
 normative:
 
