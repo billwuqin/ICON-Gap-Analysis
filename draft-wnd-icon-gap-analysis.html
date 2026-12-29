@@ -1185,7 +1185,10 @@ svg {
                 <p id="section-toc.1-1.3.2.10.1"><a href="#section-3.10" class="auto internal xref">3.10</a>. <a href="#name-gap-in-external-policy-deci" class="internal xref">Gap in External Policy Decision Points (Cedar and Rego)</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.11">
-                <p id="section-toc.1-1.3.2.11.1"><a href="#section-3.11" class="auto internal xref">3.11</a>. <a href="#name-gap-in-the-audit-architectu" class="internal xref">Gap in the AUDIT Architecture Approach</a></p>
+                <p id="section-toc.1-1.3.2.11.1"><a href="#section-3.11" class="auto internal xref">3.11</a>. <a href="#name-gap-in-in-band-guardrail-se" class="internal xref">Gap in In-Band Guardrail Servers (Agent Control)</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.12">
+                <p id="section-toc.1-1.3.2.12.1"><a href="#section-3.12" class="auto internal xref">3.12</a>. <a href="#name-gap-in-the-audit-architectu" class="internal xref">Gap in the AUDIT Architecture Approach</a></p>
 </li>
             </ul>
 </li>
@@ -1739,52 +1742,91 @@ Existing policy languages and evaluation engines such as Rego and Cedar should b
 focus on the interoperable supervisory seams and enforcement interfaces around them.<a href="#section-3.10-4" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="gap-in-the-audit-architecture-approach">
+<div id="gap-in-in-band-guardrail-servers-agent-control">
 <section id="section-3.11">
-        <h3 id="name-gap-in-the-audit-architectu">
-<a href="#section-3.11" class="section-number selfRef">3.11. </a><a href="#name-gap-in-the-audit-architectu" class="section-name selfRef">Gap in the AUDIT Architecture Approach</a>
+        <h3 id="name-gap-in-in-band-guardrail-se">
+<a href="#section-3.11" class="section-number selfRef">3.11. </a><a href="#name-gap-in-in-band-guardrail-se" class="section-name selfRef">Gap in In-Band Guardrail Servers (Agent Control)</a>
         </h3>
-<p id="section-3.11-1">The AUDIT architecture addresses agent delegation and interaction traceability. It provides
-a basis for recording and verifying relevant interactions, including information related
-to identity, delegation, and authorization.<a href="#section-3.11-1" class="pilcrow">¶</a></p>
-<p id="section-3.11-2">For Network Operations Agents, such capabilities can support interaction traceability and
-provide information useful for auditing and accountability. However, the relationship
-between the AUDIT architecture and the runtime supervision requirements of autonomous
-network operations needs further clarification:<a href="#section-3.11-2" class="pilcrow">¶</a></p>
+<p id="section-3.11-1">In-band guardrail servers—such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
+By wrapping model invocations or tool calls through an SDK decorator, these systems intercept inputs and outputs in line, evaluate them
+against pluggable rule evaluators (for example, prompt-injection detection, personally identifiable information (PII) filtering, or
+schema validation), and log evaluation decisions on the server.<a href="#section-3.11-1" class="pilcrow">¶</a></p>
+<p id="section-3.11-2">For Network Operations Agents, in-band guardrail servers provide a lightweight mechanism for inspecting agent payloads before a wrapped
+tool call executes. However, several gaps remain when relying on in-band guardrail servers for network operational supervision:<a href="#section-3.11-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.11-3.1">
-            <p id="section-3.11-3.1.1">Limited Runtime Operational State: Interaction records and traceability information do
-not necessarily provide all the runtime information required by a Supervisory System. The
-Supervisory System may also need to understand the current operational status of an agent,
-the progress of its operations, and the associated network context.<a href="#section-3.11-3.1.1" class="pilcrow">¶</a></p>
+            <p id="section-3.11-3.1.1">No Out-of-Band Preemption: Because enforcement relies on SDK decorators executing synchronously inside the agent's own call path, an
+external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent—nor can it
+enforce boundaries on unwrapped execution paths.<a href="#section-3.11-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.11-3.2">
-            <p id="section-3.11-3.2.1">Traceability Is Not Runtime Policy Enforcement: The relationship between AUDIT-related
+            <p id="section-3.11-3.2.1">Payload Inspection vs. Network Blast Radius: Pluggable evaluators focus primarily on lexical, structural, or safety content checks
+on model inputs and outputs rather than evaluating stateful multi-step trajectories, target device topology, or cumulative network
+blast radius.<a href="#section-3.11-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.11-3.3">
+            <p id="section-3.11-3.3.1">No Standardized Intervention Receipts: While the guardrail server logs inline allow, deny, or steer verdicts for wrapped calls, it
+does not define domain-agnostic supervisory state transitions distinguishing request acknowledgment from applied infrastructure effect,
+partial execution, or rollback readiness.<a href="#section-3.11-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.11-3.4">
+            <p id="section-3.11-3.4.1">Inline Synchronous Coupling: In-band decorators assume synchronous call-time evaluation within a single agent process, lacking
+standardized interfaces for asynchronous human-in-the-loop escalation holds or policy reconciliation across multiple independent
+Supervisory Systems.<a href="#section-3.11-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.11-4">Therefore, further clarification is needed on how out-of-band supervisory control, network-semantic risk evaluation, and standardized
+intervention receipts complement in-band guardrail servers for Network Operations Agents. Existing guardrail servers such as Agent
+Control should be reused for inline payload and tool-call validation where applicable; ICON-specific work should focus on the
+out-of-band supervisory interfaces, enforcement seams, and outcome-verification records around them.<a href="#section-3.11-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="gap-in-the-audit-architecture-approach">
+<section id="section-3.12">
+        <h3 id="name-gap-in-the-audit-architectu">
+<a href="#section-3.12" class="section-number selfRef">3.12. </a><a href="#name-gap-in-the-audit-architectu" class="section-name selfRef">Gap in the AUDIT Architecture Approach</a>
+        </h3>
+<p id="section-3.12-1">The AUDIT architecture addresses agent delegation and interaction traceability. It provides
+a basis for recording and verifying relevant interactions, including information related
+to identity, delegation, and authorization.<a href="#section-3.12-1" class="pilcrow">¶</a></p>
+<p id="section-3.12-2">For Network Operations Agents, such capabilities can support interaction traceability and
+provide information useful for auditing and accountability. However, the relationship
+between the AUDIT architecture and the runtime supervision requirements of autonomous
+network operations needs further clarification:<a href="#section-3.12-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.12-3.1">
+            <p id="section-3.12-3.1.1">Limited Runtime Operational State: Interaction records and traceability information do
+not necessarily provide all the runtime information required by a Supervisory System. The
+Supervisory System may also need to understand the current operational status of an agent,
+the progress of its operations, and the associated network context.<a href="#section-3.12-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.12-3.2">
+            <p id="section-3.12-3.2.1">Traceability Is Not Runtime Policy Enforcement: The relationship between AUDIT-related
 identity, delegation, and authorization information and the control of network operations
 needs to be clarified. Such information may support verification of an operation, but
 establishing and applying operation permissions and behavior boundaries is a related
-runtime control consideration.<a href="#section-3.11-3.2.1" class="pilcrow">¶</a></p>
+runtime control consideration.<a href="#section-3.12-3.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-3.11-3.3">
-            <p id="section-3.11-3.3.1">Audit Records Do Not Provide Intervention Channels: The relationship between
+          <li class="normal" id="section-3.12-3.3">
+            <p id="section-3.12-3.3.1">Audit Records Do Not Provide Intervention Channels: The relationship between
 AUDIT-related traceability and runtime intervention needs further consideration.
 Recording agent interactions can support subsequent verification and accountability,
 while initiating and executing intervention requires corresponding runtime interaction
-mechanisms. These are related but distinct requirements.<a href="#section-3.11-3.3.1" class="pilcrow">¶</a></p>
+mechanisms. These are related but distinct requirements.<a href="#section-3.12-3.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-3.11-3.4">
-            <p id="section-3.11-3.4.1">Weak Correlation with Network Operation Results: The association between interaction
+          <li class="normal" id="section-3.12-3.4">
+            <p id="section-3.12-3.4.1">Weak Correlation with Network Operation Results: The association between interaction
 records and network operation results may need to be clarified. For network operations,
 the Supervisory System may need to correlate an agent interaction with the corresponding
-operation status, execution result, and any subsequent handling.<a href="#section-3.11-3.4.1" class="pilcrow">¶</a></p>
+operation status, execution result, and any subsequent handling.<a href="#section-3.12-3.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-3.11-4">These considerations should be addressed without assuming that AUDIT is intended to provide
-runtime control or intervention functions outside its defined scope.<a href="#section-3.11-4" class="pilcrow">¶</a></p>
-<p id="section-3.11-5">Therefore, further clarification is needed on how AUDIT-related traceability information
+<p id="section-3.12-4">These considerations should be addressed without assuming that AUDIT is intended to provide
+runtime control or intervention functions outside its defined scope.<a href="#section-3.12-4" class="pilcrow">¶</a></p>
+<p id="section-3.12-5">Therefore, further clarification is needed on how AUDIT-related traceability information
 can complement the observability, control, and intervention requirements of Network
 Operations Agents, and how relevant information can be associated with network operation
-context and results.<a href="#section-3.11-5" class="pilcrow">¶</a></p>
+context and results.<a href="#section-3.12-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
