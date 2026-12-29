@@ -1179,7 +1179,10 @@ svg {
                 <p id="section-toc.1-1.3.2.8.1"><a href="#section-3.8" class="auto internal xref">3.8</a>.  <a href="#name-gap-in-agent-to-human-a2h-p" class="internal xref">Gap in Agent-to-Human (A2H) Protocol</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.9">
-                <p id="section-toc.1-1.3.2.9.1"><a href="#section-3.9" class="auto internal xref">3.9</a>.  <a href="#name-gap-in-the-audit-architectu" class="internal xref">Gap in the AUDIT Architecture Approach</a></p>
+                <p id="section-toc.1-1.3.2.9.1"><a href="#section-3.9" class="auto internal xref">3.9</a>.  <a href="#name-gap-in-sandbox-runtime-enfo" class="internal xref">Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.10">
+                <p id="section-toc.1-1.3.2.10.1"><a href="#section-3.10" class="auto internal xref">3.10</a>. <a href="#name-gap-in-the-audit-architectu" class="internal xref">Gap in the AUDIT Architecture Approach</a></p>
 </li>
             </ul>
 </li>
@@ -1637,38 +1640,78 @@ as A2H should be reused for multi-channel human notification and consent deliver
 focus on the supervisory control, out-of-band enforcement, and outcome-verification interfaces around them.<a href="#section-3.8-4" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="gap-in-the-audit-architecture-approach">
+<div id="gap-in-sandbox-runtime-enforcement-nvidia-openshell">
 <section id="section-3.9">
-        <h3 id="name-gap-in-the-audit-architectu">
-<a href="#section-3.9" class="section-number selfRef">3.9. </a><a href="#name-gap-in-the-audit-architectu" class="section-name selfRef">Gap in the AUDIT Architecture Approach</a>
+        <h3 id="name-gap-in-sandbox-runtime-enfo">
+<a href="#section-3.9" class="section-number selfRef">3.9. </a><a href="#name-gap-in-sandbox-runtime-enfo" class="section-name selfRef">Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)</a>
         </h3>
-<p id="section-3.9-1">The AUDIT architecture addresses agent delegation and interaction traceability. It provides a basis
+<p id="section-3.9-1">Sandbox runtime environments—such as NVIDIA OpenShell—operate as OS- and network-level Policy Enforcement Points (PEPs) for
+individual agent workloads within an enforcement plane. By isolating the agent inside a network-severed sandbox and enforcing
+Linux Landlock filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules outside the agent's process space, sandbox
+runtimes provide non-bypassable containment and emit host- and proxy-level boundary telemetry (process executions, filesystem
+access, and proxy allow/deny logs).<a href="#section-3.9-1" class="pilcrow">¶</a></p>
+<p id="section-3.9-2">For Network Operations Agents, sandbox runtimes provide a strong local enforcement boundary for containing untrusted or compromised
+workloads. However, several gaps remain when relying on host-level sandboxes for network operational supervision:<a href="#section-3.9-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.9-3.1">
+            <p id="section-3.9-3.1.1">Missing Network-Semantic Awareness: Sandbox policies operate at the OS and transport/HTTP layer (syscalls, file paths, domains,
+and URLs) rather than understanding network-management semantics. A proxy rule can permit an HTTP POST to a controller API endpoint
+without distinguishing a read-only telemetry query from a high-impact BGP policy change or evaluating target device blast radius.<a href="#section-3.9-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.9-3.2">
+            <p id="section-3.9-3.2.1">No Cross-Agent or Multi-Domain Coordination: Host-level sandboxes enforce local containment per workload instance. They do not
+coordinate policies, cumulative risk budgets, or conflict resolution across multi-agent workflows or multiple Supervisory Systems
+spanning heterogeneous network domains.<a href="#section-3.9-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.9-3.3">
+            <p id="section-3.9-3.3.1">No Standardized Intervention Receipts: While a sandbox supervisor can halt a local container or block proxy egress, it does not
+expose an interoperable supervisory control interface with domain-agnostic intervention states—distinguishing request acknowledgment
+from applied effect, partial execution, or the need for transactional network rollback.<a href="#section-3.9-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.9-3.4">
+            <p id="section-3.9-3.4.1">Unstandardized Audit and Telemetry Bindings: Sandbox logs capture low-level OS and proxy events in runtime-specific formats rather
+than binding each boundary decision to a vendor-neutral ICON supervisory record linking the agent instance, delegated authority
+chain, trajectory step, and post-change network state verification.<a href="#section-3.9-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.9-4">Therefore, further clarification is needed on how sandbox-level PEPs integrate with network-aware policy evaluation, cross-domain
+supervisory control, and standardized observability bindings for Network Operations Agents. Existing sandbox runtimes such as NVIDIA
+OpenShell should be reused as local containment and enforcement mechanisms where applicable; ICON-specific work should focus on the
+supervisory semantics, control interfaces, and audit correlations around them.<a href="#section-3.9-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="gap-in-the-audit-architecture-approach">
+<section id="section-3.10">
+        <h3 id="name-gap-in-the-audit-architectu">
+<a href="#section-3.10" class="section-number selfRef">3.10. </a><a href="#name-gap-in-the-audit-architectu" class="section-name selfRef">Gap in the AUDIT Architecture Approach</a>
+        </h3>
+<p id="section-3.10-1">The AUDIT architecture addresses agent delegation and interaction traceability. It provides a basis
 for recording and verifying relevant interactions, including information related to identity,
-delegation, and authorization.<a href="#section-3.9-1" class="pilcrow">¶</a></p>
-<p id="section-3.9-2">For Network Operations Agents, such capabilities can support the traceability of interactions and
+delegation, and authorization.<a href="#section-3.10-1" class="pilcrow">¶</a></p>
+<p id="section-3.10-2">For Network Operations Agents, such capabilities can support the traceability of interactions and
 provide information that may be useful for auditing and accountability. However, the relationship
 between the AUDIT architecture and the runtime supervision requirements of autonomous network operations
-needs further clarification.<a href="#section-3.9-2" class="pilcrow">¶</a></p>
-<p id="section-3.9-3">First, interaction records and traceability information do not necessarily provide all the runtime
+needs further clarification.<a href="#section-3.10-2" class="pilcrow">¶</a></p>
+<p id="section-3.10-3">First, interaction records and traceability information do not necessarily provide all the runtime
 information required by a Supervisory System. The Supervisory System may also need to understand the
 current operational status of an agent, the progress of its operations, and the associated network
-context.<a href="#section-3.9-3" class="pilcrow">¶</a></p>
-<p id="section-3.9-4">Second, the relationship between AUDIT-related identity, delegation, and authorization information and
+context.<a href="#section-3.10-3" class="pilcrow">¶</a></p>
+<p id="section-3.10-4">Second, the relationship between AUDIT-related identity, delegation, and authorization information and
 the control of network operations needs to be clarified. Such information may support the verification
 of an operation, but the requirements for establishing and applying operation permissions and behavior
-boundaries are related runtime control considerations.<a href="#section-3.9-4" class="pilcrow">¶</a></p>
-<p id="section-3.9-5">Third, the relationship between AUDIT-related traceability and runtime intervention needs further
+boundaries are related runtime control considerations.<a href="#section-3.10-4" class="pilcrow">¶</a></p>
+<p id="section-3.10-5">Third, the relationship between AUDIT-related traceability and runtime intervention needs further
 consideration. Recording agent interactions can support subsequent verification and accountability,
 while the initiation and execution of intervention require corresponding runtime interaction mechanisms.
-These are related but distinct requirements.<a href="#section-3.9-5" class="pilcrow">¶</a></p>
-<p id="section-3.9-6">Finally, the association between interaction records and network operation results may need to be
+These are related but distinct requirements.<a href="#section-3.10-5" class="pilcrow">¶</a></p>
+<p id="section-3.10-6">Finally, the association between interaction records and network operation results may need to be
 clarified. For network operations, the Supervisory System may need to correlate an agent interaction
-with the corresponding operation status, execution result, and any subsequent handling.<a href="#section-3.9-6" class="pilcrow">¶</a></p>
-<p id="section-3.9-7">These considerations should be addressed without assuming that AUDIT is intended to provide runtime
-control or intervention functions that are outside its defined scope.<a href="#section-3.9-7" class="pilcrow">¶</a></p>
-<p id="section-3.9-8">Therefore, further clarification is needed on how AUDIT-related traceability information can complement
+with the corresponding operation status, execution result, and any subsequent handling.<a href="#section-3.10-6" class="pilcrow">¶</a></p>
+<p id="section-3.10-7">These considerations should be addressed without assuming that AUDIT is intended to provide runtime
+control or intervention functions that are outside its defined scope.<a href="#section-3.10-7" class="pilcrow">¶</a></p>
+<p id="section-3.10-8">Therefore, further clarification is needed on how AUDIT-related traceability information can complement
 the observability, control, and intervention requirements of Network Operations Agents, and how relevant
-information can be associated with network operation context and results.<a href="#section-3.9-8" class="pilcrow">¶</a></p>
+information can be associated with network operation context and results.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
