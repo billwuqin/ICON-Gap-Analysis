@@ -421,7 +421,7 @@ from scratch.
 
 ### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
 
-| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations | 
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
 |---|---|---|
 |AI Guardrails (Sec. 3.2.1)|Boundary filtering on LLM inputs, outputs, and discrete tool invocations (e.g., NeMo Guardrails)|Lacks network-specific policy semantics, cumulative multi-step sequence evaluation, externalized memory boundary tracking, and standardized supervisory reporting|
 |In-Band Guardrail Servers (Sec. 3.2.2)|Centralized inline payload/schema validation and logging via SDK decorators (e.g., Agent Control)|Coupled synchronously inside the agent process; cannot preempt unresponsive/non-cooperative agents, evaluate network blast radius, or issue intervention receipts|
