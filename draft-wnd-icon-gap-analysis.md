@@ -547,7 +547,7 @@ focus on the supervisory control, out-of-band enforcement, and outcome-verificat
 
 ### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
 
-| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations | 
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
 |---|---|---|
 |IAM & Workload Identity (Sec. 3.3.1)|Least-privilege workload identities, short-lived tokens, and delegated scopes (WIMSE, OAuth 2.0, JWT)|Lacks per-operation agent instance binding, ordered per-check decision traceability, standardized multi-hop delegation chains, and cross-domain policy correlation|
 |External Policy Engines (PDPs) (Sec. 3.3.2)|Expressive declarative policy authoring and stateless allow/deny/defer verdicts (Cedar, OPA/Rego)|Point-in-time evaluation only; lacks cumulative trajectory blast-radius tracking, standardized network context inputs, multi-supervisor precedence, and effect confirmation|
