@@ -155,43 +155,43 @@ Table of Contents
    This document uses the following terms as defined in the ICON Problem
    Statement [I-D.wnd-opsawg-icon-ps] and does not redefine them:
 
-   *  *Autonomous Agent*
+   *  Autonomous Agent
 
-   *  *Observability*
+   *  Observability
 
-   *  *Control*
+   *  Control
 
-   *  *Intervention*
+   *  Intervention
 
-   *  *Accountability*
+   *  Accountability
 
-   *  *Attribution*
+   *  Attribution
 
-   *  *Agent Drift*
+   *  Agent Drift
 
    This document defines the following additional terms in the context
    of autonomous network operations:
 
-   *Network Operations Agent:* An Autonomous Agent operating in network
-   operations scenarios.  It can analyze network conditions, make
-   decisions, and invoke network management or control capabilities to
-   perform relevant operations.  Its operations may affect network
-   resources, device configurations, or network services.
+   *  Network Operations Agent: An Autonomous Agent operating in network
+      operations scenarios.  It can analyze network conditions, make
+      decisions, and invoke network management or control capabilities
+      to perform relevant operations.  Its operations may affect network
+      resources, device configurations, or network services.
 
-   *Supervisory System:* A logical system responsible for governing the
-   runtime behavior of Network Operations Agents, corresponding to the
-   Agent Supervisory Plane together with Human Oversight roles as
-   defined in the ICON architecture.  It receives runtime observability
-   data from the Agent Enforcement Plane (where the agent runtime,
-   mediating gateways, and tool interfaces reside) and issues dynamic
-   policy constraints or runtime intervention commands based on
-   automated policies or human operator decisions.
+   *  Supervisory System: A logical system responsible for governing the
+      runtime behavior of Network Operations Agents, corresponding to
+      the Agent Supervisory Plane together with Human Oversight roles as
+      defined in the ICON architecture.  It receives runtime
+      observability data from the Agent Enforcement Plane (where the
+      agent runtime, mediating gateways, and tool interfaces reside) and
+      issues dynamic policy constraints or runtime intervention commands
+      based on automated policies or human operator decisions.
 
-   *Observability Information:* Information generated or collected
-   during the operation of a Network Operations Agent and provided to
-   the Supervisory System.  It may include agent status, operational
-   context, operation events, execution progress, anomaly information,
-   and operation results.
+   *  Observability Information: Information generated or collected
+      during the operation of a Network Operations Agent and provided to
+      the Supervisory System.  It may include agent status, operational
+      context, operation events, execution progress, anomaly
+      information, and operation results.
 
 3.  Gap Analysis of the Current Approaches
 
@@ -737,42 +737,43 @@ Table of Contents
    relevant interactions, including information related to identity,
    delegation, and authorization.
 
-   For Network Operations Agents, such capabilities can support the
-   traceability of interactions and provide information that may be
-   useful for auditing and accountability.  However, the relationship
-   between the AUDIT architecture and the runtime supervision
-   requirements of autonomous network operations needs further
-   clarification.
+   For Network Operations Agents, such capabilities can support
+   interaction traceability and provide information useful for auditing
+   and accountability.  However, the relationship between the AUDIT
+   architecture and the runtime supervision requirements of autonomous
+   network operations needs further clarification:
 
-   First, interaction records and traceability information do not
-   necessarily provide all the runtime information required by a
-   Supervisory System.  The Supervisory System may also need to
-   understand the current operational status of an agent, the progress
-   of its operations, and the associated network context.
+   *  Limited Runtime Operational State: Interaction records and
+      traceability information do not necessarily provide all the
+      runtime information required by a Supervisory System.  The
+      Supervisory System may also need to understand the current
+      operational status of an agent, the progress of its operations,
+      and the associated network context.
 
-   Second, the relationship between AUDIT-related identity, delegation,
-   and authorization information and the control of network operations
-   needs to be clarified.  Such information may support the verification
-   of an operation, but the requirements for establishing and applying
-   operation permissions and behavior boundaries are related runtime
-   control considerations.
+   *  Traceability Is Not Runtime Policy Enforcement: The relationship
+      between AUDIT-related identity, delegation, and authorization
+      information and the control of network operations needs to be
+      clarified.  Such information may support verification of an
+      operation, but establishing and applying operation permissions and
+      behavior boundaries is a related runtime control consideration.
 
-   Third, the relationship between AUDIT-related traceability and
-   runtime intervention needs further consideration.  Recording agent
-   interactions can support subsequent verification and accountability,
-   while the initiation and execution of intervention require
-   corresponding runtime interaction mechanisms.  These are related but
-   distinct requirements.
+   *  Audit Records Do Not Provide Intervention Channels: The
+      relationship between AUDIT-related traceability and runtime
+      intervention needs further consideration.  Recording agent
+      interactions can support subsequent verification and
+      accountability, while initiating and executing intervention
+      requires corresponding runtime interaction mechanisms.  These are
+      related but distinct requirements.
 
-   Finally, the association between interaction records and network
-   operation results may need to be clarified.  For network operations,
-   the Supervisory System may need to correlate an agent interaction
-   with the corresponding operation status, execution result, and any
-   subsequent handling.
+   *  Weak Correlation with Network Operation Results: The association
+      between interaction records and network operation results may need
+      to be clarified.  For network operations, the Supervisory System
+      may need to correlate an agent interaction with the corresponding
+      operation status, execution result, and any subsequent handling.
 
    These considerations should be addressed without assuming that AUDIT
-   is intended to provide runtime control or intervention functions that
-   are outside its defined scope.
+   is intended to provide runtime control or intervention functions
+   outside its defined scope.
 
    Therefore, further clarification is needed on how AUDIT-related
    traceability information can complement the observability, control,
@@ -805,24 +806,24 @@ Table of Contents
 
    The information to be considered may include:
 
-   *  *Agent status:* Information about the current operational status
-      of the Network Operations Agent.
+   *  Agent status: Information about the current operational status of
+      the Network Operations Agent.
 
-   *  *Operational context:* Contextual information relevant to the
+   *  Operational context: Contextual information relevant to the
       agent's current network operations, including the operational
       objective and relevant network context.
 
-   *  *Operation events:* Information about operations initiated by the
+   *  Operation events: Information about operations initiated by the
       agent, including operation types, targets, and related events.
 
-   *  *Execution progress:* Information about the progress and status of
+   *  Execution progress: Information about the progress and status of
       operations being performed.
 
-   *  *Anomaly information:* Information about abnormal behavior,
+   *  Anomaly information: Information about abnormal behavior,
       unexpected deviations, or potential risks identified during agent
       operation.
 
-   *  *Operation results:* Information about the results of operations
+   *  Operation results: Information about the results of operations
       performed by the agent.
 
    ICON should also clarify the association and correlation requirements
@@ -849,20 +850,20 @@ Table of Contents
 
    The control considerations may include:
 
-   *  *Definition of operation permissions and behavior boundaries:*
+   *  Definition of operation permissions and behavior boundaries:
       Clarify the permitted operation types, applicable targets, and
       relevant constraints for a Network Operations Agent.
 
-   *  *Application of control policies:* Clarify how control policies
-      are applied to operations initiated by the agent, including how
+   *  Application of control policies: Clarify how control policies are
+      applied to operations initiated by the agent, including how
       operations that do not comply with the applicable constraints are
       handled.
 
-   *  *Feedback on control outcomes:* Clarify how the outcomes of
-      control checks are reported to the Supervisory System, including
-      whether an operation is allowed, rejected, or otherwise handled.
+   *  Feedback on control outcomes: Clarify how the outcomes of control
+      checks are reported to the Supervisory System, including whether
+      an operation is allowed, rejected, or otherwise handled.
 
-   *  *Association with operational context:* Clarify how control
+   *  Association with operational context: Clarify how control
       information is associated with the relevant agent, operation, and
       network context.
 
@@ -886,23 +887,23 @@ Table of Contents
 
    The intervention considerations may include:
 
-   *  *Intervention conditions:* Clarify the conditions under which
+   *  Intervention conditions: Clarify the conditions under which
       intervention may be initiated, including abnormal behavior,
       unexpected deviations, and potential risks.
 
-   *  *Intervention operations:* Clarify the types of intervention that
+   *  Intervention operations: Clarify the types of intervention that
       may be required, such as suspending or stopping agent operations,
       or initiating an appropriate recovery action where necessary.
 
-   *  *Intervention instructions:* Clarify the information and semantics
+   *  Intervention instructions: Clarify the information and semantics
       required for intervention instructions issued by the Supervisory
       System.
 
-   *  *Intervention execution:* Clarify how the Network Operations Agent
+   *  Intervention execution: Clarify how the Network Operations Agent
       or relevant execution mechanisms receive and process intervention
       instructions.
 
-   *  *Intervention feedback:* Clarify how the result of an intervention
+   *  Intervention feedback: Clarify how the result of an intervention
       is reported to the Supervisory System, including whether the
       instruction was received and executed and what the resulting
       operational status is.
@@ -932,26 +933,26 @@ Table of Contents
 
    The interaction and coordination considerations may include:
 
-   *  *Observability information reporting:* Clarify how the Network
+   *  Observability information reporting: Clarify how the Network
       Operations Agent provides runtime status, operational context,
       operation events, anomaly information, and operation results to
       the Supervisory System.
 
-   *  *Control interaction:* Clarify how the Supervisory System
+   *  Control interaction: Clarify how the Supervisory System
       communicates control policies or control-related instructions and
       how the agent or relevant execution mechanism reports the
       outcomes.
 
-   *  *Intervention interaction:* Clarify how the Supervisory System
+   *  Intervention interaction: Clarify how the Supervisory System
       initiates intervention and how the agent or relevant execution
       mechanism reports instruction receipt, processing status, and
       intervention results.
 
-   *  *Information association:* Clarify how observability information,
+   *  Information association: Clarify how observability information,
       control interactions, intervention instructions, and operation
       results are associated with the relevant agent and operation.
 
-   *  *Feedback and status updates:* Clarify how the Network Operations
+   *  Feedback and status updates: Clarify how the Network Operations
       Agent provides feedback so that the Supervisory System can
       understand the outcome of control and intervention actions.
 

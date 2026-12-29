@@ -1251,31 +1251,39 @@ svg {
 <p id="section-2-2">This document uses the following terms as defined in the ICON Problem Statement <span>[<a href="#I-D.wnd-opsawg-icon-ps" class="cite xref">I-D.wnd-opsawg-icon-ps</a>]</span> and does not redefine them:<a href="#section-2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-2-3.1">
-          <p id="section-2-3.1.1"><strong>Autonomous Agent</strong><a href="#section-2-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.1.1">Autonomous Agent<a href="#section-2-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.2">
-          <p id="section-2-3.2.1"><strong>Observability</strong><a href="#section-2-3.2.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.2.1">Observability<a href="#section-2-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.3">
-          <p id="section-2-3.3.1"><strong>Control</strong><a href="#section-2-3.3.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.3.1">Control<a href="#section-2-3.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.4">
-          <p id="section-2-3.4.1"><strong>Intervention</strong><a href="#section-2-3.4.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.4.1">Intervention<a href="#section-2-3.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.5">
-          <p id="section-2-3.5.1"><strong>Accountability</strong><a href="#section-2-3.5.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.5.1">Accountability<a href="#section-2-3.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.6">
-          <p id="section-2-3.6.1"><strong>Attribution</strong><a href="#section-2-3.6.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.6.1">Attribution<a href="#section-2-3.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.7">
-          <p id="section-2-3.7.1"><strong>Agent Drift</strong><a href="#section-2-3.7.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.7.1">Agent Drift<a href="#section-2-3.7.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-2-4">This document defines the following additional terms in the context of autonomous network operations:<a href="#section-2-4" class="pilcrow">¶</a></p>
-<p id="section-2-5"><strong>Network Operations Agent:</strong> An Autonomous Agent operating in network operations scenarios. It can analyze network conditions, make decisions, and invoke network management or control capabilities to perform relevant operations. Its operations may affect network resources, device configurations, or network services.<a href="#section-2-5" class="pilcrow">¶</a></p>
-<p id="section-2-6"><strong>Supervisory System:</strong> A logical system responsible for governing the runtime behavior of Network Operations Agents, corresponding to the Agent Supervisory Plane together with Human Oversight roles as defined in the ICON architecture. It receives runtime observability data from the Agent Enforcement Plane (where the agent runtime, mediating gateways, and tool interfaces reside) and issues dynamic policy constraints or runtime intervention commands based on automated policies or human operator decisions.<a href="#section-2-6" class="pilcrow">¶</a></p>
-<p id="section-2-7"><strong>Observability Information:</strong> Information generated or collected during the operation of a Network Operations Agent and provided to the Supervisory System. It may include agent status, operational context, operation events, execution progress, anomaly information, and operation results.<a href="#section-2-7" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-2-5.1">
+          <p id="section-2-5.1.1">Network Operations Agent: An Autonomous Agent operating in network operations scenarios. It can analyze network conditions, make decisions, and invoke network management or control capabilities to perform relevant operations. Its operations may affect network resources, device configurations, or network services.<a href="#section-2-5.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-5.2">
+          <p id="section-2-5.2.1">Supervisory System: A logical system responsible for governing the runtime behavior of Network Operations Agents, corresponding to the Agent Supervisory Plane together with Human Oversight roles as defined in the ICON architecture. It receives runtime observability data from the Agent Enforcement Plane (where the agent runtime, mediating gateways, and tool interfaces reside) and issues dynamic policy constraints or runtime intervention commands based on automated policies or human operator decisions.<a href="#section-2-5.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-5.3">
+          <p id="section-2-5.3.1">Observability Information: Information generated or collected during the operation of a Network Operations Agent and provided to the Supervisory System. It may include agent status, operational context, operation events, execution progress, anomaly information, and operation results.<a href="#section-2-5.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="gap-analysis-of-the-current-approaches">
@@ -1685,33 +1693,47 @@ supervisory semantics, control interfaces, and audit correlations around them.<a
         <h3 id="name-gap-in-the-audit-architectu">
 <a href="#section-3.10" class="section-number selfRef">3.10. </a><a href="#name-gap-in-the-audit-architectu" class="section-name selfRef">Gap in the AUDIT Architecture Approach</a>
         </h3>
-<p id="section-3.10-1">The AUDIT architecture addresses agent delegation and interaction traceability. It provides a basis
-for recording and verifying relevant interactions, including information related to identity,
-delegation, and authorization.<a href="#section-3.10-1" class="pilcrow">¶</a></p>
-<p id="section-3.10-2">For Network Operations Agents, such capabilities can support the traceability of interactions and
-provide information that may be useful for auditing and accountability. However, the relationship
-between the AUDIT architecture and the runtime supervision requirements of autonomous network operations
-needs further clarification.<a href="#section-3.10-2" class="pilcrow">¶</a></p>
-<p id="section-3.10-3">First, interaction records and traceability information do not necessarily provide all the runtime
-information required by a Supervisory System. The Supervisory System may also need to understand the
-current operational status of an agent, the progress of its operations, and the associated network
-context.<a href="#section-3.10-3" class="pilcrow">¶</a></p>
-<p id="section-3.10-4">Second, the relationship between AUDIT-related identity, delegation, and authorization information and
-the control of network operations needs to be clarified. Such information may support the verification
-of an operation, but the requirements for establishing and applying operation permissions and behavior
-boundaries are related runtime control considerations.<a href="#section-3.10-4" class="pilcrow">¶</a></p>
-<p id="section-3.10-5">Third, the relationship between AUDIT-related traceability and runtime intervention needs further
-consideration. Recording agent interactions can support subsequent verification and accountability,
-while the initiation and execution of intervention require corresponding runtime interaction mechanisms.
-These are related but distinct requirements.<a href="#section-3.10-5" class="pilcrow">¶</a></p>
-<p id="section-3.10-6">Finally, the association between interaction records and network operation results may need to be
-clarified. For network operations, the Supervisory System may need to correlate an agent interaction
-with the corresponding operation status, execution result, and any subsequent handling.<a href="#section-3.10-6" class="pilcrow">¶</a></p>
-<p id="section-3.10-7">These considerations should be addressed without assuming that AUDIT is intended to provide runtime
-control or intervention functions that are outside its defined scope.<a href="#section-3.10-7" class="pilcrow">¶</a></p>
-<p id="section-3.10-8">Therefore, further clarification is needed on how AUDIT-related traceability information can complement
-the observability, control, and intervention requirements of Network Operations Agents, and how relevant
-information can be associated with network operation context and results.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
+<p id="section-3.10-1">The AUDIT architecture addresses agent delegation and interaction traceability. It provides
+a basis for recording and verifying relevant interactions, including information related
+to identity, delegation, and authorization.<a href="#section-3.10-1" class="pilcrow">¶</a></p>
+<p id="section-3.10-2">For Network Operations Agents, such capabilities can support interaction traceability and
+provide information useful for auditing and accountability. However, the relationship
+between the AUDIT architecture and the runtime supervision requirements of autonomous
+network operations needs further clarification:<a href="#section-3.10-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.10-3.1">
+            <p id="section-3.10-3.1.1">Limited Runtime Operational State: Interaction records and traceability information do
+not necessarily provide all the runtime information required by a Supervisory System. The
+Supervisory System may also need to understand the current operational status of an agent,
+the progress of its operations, and the associated network context.<a href="#section-3.10-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.10-3.2">
+            <p id="section-3.10-3.2.1">Traceability Is Not Runtime Policy Enforcement: The relationship between AUDIT-related
+identity, delegation, and authorization information and the control of network operations
+needs to be clarified. Such information may support verification of an operation, but
+establishing and applying operation permissions and behavior boundaries is a related
+runtime control consideration.<a href="#section-3.10-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.10-3.3">
+            <p id="section-3.10-3.3.1">Audit Records Do Not Provide Intervention Channels: The relationship between
+AUDIT-related traceability and runtime intervention needs further consideration.
+Recording agent interactions can support subsequent verification and accountability,
+while initiating and executing intervention requires corresponding runtime interaction
+mechanisms. These are related but distinct requirements.<a href="#section-3.10-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.10-3.4">
+            <p id="section-3.10-3.4.1">Weak Correlation with Network Operation Results: The association between interaction
+records and network operation results may need to be clarified. For network operations,
+the Supervisory System may need to correlate an agent interaction with the corresponding
+operation status, execution result, and any subsequent handling.<a href="#section-3.10-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.10-4">These considerations should be addressed without assuming that AUDIT is intended to provide
+runtime control or intervention functions outside its defined scope.<a href="#section-3.10-4" class="pilcrow">¶</a></p>
+<p id="section-3.10-5">Therefore, further clarification is needed on how AUDIT-related traceability information
+can complement the observability, control, and intervention requirements of Network
+Operations Agents, and how relevant information can be associated with network operation
+context and results.<a href="#section-3.10-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1736,22 +1758,22 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 <p id="section-4.1-3">The information to be considered may include:<a href="#section-4.1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.1-4.1">
-            <p id="section-4.1-4.1.1"><strong>Agent status:</strong> Information about the current operational status of the Network Operations Agent.<a href="#section-4.1-4.1.1" class="pilcrow">¶</a></p>
+            <p id="section-4.1-4.1.1">Agent status: Information about the current operational status of the Network Operations Agent.<a href="#section-4.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.1-4.2">
-            <p id="section-4.1-4.2.1"><strong>Operational context:</strong> Contextual information relevant to the agent's current network operations, including the operational objective and relevant network context.<a href="#section-4.1-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-4.1-4.2.1">Operational context: Contextual information relevant to the agent's current network operations, including the operational objective and relevant network context.<a href="#section-4.1-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.1-4.3">
-            <p id="section-4.1-4.3.1"><strong>Operation events:</strong> Information about operations initiated by the agent, including operation types, targets, and related events.<a href="#section-4.1-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-4.1-4.3.1">Operation events: Information about operations initiated by the agent, including operation types, targets, and related events.<a href="#section-4.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.1-4.4">
-            <p id="section-4.1-4.4.1"><strong>Execution progress:</strong> Information about the progress and status of operations being performed.<a href="#section-4.1-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-4.1-4.4.1">Execution progress: Information about the progress and status of operations being performed.<a href="#section-4.1-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.1-4.5">
-            <p id="section-4.1-4.5.1"><strong>Anomaly information:</strong> Information about abnormal behavior, unexpected deviations, or potential risks identified during agent operation.<a href="#section-4.1-4.5.1" class="pilcrow">¶</a></p>
+            <p id="section-4.1-4.5.1">Anomaly information: Information about abnormal behavior, unexpected deviations, or potential risks identified during agent operation.<a href="#section-4.1-4.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.1-4.6">
-            <p id="section-4.1-4.6.1"><strong>Operation results:</strong> Information about the results of operations performed by the agent.<a href="#section-4.1-4.6.1" class="pilcrow">¶</a></p>
+            <p id="section-4.1-4.6.1">Operation results: Information about the results of operations performed by the agent.<a href="#section-4.1-4.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-4.1-5">ICON should also clarify the association and correlation requirements for such information, so that the Supervisory System can understand the relationship between agent status, operational context, operation events, anomalies, and operation results.<a href="#section-4.1-5" class="pilcrow">¶</a></p>
@@ -1768,16 +1790,16 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 <p id="section-4.2-3">The control considerations may include:<a href="#section-4.2-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2-4.1">
-            <p id="section-4.2-4.1.1"><strong>Definition of operation permissions and behavior boundaries:</strong> Clarify the permitted operation types, applicable targets, and relevant constraints for a Network Operations Agent.<a href="#section-4.2-4.1.1" class="pilcrow">¶</a></p>
+            <p id="section-4.2-4.1.1">Definition of operation permissions and behavior boundaries: Clarify the permitted operation types, applicable targets, and relevant constraints for a Network Operations Agent.<a href="#section-4.2-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.2-4.2">
-            <p id="section-4.2-4.2.1"><strong>Application of control policies:</strong> Clarify how control policies are applied to operations initiated by the agent, including how operations that do not comply with the applicable constraints are handled.<a href="#section-4.2-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-4.2-4.2.1">Application of control policies: Clarify how control policies are applied to operations initiated by the agent, including how operations that do not comply with the applicable constraints are handled.<a href="#section-4.2-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.2-4.3">
-            <p id="section-4.2-4.3.1"><strong>Feedback on control outcomes:</strong> Clarify how the outcomes of control checks are reported to the Supervisory System, including whether an operation is allowed, rejected, or otherwise handled.<a href="#section-4.2-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-4.2-4.3.1">Feedback on control outcomes: Clarify how the outcomes of control checks are reported to the Supervisory System, including whether an operation is allowed, rejected, or otherwise handled.<a href="#section-4.2-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.2-4.4">
-            <p id="section-4.2-4.4.1"><strong>Association with operational context:</strong> Clarify how control information is associated with the relevant agent, operation, and network context.<a href="#section-4.2-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-4.2-4.4.1">Association with operational context: Clarify how control information is associated with the relevant agent, operation, and network context.<a href="#section-4.2-4.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-4.2-5">ICON should focus on the control requirements and interaction semantics applicable to Network Operations Agents. Existing guardrail, policy enforcement, and identity and access management mechanisms should be reused where applicable, avoiding the duplication of general-purpose capabilities.<a href="#section-4.2-5" class="pilcrow">¶</a></p>
@@ -1793,19 +1815,19 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 <p id="section-4.3-3">The intervention considerations may include:<a href="#section-4.3-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.3-4.1">
-            <p id="section-4.3-4.1.1"><strong>Intervention conditions:</strong> Clarify the conditions under which intervention may be initiated, including abnormal behavior, unexpected deviations, and potential risks.<a href="#section-4.3-4.1.1" class="pilcrow">¶</a></p>
+            <p id="section-4.3-4.1.1">Intervention conditions: Clarify the conditions under which intervention may be initiated, including abnormal behavior, unexpected deviations, and potential risks.<a href="#section-4.3-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.3-4.2">
-            <p id="section-4.3-4.2.1"><strong>Intervention operations:</strong> Clarify the types of intervention that may be required, such as suspending or stopping agent operations, or initiating an appropriate recovery action where necessary.<a href="#section-4.3-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-4.3-4.2.1">Intervention operations: Clarify the types of intervention that may be required, such as suspending or stopping agent operations, or initiating an appropriate recovery action where necessary.<a href="#section-4.3-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.3-4.3">
-            <p id="section-4.3-4.3.1"><strong>Intervention instructions:</strong> Clarify the information and semantics required for intervention instructions issued by the Supervisory System.<a href="#section-4.3-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-4.3-4.3.1">Intervention instructions: Clarify the information and semantics required for intervention instructions issued by the Supervisory System.<a href="#section-4.3-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.3-4.4">
-            <p id="section-4.3-4.4.1"><strong>Intervention execution:</strong> Clarify how the Network Operations Agent or relevant execution mechanisms receive and process intervention instructions.<a href="#section-4.3-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-4.3-4.4.1">Intervention execution: Clarify how the Network Operations Agent or relevant execution mechanisms receive and process intervention instructions.<a href="#section-4.3-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.3-4.5">
-            <p id="section-4.3-4.5.1"><strong>Intervention feedback:</strong> Clarify how the result of an intervention is reported to the Supervisory System, including whether the instruction was received and executed and what the resulting operational status is.<a href="#section-4.3-4.5.1" class="pilcrow">¶</a></p>
+            <p id="section-4.3-4.5.1">Intervention feedback: Clarify how the result of an intervention is reported to the Supervisory System, including whether the instruction was received and executed and what the resulting operational status is.<a href="#section-4.3-4.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-4.3-5">For intervention operations that require network recovery capabilities, the coordination with the relevant network management or control mechanisms may also need to be considered.<a href="#section-4.3-5" class="pilcrow">¶</a></p>
@@ -1822,19 +1844,19 @@ redefine general-purpose telemetry, identity management, authorization, or secur
 <p id="section-4.4-3">The interaction and coordination considerations may include:<a href="#section-4.4-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.4-4.1">
-            <p id="section-4.4-4.1.1"><strong>Observability information reporting:</strong> Clarify how the Network Operations Agent provides runtime status, operational context, operation events, anomaly information, and operation results to the Supervisory System.<a href="#section-4.4-4.1.1" class="pilcrow">¶</a></p>
+            <p id="section-4.4-4.1.1">Observability information reporting: Clarify how the Network Operations Agent provides runtime status, operational context, operation events, anomaly information, and operation results to the Supervisory System.<a href="#section-4.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.4-4.2">
-            <p id="section-4.4-4.2.1"><strong>Control interaction:</strong> Clarify how the Supervisory System communicates control policies or control-related instructions and how the agent or relevant execution mechanism reports the outcomes.<a href="#section-4.4-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-4.4-4.2.1">Control interaction: Clarify how the Supervisory System communicates control policies or control-related instructions and how the agent or relevant execution mechanism reports the outcomes.<a href="#section-4.4-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.4-4.3">
-            <p id="section-4.4-4.3.1"><strong>Intervention interaction:</strong> Clarify how the Supervisory System initiates intervention and how the agent or relevant execution mechanism reports instruction receipt, processing status, and intervention results.<a href="#section-4.4-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-4.4-4.3.1">Intervention interaction: Clarify how the Supervisory System initiates intervention and how the agent or relevant execution mechanism reports instruction receipt, processing status, and intervention results.<a href="#section-4.4-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.4-4.4">
-            <p id="section-4.4-4.4.1"><strong>Information association:</strong> Clarify how observability information, control interactions, intervention instructions, and operation results are associated with the relevant agent and operation.<a href="#section-4.4-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-4.4-4.4.1">Information association: Clarify how observability information, control interactions, intervention instructions, and operation results are associated with the relevant agent and operation.<a href="#section-4.4-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.4-4.5">
-            <p id="section-4.4-4.5.1"><strong>Feedback and status updates:</strong> Clarify how the Network Operations Agent provides feedback so that the Supervisory System can understand the outcome of control and intervention actions.<a href="#section-4.4-4.5.1" class="pilcrow">¶</a></p>
+            <p id="section-4.4-4.5.1">Feedback and status updates: Clarify how the Network Operations Agent provides feedback so that the Supervisory System can understand the outcome of control and intervention actions.<a href="#section-4.4-4.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-4.4-5">The interaction mechanism should define the responsibilities of the Supervisory System and the Network Operations Agent, the interaction directions, and the semantics of relevant information and instructions.<a href="#section-4.4-5" class="pilcrow">¶</a></p>
