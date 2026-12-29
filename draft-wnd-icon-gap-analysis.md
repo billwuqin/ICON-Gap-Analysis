@@ -180,7 +180,7 @@ operations:
   scenarios. Different operations may involve different targets, network resources, and
   potential impacts. The applicable constraints may therefore depend on the operation
   type and its network context, rather than only on the agent's input or output.
-  
+
 - **Insufficient Evaluation of Operation Sequences:** Checking individual operations
   against predefined rules may not be sufficient to evaluate the potential impact of a
   sequence of operations. A series of individually permitted operations may produce an
@@ -200,7 +200,7 @@ operations:
   to constrain or validate behavior. They do not necessarily provide the mechanisms
   required for runtime intervention when abnormal behavior, unexpected deviations, or
   potential risks are identified.
-    
+
 - **Uncontrolled Externalized Agent State:** While internal model weights and transient
   inference context remain outside supervisory scope, Network Operations Agents frequently
   read from and write to persistent or shared memory stores, such as external vector
