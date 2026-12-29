@@ -1407,28 +1407,39 @@ work should focus on the network context, supervisory events, and enforcement in
         <h3 id="name-gap-in-agent-drift-analysis">
 <a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-gap-in-agent-drift-analysis" class="section-name selfRef">Gap in Agent Drift Analysis</a>
         </h3>
-<p id="section-3.4-1">Agent Drift Analysis concerns changes in agent behavior over time, including deviations from expected
-behavior or previously established behavioral patterns. Such analysis can help identify abnormal behavior
-that may not be detected by checking individual operations against predefined rules.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
-<p id="section-3.4-2">For Network Operations Agents, changes in behavior may affect the reliability and predictability of
-network operations. For example, an agent may begin to invoke operations in an unexpected manner, exhibit
-different decision patterns, or behave inconsistently with its expected operational characteristics.<a href="#section-3.4-2" class="pilcrow">¶</a></p>
-<p id="section-3.4-3">Existing approaches to Agent Drift Analysis can provide a basis for identifying behavioral deviations.
-However, their applicability to network operations needs further clarification.<a href="#section-3.4-3" class="pilcrow">¶</a></p>
-<p id="section-3.4-4">First, a detected behavioral deviation does not necessarily indicate a direct impact on network operation.
-The significance of a deviation may depend on the operations performed by the agent, the network resources
-involved, and the potential consequences for network operation. The relationship between detected drift and
-network operational impact therefore needs to be considered.<a href="#section-3.4-4" class="pilcrow">¶</a></p>
-<p id="section-3.4-5">Second, identifying behavioral drift does not by itself define how the Supervisory System should respond.
-Further clarification is needed on how detected deviations can be provided to the Supervisory System and
-associated with the relevant agent activities and operation context, so that appropriate control or intervention
-can be considered.<a href="#section-3.4-5" class="pilcrow">¶</a></p>
-<p id="section-3.4-6">Third, the information required to support such supervision needs to be clarified. The Supervisory System
-may need to obtain information about detected behavioral deviations and understand their relationship to the
-agent's operational behavior and relevant network operations.<a href="#section-3.4-6" class="pilcrow">¶</a></p>
-<p id="section-3.4-7">Therefore, further clarification is needed on the observability information and interaction requirements
-associated with Agent Drift Analysis in network operations scenarios, particularly the association between
-behavioral deviations, network operational context, and subsequent supervisory actions.<a href="#section-3.4-7" class="pilcrow">¶</a></p>
+<p id="section-3.4-1">Agent Drift Detection addresses the gradual degradation of an autonomous agent's performance, decision-making quality, and behavioral
+alignment over time in production environments. Depending on the affected subsystem, drift manifests across four primary dimensions:
+goal drift (deviation in task-execution quality from expected objectives), context drift (deterioration in the relevance or accuracy
+of working context and memory), reasoning drift (decline in planning, tool selection, and decision-making capability), and collaboration
+drift (degraded reliability in interactions with external tools, APIs, or peer agents). In existing agent frameworks, these forms of
+drift are typically detected using statistical task evaluations, retrieval quality metrics, LLM-as-a-judge scoring, and interaction
+success rates, and are remediated through offline model fine-tuning, prompt optimization, context refresh, or memory management.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.4-2">For Network Operations Agents, changes in behavior may affect the reliability and predictability of network operations. For example,
+an agent may begin to invoke operations in an unexpected manner, exhibit different decision patterns, or behave inconsistently with
+its expected operational characteristics. Existing approaches to Agent Drift Analysis can provide a basis for identifying behavioral
+deviations. However, several gaps remain when applying them to network operations:<a href="#section-3.4-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.4-3.1">
+            <p id="section-3.4-3.1.1">Lack of Mapping Between Drift and Network Operational Impact: A detected behavioral deviation does not necessarily indicate a direct
+impact on network operation. The significance of a deviation depends on the operations performed by the agent, the network resources
+involved, and the potential consequences for network stability and service delivery. The relationship between detected drift and
+network operational impact therefore needs to be explicitly modeled.<a href="#section-3.4-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.4-3.2">
+            <p id="section-3.4-3.2.1">Absence of Supervisory Escalation and Intervention Linkage: Identifying behavioral drift does not by itself define how the Supervisory
+System should respond. Further clarification is needed on how detected deviations are signaled to the Supervisory System and bound to
+the relevant agent activities and operational context so that timely control or runtime intervention—rather than solely offline
+retraining or prompt tuning—can be triggered.<a href="#section-3.4-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.4-3.3">
+            <p id="section-3.4-3.3.1">Unstandardized Drift Observability Semantics: The specific observability information required to support drift supervision needs to
+be defined. A Supervisory System requires standardized attributes describing detected behavioral deviations, their confidence or
+severity indicators, and their correlation with the agent's execution trajectory and target network operations.<a href="#section-3.4-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.4-4">Therefore, further clarification is needed on the observability information and interaction requirements associated with Agent Drift
+Detection in network operations scenarios, particularly the association between behavioral deviations, network operational context,
+and subsequent supervisory actions.<a href="#section-3.4-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="gap-in-quality-gates">
