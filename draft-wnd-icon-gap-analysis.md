@@ -639,7 +639,7 @@ requirements for Network Operations Agents, including coordination with relevant
 
 ### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
 
-| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations | 
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
 |---|---|---|
 |Sandbox Runtimes (Sec. 3.4.1)|Non-bypassable OS/network containment via syscalls, filesystem rules, and L7 proxies (NVIDIA OpenShell)|Operates at OS/HTTP layer without network-management semantics, multi-agent/domain coordination, standardized intervention receipts, or ICON audit bindings|
 |Existing Intervention Tools (Sec. 3.4.2)|Process termination, credential revocation, or framework-specific pause/checkpoint hooks (LangGraph, CrewAI)|Framework-locked; lacks vendor-neutral supervision interfaces, network-graded actions, in-flight operation status, scoped outcome guarantees, and network rollback coordination|
