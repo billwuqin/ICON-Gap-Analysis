@@ -366,7 +366,7 @@ where applicable.
 
 ## Gap in Agent-to-Human (A2H) Protocol
 
-The Agent-to-Human (A2H) protocol {{A2H}} defines an open, channel-agnostic communication and consent interface that enables
+The Agent-to-Human (A2H) protocol defines an open, channel-agnostic communication and consent interface that enables
 autonomous agents to interact with human reviewers across messaging channels (such as SMS, push notifications, voice, or email).
 Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT—A2H allows an agent to
 pause its own workflow, request human input or cryptographically signed approval (e.g., via JWS or WebAuthn), and track
