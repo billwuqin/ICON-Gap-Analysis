@@ -165,56 +165,45 @@ than redefine the general-purpose agent trace model.
 
 ## Gap in AI Guardrails
 
-AI Guardrails provide mechanisms to constrain or check agent behavior against predefined
-policies and rules. They can be used to inspect agent inputs, outputs, or proposed
-operations and determine whether the corresponding behavior complies with applicable
-constraints.
+AI Guardrails are mature, boundary-level control mechanisms that operate alongside an agent pipeline to enforce policy constraints
+without modifying the underlying large language model. Deployed at defined transition points - specifically LLM input (prompt filtering),
+LLM output (response validation), and tool-invocation boundaries (access control) - guardrails intercept malformed inputs, policy
+violations, or anomalous outputs before they affect network resources, device configurations, or network services. In production
+environments, AI Guardrails are typically realized through hybrid combinations of deterministic rule-based filters, secondary LLM
+safety classifiers, structured policy-specification frameworks (e.g., NeMo Guardrails), and prompt-engineering constraints.
 
-For Network Operations Agents, guardrails can provide a basis for checking operations
-that may affect network resources, device configurations, or network services. However,
-several gaps remain when general-purpose guardrail mechanisms are applied to network
-operations:
+For Network Operations Agents, guardrails provide a baseline for checking individual operations. However, several gaps remain when
+general-purpose guardrail mechanisms are applied to network operations:
 
-- **Lack of Network-Oriented Policy Semantics:** General-purpose guardrails do not
-  necessarily define how operation constraints should be expressed in network operations
-  scenarios. Different operations may involve different targets, network resources, and
-  potential impacts. The applicable constraints may therefore depend on the operation
-  type and its network context, rather than only on the agent's input or output.
+- Lack of Network-Oriented Policy Semantics: General-purpose guardrails do not define how operation constraints should be expressed
+  in network operations scenarios. Different operations involve distinct targets, network resources, and potential impacts, meaning
+  applicable constraints depend on the operation type and network context rather than only on raw agent inputs or outputs.
 
-- **Insufficient Evaluation of Operation Sequences:** Checking individual operations
-  against predefined rules may not be sufficient to evaluate the potential impact of a
-  sequence of operations. A series of individually permitted operations may produce an
-  unexpected result when considered together or in a particular network context. The
-  relationship between operation sequences and their cumulative network impact therefore
-  needs further consideration.
+- Insufficient Evaluation of Operation Sequences: Checking individual operations against predefined rules is insufficient to evaluate
+  the cumulative network impact of a sequence of operations. A series of individually permitted actions may produce an unexpected or
+  unsafe state when executed together within a specific network context.
 
-- **Inconsistent Exposure of Guardrail Outcomes:** The relationship between guardrail
-  mechanisms and the Supervisory System needs to be clarified. Guardrails may operate
-  within an agent framework or execution environment, but their check results are not
-  necessarily exposed to an external Supervisory System in a consistent manner. The
-  Supervisory System should be able to understand the outcome of guardrail checks and
-  obtain feedback on whether the corresponding operation was allowed, rejected, or
-  otherwise handled.
 
-- **Limited Support for Runtime Intervention:** Guardrail checks are primarily intended
-  to constrain or validate behavior. They do not necessarily provide the mechanisms
-  required for runtime intervention when abnormal behavior, unexpected deviations, or
-  potential risks are identified.
+- Inconsistent Exposure of Guardrail Outcomes: Guardrails typically operate inside an agent framework or execution environment without
+  exposing their check results to an external Supervisory System in a standardized manner. The Supervisory System needs consistent
+  telemetry indicating whether a check was evaluated and whether the operation was allowed, rejected, or escalated.
 
-- **Uncontrolled Externalized Agent State:** While internal model weights and transient
-  inference context remain outside supervisory scope, Network Operations Agents frequently
-  read from and write to persistent or shared memory stores, such as external vector
-  databases or cross-session context repositories. General-purpose guardrails rarely
-  enforce policy boundaries or emit state-modification events for these externalized
-  memory stores, leaving workflows vulnerable to corrupted or poisoned context
-  propagating across tasks and collaborating agents.
 
-Therefore, further clarification is needed on how guardrail mechanisms can be applied to
-Network Operations Agents, including the expression of network-oriented operation
-constraints, the consideration of operation context, and the feedback of guardrail-check
-outcomes to the Supervisory System. Existing guardrail and policy engines should be reused
-where applicable; ICON-specific work should focus on the network context, supervisory
-events, and enforcement interfaces needed around them.
+- Limited Support for Runtime Intervention: Guardrail checks are primarily designed for static or pre-action validation. They do not
+  provide the mechanisms required for active runtime intervention - such as pausing, rolling back, or terminating an execution - when
+  abnormal behavior or escalating risk is detected mid-workflow.
+
+- Uncontrolled Externalized Agent State: While internal model weights and transient inference context remain outside supervisory scope,
+  Network Operations Agents frequently read from and write to persistent or shared memory stores (such as external vector databases or
+  cross-session context repositories). General-purpose guardrails rarely enforce policy boundaries or emit state-modification events on
+  these externalized stores, leaving workflows vulnerable to corrupted or poisoned context propagating across tasks and collaborating
+  agents.
+
+
+Therefore, further clarification is needed on how guardrail mechanisms apply to Network Operations Agents, including the expression of
+network-oriented operation constraints, evaluation of multi-step sequences and externalized memory boundaries, and standardized reporting
+of guardrail outcomes to the Supervisory System. Existing guardrail and policy engines should be reused where applicable; ICON-specific
+work should focus on the network context, supervisory events, and enforcement interfaces needed around them.
 
 ## Gap in Agent Drift Analysis
 
