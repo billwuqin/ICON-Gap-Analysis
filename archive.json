@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-27T03:44:02.949173+00:00",
+  "timestamp": "2026-12-29T05:27:59.967608+00:00",
   "repo": "billwuqin/ICON-Gap-Analysis",
   "labels": [
     {
@@ -278,6 +278,137 @@
       "mergeCommit": {
         "oid": "a186fe0c1954458dbfb4cba2285f721cb9157d4c"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 8,
+      "id": "PR_kwDOWbyO688AAAABbDzdFQ",
+      "title": "Reformat observability part",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/8",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-29T01:48:00Z",
+      "updatedAt": "2026-12-29T03:30:32Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "f477858e51a7c396b16f32aa19c58550bd73845d",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-6",
+      "headRefOid": "5d57c2c6e92580db0ed37445569c2c6190dccf97",
+      "closedAt": "2026-12-29T01:53:47Z",
+      "mergedAt": "2026-12-29T01:53:47Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "39bf5fb2610ffd8d7f2159125f8c2669dbcd76e7"
+      },
+      "comments": [
+        {
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "body": "The readibility is better with the reformatting. ",
+          "createdAt": "2026-12-29T03:30:32Z",
+          "updatedAt": "2026-12-29T03:30:32Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhcqtUQ",
+          "commit": {
+            "abbreviatedOid": "5d57c2c"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-29T03:29:49Z",
+          "updatedAt": "2026-12-29T03:29:49Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "id": "PR_kwDOWbyO688AAAABbFCiZQ",
+      "title": "Reformat AI Guardrail GAPs - Update draft-wnd-icon-gap-analysis.md",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/9",
+      "state": "MERGED",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Reformat AI Guardrail GAPs",
+      "createdAt": "2026-12-29T03:30:49Z",
+      "updatedAt": "2026-12-29T03:36:31Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "39bf5fb2610ffd8d7f2159125f8c2669dbcd76e7",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "chengzhou-patch-2",
+      "headRefOid": "6d888a2bfb8b92c572c3c8ac04eebfb12add5ce8",
+      "closedAt": "2026-12-29T03:36:30Z",
+      "mergedAt": "2026-12-29T03:36:30Z",
+      "mergedBy": "cheneyzhoucheng",
+      "mergeCommit": {
+        "oid": "4048b29494f1290deb5404183836beb334f22edf"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhcrRHA",
+          "commit": {
+            "abbreviatedOid": "72bda80"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-29T03:31:15Z",
+          "updatedAt": "2026-12-29T03:31:15Z",
+          "comments": [
+            {
+              "originalPosition": 86,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-29T03:31:15Z",
+              "updatedAt": "2026-12-29T03:31:15Z"
+            },
+            {
+              "originalPosition": 66,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-29T03:31:15Z",
+              "updatedAt": "2026-12-29T03:31:15Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "id": "PR_kwDOWbyO688AAAABbFXcEA",
+      "title": "reformat GAPs to improve readibility - Update draft-wnd-icon-gap-anal\u2026",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/10",
+      "state": "OPEN",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "\u2026ysis.md\n\n1) reformat GAPs to improve readibility; 2) un-bold texts since it is not required for IETF txt draft.",
+      "createdAt": "2026-12-29T03:58:53Z",
+      "updatedAt": "2026-12-29T03:58:53Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "4048b29494f1290deb5404183836beb334f22edf",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "chengzhou-patch-3",
+      "headRefOid": "80f4ed189e7c6ed79e7fe3f4a5cf461a95abab5a",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
