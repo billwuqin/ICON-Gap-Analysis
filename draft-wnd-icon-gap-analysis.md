@@ -32,7 +32,7 @@ author:
     email: lixiao33@huawei.com
   -
     fullname: Justin Kintzele
-    orgnization: J DIESEL NY
+    organization: J. DIESEL NY
     Email: jkintzele@jdieselny.com
 
 normative:
@@ -497,7 +497,7 @@ supervisory semantics, control interfaces, and audit correlations around them.
 
 Operational and safety policies can be authored in declarative policy languages such as Rego (evaluated by Open Policy Agent, OPA) or
 Cedar {{CEDAR}}. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
-engine. Instead, engines such as Cedar and OPA {{?OPA-REGO}} act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
+engine. Instead, engines such as Cedar and OPA {{OPA-REGO}} act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
 policy-evaluation functions consumed by ICON's supervisory and enforcement planes—including pre-action authorization checks, deterministic
 guardrail validation, least-privilege access evaluation, rule precedence resolution, and structured decision logging.
 
