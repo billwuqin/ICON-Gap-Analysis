@@ -400,6 +400,39 @@ enforcement plane, and network operational context for Network Operations Agents
 as A2H should be reused for multi-channel human notification and consent delivery where applicable; ICON-specific work should
 focus on the supervisory control, out-of-band enforcement, and outcome-verification interfaces around them.
 
+## Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
+
+Sandbox runtime environments—such as NVIDIA OpenShell—operate as OS- and network-level Policy Enforcement Points (PEPs) for
+individual agent workloads within an enforcement plane. By isolating the agent inside a network-severed sandbox and enforcing
+Linux Landlock filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules outside the agent's process space, sandbox
+runtimes provide non-bypassable containment and emit host- and proxy-level boundary telemetry (process executions, filesystem
+access, and proxy allow/deny logs).
+
+For Network Operations Agents, sandbox runtimes provide a strong local enforcement boundary for containing untrusted or compromised
+workloads. However, several gaps remain when relying on host-level sandboxes for network operational supervision:
+
+- Missing Network-Semantic Awareness: Sandbox policies operate at the OS and transport/HTTP layer (syscalls, file paths, domains,
+  and URLs) rather than understanding network-management semantics. A proxy rule can permit an HTTP POST to a controller API endpoint
+  without distinguishing a read-only telemetry query from a high-impact BGP policy change or evaluating target device blast radius.
+
+- No Cross-Agent or Multi-Domain Coordination: Host-level sandboxes enforce local containment per workload instance. They do not
+  coordinate policies, cumulative risk budgets, or conflict resolution across multi-agent workflows or multiple Supervisory Systems
+  spanning heterogeneous network domains.
+
+- No Standardized Intervention Receipts: While a sandbox supervisor can halt a local container or block proxy egress, it does not
+  expose an interoperable supervisory control interface with domain-agnostic intervention states—distinguishing request acknowledgment
+  from applied effect, partial execution, or the need for transactional network rollback.
+
+- Unstandardized Audit and Telemetry Bindings: Sandbox logs capture low-level OS and proxy events in runtime-specific formats rather
+  than binding each boundary decision to a vendor-neutral ICON supervisory record linking the agent instance, delegated authority
+  chain, trajectory step, and post-change network state verification.
+
+
+Therefore, further clarification is needed on how sandbox-level PEPs integrate with network-aware policy evaluation, cross-domain
+supervisory control, and standardized observability bindings for Network Operations Agents. Existing sandbox runtimes such as NVIDIA
+OpenShell should be reused as local containment and enforcement mechanisms where applicable; ICON-specific work should focus on the
+supervisory semantics, control interfaces, and audit correlations around them.
+
 ## Gap in the AUDIT Architecture Approach
 
 The AUDIT architecture addresses agent delegation and interaction traceability. It provides a basis
