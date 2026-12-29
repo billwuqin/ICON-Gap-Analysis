@@ -88,22 +88,22 @@ Table of Contents
                Supervisory Gaps
      3.2.  Guardrails, Drift & Quality Gates
        3.2.1.  Gap in AI Guardrails
-     3.3.  Gap in In-Band Guardrail Servers (Agent Control)
-       3.3.1.  Gap in Agent Drift Analysis
-       3.3.2.  Gap in Quality gates
-       3.3.3.  Summary of Existing Mechanisms and Remaining ICON
+       3.2.2.  Gap in In-Band Guardrail Servers (Agent Control)
+       3.2.3.  Gap in Agent Drift Analysis
+       3.2.4.  Gap in Quality gates
+       3.2.5.  Summary of Existing Mechanisms and Remaining ICON
                Supervisory Gaps
-     3.4.  Identity, Policy & Human Consent
-       3.4.1.  Gap in the Existing Identity and Access Management
+     3.3.  Identity, Policy & Human Consent
+       3.3.1.  Gap in the Existing Identity and Access Management
                Approaches
-       3.4.2.  Gap in External Policy Decision Points (Cedar and Rego)
-       3.4.3.  Gap in Agent-to-Human (A2H) Protocol
-       3.4.4.  Summary of Existing Mechanisms and Remaining ICON
+       3.3.2.  Gap in External Policy Decision Points (Cedar and Rego)
+       3.3.3.  Gap in Agent-to-Human (A2H) Protocol
+       3.3.4.  Summary of Existing Mechanisms and Remaining ICON
                Supervisory Gaps
-     3.5.  Runtime Isolation & Intervention
-       3.5.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
-       3.5.2.  Gap in the Existing Intervention Approaches
-       3.5.3.  Summary of Existing Mechanisms and Remaining ICON
+     3.4.  Runtime Isolation & Intervention
+       3.4.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
+       3.4.2.  Gap in the Existing Intervention Approaches
+       3.4.3.  Summary of Existing Mechanisms and Remaining ICON
                Supervisory Gaps
    4.  Standardization Considerations
      4.1.  Observability for Network Operations Agents
@@ -474,7 +474,7 @@ Table of Contents
    applicable; ICON-specific work should focus on the network context,
    supervisory events, and enforcement interfaces needed around them.
 
-3.3.  Gap in In-Band Guardrail Servers (Agent Control)
+3.2.2.  Gap in In-Band Guardrail Servers (Agent Control)
 
    In-band guardrail servers—such as Agent Control - centralize policy
    management while enforcing checks inside the agent's execution flow.
@@ -522,7 +522,7 @@ Table of Contents
    the out-of-band supervisory interfaces, enforcement seams, and
    outcome-verification records around them.
 
-3.3.1.  Gap in Agent Drift Analysis
+3.2.3.  Gap in Agent Drift Analysis
 
    Agent Drift Detection addresses the gradual degradation of an
    autonomous agent's performance, decision-making quality, and
@@ -579,7 +579,7 @@ Table of Contents
    association between behavioral deviations, network operational
    context, and subsequent supervisory actions.
 
-3.3.2.  Gap in Quality gates
+3.2.4.  Gap in Quality gates
 
    Quality Gates, adapted from CI/CD practices in DevOps, are stage-
    transition checkpoints that define pre-conditions, risk checks,
@@ -637,7 +637,7 @@ Table of Contents
    Quality Gate risk concepts rather than redefine safety evaluation
    from scratch.
 
-3.3.3.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+3.2.5.  Summary of Existing Mechanisms and Remaining ICON Supervisory
         Gaps
 
     +============+====================+===============================+
@@ -677,9 +677,9 @@ Table of Contents
        Table 2: Summary of Existing Mechanisms, Reused Capabilities,
                           and Remaining ICON Gaps
 
-3.4.  Identity, Policy & Human Consent
+3.3.  Identity, Policy & Human Consent
 
-3.4.1.  Gap in the Existing Identity and Access Management Approaches
+3.3.1.  Gap in the Existing Identity and Access Management Approaches
 
    Agent Identity and Authorization Mechanisms address the limitations
    of traditional Identity and Access Management (IAM) models- which
@@ -742,7 +742,7 @@ Table of Contents
    and made available to the Supervisory System, while reusing existing
    identity and access management mechanisms where applicable.
 
-3.4.2.  Gap in External Policy Decision Points (Cedar and Rego)
+3.3.2.  Gap in External Policy Decision Points (Cedar and Rego)
 
    Operational and safety policies can be authored in declarative policy
    languages such as Rego (evaluated by Open Policy Agent, OPA) or Cedar
@@ -808,7 +808,7 @@ Table of Contents
    focus on the interoperable supervisory seams and enforcement
    interfaces around them.
 
-3.4.3.  Gap in Agent-to-Human (A2H) Protocol
+3.3.3.  Gap in Agent-to-Human (A2H) Protocol
 
    The Agent-to-Human (A2H) protocol [A2H] defines an open, channel-
    agnostic communication and consent interface that enables autonomous
@@ -865,7 +865,7 @@ Table of Contents
    supervisory control, out-of-band enforcement, and outcome-
    verification interfaces around them.
 
-3.4.4.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+3.3.4.  Summary of Existing Mechanisms and Remaining ICON Supervisory
         Gaps
 
    +================+====================+============================+
@@ -902,9 +902,9 @@ Table of Contents
       Table 3: Summary of Existing Mechanisms, Reused Capabilities,
                          and Remaining ICON Gaps
 
-3.5.  Runtime Isolation & Intervention
+3.4.  Runtime Isolation & Intervention
 
-3.5.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
+3.4.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
 
    Sandbox runtime environments—such as NVIDIA OpenShell
    [NVIDIA-OPENSHELL] - operate as OS- and network-level Policy
@@ -957,7 +957,7 @@ Table of Contents
    supervisory semantics, control interfaces, and audit correlations
    around them.
 
-3.5.2.  Gap in the Existing Intervention Approaches
+3.4.2.  Gap in the Existing Intervention Approaches
 
    Agent Runtime Intervention provides structured mechanisms to pause,
    redirect, roll back, or terminate an autonomous agent's execution
@@ -1034,7 +1034,7 @@ Table of Contents
    for Network Operations Agents, including coordination with relevant
    network recovery capabilities where necessary.
 
-3.5.3.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+3.4.3.  Summary of Existing Mechanisms and Remaining ICON Supervisory
         Gaps
 
    +==============+======================+============================+
