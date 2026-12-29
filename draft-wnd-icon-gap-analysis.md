@@ -241,31 +241,39 @@ and subsequent supervisory actions.
 
 ## Gap in Quality gates
 
-Quality gates for autonomous operations define pre-conditions, risk checks, approval points, and exit criteria for
-automated operational workflows. They help ensure that autonomous actions are executed only when predefined safety
-and policy conditions are satisfied.
+Quality Gates, adapted from CI/CD practices in DevOps, are stage-transition checkpoints that define pre-conditions, risk checks,
+approval points, and exit criteria to evaluate whether an agent's accumulated work product meets defined standards before permitting
+progression to the next execution stage (allowing, blocking, or conditionally gating advancement). Unlike AI Guardrails - which filter
+inputs, outputs, or tool calls at discrete pipeline boundaries - Quality Gates assess end-of-stage readiness across two complementary
+dimensions: performance evaluation (measuring goal progress, resource efficiency, and behavioral drift to guide throttling or policy
+adjustments) and failure and safety evaluation (detecting invariant violations, policy breaches, or cascading faults that require
+execution holds or human-in-the-loop escalation with a complete plan and risk assessment). In current agent ecosystems, Quality Gates
+are not standardized as a dedicated primitive, but are typically implemented using framework-specific routing and hook mechanisms
+such as conditional graph edges (e.g., in LangGraph) or pre-/post-tool execution callbacks (e.g., in Google ADK).
 
-For Network Operations Agents, quality gates provide a valuable mechanism to constrain unsafe or high-risk changes
-before execution. However, several aspects remain insufficient to support the supervision of network operations.
+For Network Operations Agents, Quality Gates provide a valuable mechanism to constrain unsafe or high-risk changes before execution.
+However, several aspects remain insufficient to support the supervision of network operations:
 
-First, existing quality gate concepts are typically workflow-bound and pre-execution oriented. They generally
-evaluate a planned action before it runs, but they do not provide continuous runtime supervision while an
-agent executes a multi-step network operation; an agent may deviate from the approved plan after passing a gate.
+- Pre-Execution Focus Without Continuous Runtime Supervision: Existing Quality Gate concepts are typically workflow-bound and
+  pre-execution oriented. They generally evaluate a planned action before it runs, but they do not provide continuous runtime
+  supervision while an agent executes a multi-step network operation; an agent may deviate from the approved plan after passing
+  a gate.
 
-Second, quality gates generally do not define standardized, interoperable control points through which a Supervisory
-System can inject dynamic policy updates or interrupt an ongoing operation. They are commonly embedded in the
-workflow definition rather than exposed as reusable supervision interfaces.
+- Lack of Standardized Supervision and Control Interfaces: Quality Gates generally do not define standardized, interoperable
+  control points through which a Supervisory System can inject dynamic policy updates or interrupt an ongoing operation. They
+  are commonly embedded in the workflow definition rather than exposed as reusable supervision interfaces.
 
-Third, the association between quality gate verdicts and agent execution state is not standardized. A Supervisory
-System may need to correlate gate outcomes with agent checkpoints, ongoing reasoning, and network state evolution,
-and such correlation is not yet defined in a vendor-neutral way.
+- Unstandardized Correlation of Verdicts and Execution State: The association between Quality Gate verdicts and agent execution
+  state is not standardized. A Supervisory System needs to correlate gate outcomes with agent checkpoints, ongoing reasoning,
+   and network state evolution in a vendor-neutral way.
 
-Finally, quality gate frameworks often rely on static or precomputed risk rules and do not natively support
-the continuous, context-aware evaluation of agent trajectories against dynamic network operational policies.
+- Reliance on Static Risk Rules Over Dynamic Context: Quality Gate frameworks often rely on static or precomputed risk rules
+  and do not natively support the continuous, context-aware evaluation of agent trajectories against dynamic network operational
+  policies.
 
-Therefore, further clarification is needed on the network-oriented quality gates and stage-transition requirements
-for Network Operations Agents. Such clarification should build on existing quality gate risk concepts, rather
-than redefine safety evaluation from scratch.
+Therefore, further clarification is needed on the network-oriented Quality Gates and stage-transition requirements for Network
+Operations Agents. Such clarification should build on existing Quality Gate risk concepts rather than redefine safety evaluation
+from scratch.
 
 ## Gap in the Existing Intervention Approaches
 
