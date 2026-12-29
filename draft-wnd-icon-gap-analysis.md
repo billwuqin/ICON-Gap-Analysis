@@ -742,6 +742,26 @@ This document has no IANA actions.
 
 --- back
 
+# Summary of Requirements-to-Gap Mapping
+
+The following table summarizes how the requirement groups in
+{{?I-D.mcw-opsawg-icon-requirements}} relate to the gaps analyzed in this document.
+Requirements are grouped by operational theme rather than listed one by one; the normative
+requirement text remains in the requirements document.
+
+| Requirements from ICON Req -05 | Corresponding Gaps Analyzed in This Document |
+|---|---|
+| Execution evidence, delegation context, and network-outcome correlation: OBS-1 to OBS-5, OBS-10, and OBS-13 | General agent traces and tool logs do not consistently bind reasoning, delegation, context provenance, configuration diffs, affected resources, and service outcomes. Successful tool or API execution is not equivalent to network-state convergence or SLA recovery. Correlation identifiers and reuse of existing network telemetry, alarm, topology, and configuration-state mechanisms remain to be clarified. See OpenTelemetry and AAIF gaps. |
+| Evidence protection, privacy, and accountability: OBS-6 to OBS-9 | Audit and delegation records support post-hoc attribution but do not by themselves provide runtime policy enforcement or intervention. ICON still needs tamper-evident action records, data minimization and redaction, and reverse correlation from network events or alarms to the responsible agent action, while reusing dedicated audit frameworks where applicable. See AUDIT gap. |
+| Timing, telemetry resilience, metrics, and verification: OBS-11, OBS-12, OBS-14, OBS-18, and OBS-19 | Existing agent observability tools do not fully define network-oriented health and outcome metrics, telemetry backpressure and loss detection, authoritative time-domain association, or operator-verifiable acceptance criteria. Existing time synchronization, network telemetry, benchmarking, and BPM-related work should be reused rather than replaced. These items are cross-cutting rather than tied to a single surveyed tool category. |
+| Drift, quality gates, and externalized memory: OBS-15 to OBS-17 | Drift detection is not consistently mapped to network impact, supervisory escalation, or runtime intervention. Quality gates remain largely workflow-bound and pre-execution oriented, while externalized or shared agent memory writes lack standardized state-change events, policy checks, and rollback correlation. See AI Guardrails, Agent Drift Analysis, and Quality Gates gaps. |
+| Risk control, action validity, and intent alignment: CTL-1 to CTL-5 and CTL-15 | Inline guardrails and PDPs mainly evaluate discrete payloads or actions. Remaining gaps include network-specific risk and blast-radius semantics, cumulative multi-step impact, rate and concurrency control, temporal and context validity, cancellation semantics for queued/executing/completed work, and continuous validation against network intent. See Guardrails, In-Band Guardrail Servers, External PDP, and Intervention gaps. |
+| Identity, authorization, approval, and escalation: CTL-6 to CTL-11 and INT-3 | Existing IAM, OAuth/WIMSE, NACM, PDP, and human-interaction mechanisms can be reused, but ICON needs per-action agent binding, separation of duties, fine-grained network permissions, held-approval state, progressive authorization and revocation, delegation boundaries, ordered decision records, and preservation of runtime context during escalation. See IAM, External PDP, and A2H gaps. |
+| Policy precedence, concurrency, resilience, and federation: CTL-12 to CTL-14 and CTL-16 to CTL-20 | A single policy engine or agent runtime does not resolve cross-domain supervisor precedence, shared-resource conflicts, change attribution, degraded control-plane behavior, management-plane recovery, dynamic boundary adaptation, or federated authority. Local domains retain execution authority, while cross-domain supervision requires mediated policy, conflict, transaction, and recovery semantics. See External PDP, Sandbox, and Intervention gaps. |
+| Runtime interruption, rollback, recovery, and correction: INT-1, INT-2, and INT-4 | Framework-specific pause, cancel, kill-switch, and compensation mechanisms lack a common supervisory interface and receipts distinguishing command acceptance, enforcement, in-flight network-operation state, partial completion, rollback or compensation result, and post-action verification. Correction also requires standardized ways to refine intent, add constraints, update context, or modify pending actions. See Intervention and Sandbox Runtime Enforcement gaps. |
+{: #tab-req-gap-summary title="Summary of ICON Requirements and Corresponding Gaps"}
+
+
 # Acknowledgments
 {:numbered="false"}
 
