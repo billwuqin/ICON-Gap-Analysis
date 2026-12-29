@@ -389,7 +389,6 @@ capturing signed operator consent. However, several gaps remain when relying on 
   network action completed, partially applied, failed, or degraded service-level indicators, nor does it support domain-agnostic
   intervention receipts distinguishing request acknowledgment from applied infrastructure effect.
 
-
 - Missing Network Risk Context: A2H defines generic payload schemas for human prompts and consent verification, without
   standardizing the network-specific risk context—such as target devices, configuration diffs, topology blast radius, or
   rollback readiness—required for an operator or Supervisory System to make informed approval decisions during live network
@@ -427,11 +426,49 @@ workloads. However, several gaps remain when relying on host-level sandboxes for
   than binding each boundary decision to a vendor-neutral ICON supervisory record linking the agent instance, delegated authority
   chain, trajectory step, and post-change network state verification.
 
-
 Therefore, further clarification is needed on how sandbox-level PEPs integrate with network-aware policy evaluation, cross-domain
 supervisory control, and standardized observability bindings for Network Operations Agents. Existing sandbox runtimes such as NVIDIA
 OpenShell should be reused as local containment and enforcement mechanisms where applicable; ICON-specific work should focus on the
 supervisory semantics, control interfaces, and audit correlations around them.
+
+## Gap in External Policy Decision Points (Cedar and Rego)
+
+Operational and safety policies can be authored in declarative policy languages such as Rego (evaluated by Open Policy Agent, OPA) or
+Cedar. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
+engine. Instead, engines such as Cedar and OPA act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
+policy-evaluation functions consumed by ICON's supervisory and enforcement planes—including pre-action authorization checks, deterministic
+guardrail validation, least-privilege access evaluation, rule precedence resolution, and structured decision logging.
+
+For Network Operations Agents, external PDPs provide a mature foundation for evaluating individual policy rules. However, several gaps
+remain when relying on them for continuous network operational supervision:
+
+- Point-in-Time Verdicts vs. Continuous Runtime Intervention: External PDPs evaluate individual tool calls or proposed actions at discrete
+  interception points, returning stateless decisions (permit, deny, or deferral). They do not provide out-of-band supervisory control
+  interfaces to continuously monitor an ongoing multi-step workflow or pause, throttle, redirect, or terminate an active agent when
+  network state degrades mid-execution.
+
+- Static Guardrail Checks vs. Cumulative Trajectory Risk: While PDPs enforce deterministic bounds on individual operations (such as
+  command filtering or maintenance-window checks), they do not natively track stateful execution trajectories or evaluate cumulative
+  blast radius across a sequence of individually permitted operations that collectively violate network invariants.
+
+- Unstandardized Network Context and Delegated Authority Inputs: Although engines such as Cedar and OPA evaluate Principal, Action,
+  Resource, and Context attributes, they do not standardize the input schema for network operational context—such as topology scope,
+  blast radius, or multi-hop human-to-agent delegation chains—required for consistent policy evaluation across heterogeneous
+  implementations.
+
+- Single-Engine Precedence vs. Multi-Supervisor Conflict Resolution: Built-in evaluation semantics (such as Cedar's
+  forbid-overrides-permit model or custom Rego rules) resolve rule conflicts within a single policy store, but they do not address
+  policy reconciliation or precedence across multiple independent Supervisory Systems governing shared or multi-domain network
+  infrastructure.
+
+- Engine-Specific Logs vs. Receipt-vs-Effect Confirmation: OPA Decision Logs and Cedar evaluation traces capture which policy rules
+  were evaluated in engine-specific formats, without binding those records to a vendor-neutral ICON supervisory record or confirming
+  whether the authorized network action actually completed, partially applied, failed, or degraded service-level indicators.
+
+Therefore, further clarification is needed on the standardized network context inputs, deferral and runtime intervention interfaces,
+multi-supervisor conflict resolution, and outcome-bound audit records required around external PDPs for Network Operations Agents.
+Existing policy languages and evaluation engines such as Rego and Cedar should be reused where applicable; ICON-specific work should
+focus on the interoperable supervisory seams and enforcement interfaces around them.
 
 ## Gap in the AUDIT Architecture Approach
 
