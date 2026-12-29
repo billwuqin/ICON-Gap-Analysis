@@ -55,6 +55,64 @@ informative:
     title: "Agent Control Standard (ACS)"
     target: "https://genai.owasp.org/resource/agent-control-standard-acs/"
 
+
+  I-D.mcw-opsawg-icon-requirements:
+    title: "Requirements for Autonomous Agent Observability, Intervention and Control (ICON)"
+    author:
+      - ins: D. King
+      - ins: Q. Wu
+      - ins: D. Ceccarelli
+    date: 2026
+    seriesinfo:
+      Internet-Draft: draft-mcw-opsawg-icon-requirements-04
+
+  I-D.ietf-wimse-arch:
+    title: "Workload Identity in a Multi System Environment (WIMSE) Architecture"
+    author:
+      - ins: J. A. Salowey
+      - ins: Y. Rosomakho
+      - ins: H. Tschofenig
+    date: 2026-11
+    seriesinfo:
+      Internet-Draft: draft-ietf-wimse-arch-09
+
+  I-D.kuehlewind-audit-architecture:
+    title: "An Architecture for Auditing Agent Delegation and Interactions"
+    author:
+      - ins: M. Kuehlewind
+      - ins: H. Birkholz
+    date: 2026-09
+    seriesinfo:
+      Internet-Draft: draft-kuehlewind-audit-architecture-01
+
+  A2H:
+    title: "Agent-to-Human (A2H) Protocol Specification"
+    author:
+      - org: Twilio Labs / A2H Protocol Working Group
+    date: 2026-02
+    target: https://github.com/twilio-labs/Agent2Human
+
+  CEDAR:
+    title: "Cedar Policy Language Reference Guide"
+    author:
+      - org: Cedar Policy Authors
+    date: 2026
+    target: https://cedarpolicy.com
+
+  OPA-REGO:
+    title: "Open Policy Agent (OPA) Policy Language (Rego) Documentation"
+    author:
+      - org: Cloud Native Computing Foundation (CNCF)
+    date: 2026
+    target: https://openpolicyagent.org
+
+  NVIDIA-OPENSHELL:
+    title: "NVIDIA OpenShell: Open, Secure Runtime for AI Agents"
+    author:
+      - org: NVIDIA Corporation
+    date: 2026-12
+    target: https://docs.nvidia.com/openshell/
+
 ...
 
 --- abstract
@@ -71,11 +129,11 @@ This document analyzes the gaps between existing approaches and the requirements
 
 With the development of autonomous networks, AI agents are increasingly being applied to network analysis, decision-making, and operational activities. A Network Operations Agent can analyze network conditions and invoke network management or control capabilities to perform operations such as fault handling, network resource adjustment, performance analysis, and network optimization.
 
-Unlike general information processing, operations performed by a Network Operations Agent may affect network resources, device configurations, and network services. Some operations may have a significant impact on network operation. Therefore, recording only an agent's inputs, outputs, and execution logs may be insufficient to meet the observability and governance requirements of autonomous network operations.
+Unlike general information processing, operations performed by a Network Operations Agent may affect network resources, device configurations, and network services. Some operations may have a significant impact on network operation. Therefore, recording only an agent's inputs, outputs, and execution logs may be insufficient to meet the observability and governance requirements {{?I-D.mcw-opsawg-icon-requirements}} of autonomous network operations.
 
 The behavior of a Network Operations Agent needs to be observable so that a Supervisory System can understand its operational status, relevant context, operation events, and results. Its operations also need to be subject to appropriate control so that the agent acts within defined permissions and behavior boundaries. When abnormal behavior, unexpected deviations, or potential risks occur, the Supervisory System needs to be able to initiate intervention and obtain feedback on the intervention results.
 
-Existing work has addressed different aspects of agent observability and governance, including OpenTelemetry-based observability, AI Guardrails, Agent Drift Analysis, intervention approaches, identity and access management, and auditability. These efforts provide useful technical foundations. However, the requirements for applying these approaches to Network Operations Agents need to be further clarified.
+Existing work has addressed different aspects of agent observability and governance, including OpenTelemetry-based observability, AI Guardrails, Agent Drift Analysis, intervention approaches, identity and access management, and auditability. These efforts provide useful technical foundations. However, the requirements {{?I-D.mcw-opsawg-icon-requirements}} for applying these approaches to Network Operations Agents need to be further clarified.
 
 This document analyzes the gaps between existing approaches and the requirements for Network Operations Agents in autonomous network operations scenarios. Based on this analysis, it identifies potential areas for standardization within ICON, focusing on the observability, control, and intervention of Network Operations Agents and the interactions between the Supervisory System and the agents.
 
@@ -333,12 +391,12 @@ requirements for Network Operations Agents, including coordination with relevant
 Agent Identity and Authorization Mechanisms address the limitations of traditional Identity and Access Management (IAM) models-
 which assume static human users or deterministic software processes - by governing dynamic, autonomous agents at the identity,
 runtime-isolation, and policy-decision layers. In current deployments, these mechanisms combine runtime sandbox isolation,
-least-privilege workload identities and short-lived credentials (such as WIMSE, OAuth 2.0 {{?RFC6749}} scopes, and narrow-scope
-JWTs), and external Policy Decision Points (PDPs) that dynamically adjust permissions based on real-time behavioral trust scores.
-Rather than embedding custom access control inside the agent framework, emerging architectures decouple policy evaluation into an
-external authorization layer that returns explicit outcomes—including allow, deny, or deferral ("held for human decision") for
-high-impact actions—enabling a supervision plane to pause execution for human-in-the-loop approval and record the end-to-end
-approval chain.
+least-privilege workload identities and short-lived credentials (such as WIMSE {{?I-D.ietf-wimse-arch}}, OAuth 2.0 {{?RFC6749}}
+scopes, and narrow-scope JWTs), and external Policy Decision Points (PDPs) that dynamically adjust permissions based on real-time
+behavioral trust scores. Rather than embedding custom access control inside the agent framework, emerging architectures decouple
+policy evaluation into an external authorization layer that returns explicit outcomes—including allow, deny, or deferral ("held
+for human decision") for high-impact actions—enabling a supervision plane to pause execution for human-in-the-loop approval and
+record the end-to-end approval chain.
 
 For Network Operations Agents, identity and authorization information is essential to determining whether an agent is permitted
 to perform a particular network operation. However, existing identity and access management approaches do not necessarily define
@@ -370,7 +428,7 @@ where applicable.
 
 ## Gap in Agent-to-Human (A2H) Protocol
 
-The Agent-to-Human (A2H) protocol defines an open, channel-agnostic communication and consent interface that enables
+The Agent-to-Human (A2H) protocol {{?A2H}} defines an open, channel-agnostic communication and consent interface that enables
 autonomous agents to interact with human reviewers across messaging channels (such as SMS, push notifications, voice, or email).
 Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT—A2H allows an agent to
 pause its own workflow, request human input or cryptographically signed approval (e.g., via JWS or WebAuthn), and track
@@ -405,7 +463,7 @@ focus on the supervisory control, out-of-band enforcement, and outcome-verificat
 
 ## Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
 
-Sandbox runtime environments—such as NVIDIA OpenShell—operate as OS- and network-level Policy Enforcement Points (PEPs) for
+Sandbox runtime environments—such as NVIDIA OpenShell {{?NVIDIA-OPENSHELL}} - operate as OS- and network-level Policy Enforcement Points (PEPs) for
 individual agent workloads within an enforcement plane. By isolating the agent inside a network-severed sandbox and enforcing
 Linux Landlock filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules outside the agent's process space, sandbox
 runtimes provide non-bypassable containment and emit host- and proxy-level boundary telemetry (process executions, filesystem
@@ -438,8 +496,8 @@ supervisory semantics, control interfaces, and audit correlations around them.
 ## Gap in External Policy Decision Points (Cedar and Rego)
 
 Operational and safety policies can be authored in declarative policy languages such as Rego (evaluated by Open Policy Agent, OPA) or
-Cedar. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
-engine. Instead, engines such as Cedar and OPA act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
+Cedar {{?CEDAR}}. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
+engine. Instead, engines such as Cedar and OPA {{?OPA-REGO}} act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
 policy-evaluation functions consumed by ICON's supervisory and enforcement planes—including pre-action authorization checks, deterministic
 guardrail validation, least-privilege access evaluation, rule precedence resolution, and structured decision logging.
 
@@ -507,7 +565,7 @@ out-of-band supervisory interfaces, enforcement seams, and outcome-verification 
 
 ## Gap in the AUDIT Architecture Approach
 
-The AUDIT architecture addresses agent delegation and interaction traceability. It provides
+The AUDIT architecture {{?I-D.kuehlewind-audit-architecture}} addresses agent delegation and interaction traceability. It provides
 a basis for recording and verifying relevant interactions, including information related
 to identity, delegation, and authorization.
 
