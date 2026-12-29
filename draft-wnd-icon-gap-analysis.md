@@ -27,9 +27,9 @@ author:
     organization: China Mobile
     email: chendanyang@chinamobile.com
   -
-    fullname: "TODO - Author Name"
-    organization: "TODO - Organization"
-    email: "TODO - Email Address"
+    fullname: "Xiao Li"
+    organization: "Huawei"
+    email: "lixiao33@huawei.com"
 
 normative:
 
