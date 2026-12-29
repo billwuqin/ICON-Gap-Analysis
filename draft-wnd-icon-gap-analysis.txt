@@ -7,6 +7,7 @@ Internet-Draft                                                   D. Chen
 Intended status: Informational                              China Mobile
 Expires: 2 July 2027                                               X. Li
                                                                   Huawei
+                                                             J. Kintzele
                                                         29 December 2026
 
 
@@ -1179,3 +1180,6 @@ Authors' Addresses
    Xiao Li
    Huawei
    Email: lixiao33@huawei.com
+
+
+   Justin Kintzele
