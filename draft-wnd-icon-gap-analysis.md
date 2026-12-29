@@ -270,7 +270,7 @@ context and results.
 
 ### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
 
-| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations | 
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
 |---|---|---|
 |OpenTelemetry (OTel) (Sec. 3.1.1)|Vendor-neutral trace/metric/log transport and GenAI baseline attributes (prompts, tokens, tool calls)|Passive collection only; lacks network operational context (target device, topology, operation type) and causal binding between agent actions and network state changes|
 |AAIF Observability (Sec. 3.1.2)|Standardized agent trace models, session/turn correlation, trajectory contracts, and post-hoc audit schemas|Lacks network blast-radius semantics, pre/post configuration-diff correlation, real-time active supervision signals, and multi-supervisor conflict resolution|
