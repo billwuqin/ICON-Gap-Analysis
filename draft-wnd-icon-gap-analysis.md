@@ -268,6 +268,15 @@ can complement the observability, control, and intervention requirements of Netw
 Operations Agents, and how relevant information can be associated with network operation
 context and results.
 
+### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
+
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
+|---|---|---|
+|OpenTelemetry (OTel) (Sec. 3.1.1)|Vendor-neutral trace/metric/log transport and GenAI baseline attributes (prompts, tokens, tool calls)|Passive collection only; lacks network operational context (target device, topology, operation type) and causal binding between agent actions and network state changes|
+|AAIF Observability (Sec. 3.1.2)|Standardized agent trace models, session/turn correlation, trajectory contracts, and post-hoc audit schemas|Lacks network blast-radius semantics, pre/post configuration-diff correlation, real-time active supervision signals, and multi-supervisor conflict resolution|
+|AUDIT Architecture (Sec. 3.1.3)|Cryptographic interaction traceability, identity linkage, and multi-hop delegation audit records|Post-hoc traceability only; lacks real-time operational state, runtime policy enforcement, active intervention channels, and network outcome correlation|
+{: #tab-observability-summary title="Summary of Existing Mechanisms, Reused Capabilities, and Remaining ICON Gaps"}
+
 ## Guardrails, Drift & Quality Gates
 
 ### Gap in AI Guardrails
@@ -290,11 +299,9 @@ general-purpose guardrail mechanisms are applied to network operations:
   the cumulative network impact of a sequence of operations. A series of individually permitted actions may produce an unexpected or
   unsafe state when executed together within a specific network context.
 
-
 - Inconsistent Exposure of Guardrail Outcomes: Guardrails typically operate inside an agent framework or execution environment without
   exposing their check results to an external Supervisory System in a standardized manner. The Supervisory System needs consistent
   telemetry indicating whether a check was evaluated and whether the operation was allowed, rejected, or escalated.
-
 
 - Limited Support for Runtime Intervention: Guardrail checks are primarily designed for static or pre-action validation. They do not
   provide the mechanisms required for active runtime intervention - such as pausing, rolling back, or terminating an execution - when
@@ -306,11 +313,41 @@ general-purpose guardrail mechanisms are applied to network operations:
   these externalized stores, leaving workflows vulnerable to corrupted or poisoned context propagating across tasks and collaborating
   agents.
 
-
 Therefore, further clarification is needed on how guardrail mechanisms apply to Network Operations Agents, including the expression of
 network-oriented operation constraints, evaluation of multi-step sequences and externalized memory boundaries, and standardized reporting
 of guardrail outcomes to the Supervisory System. Existing guardrail and policy engines should be reused where applicable; ICON-specific
 work should focus on the network context, supervisory events, and enforcement interfaces needed around them.
+
+## Gap in In-Band Guardrail Servers (Agent Control)
+
+In-band guardrail servers—such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
+By wrapping model invocations or tool calls through an SDK decorator, these systems intercept inputs and outputs in line, evaluate them
+against pluggable rule evaluators (for example, prompt-injection detection, personally identifiable information (PII) filtering, or
+schema validation), and log evaluation decisions on the server.
+
+For Network Operations Agents, in-band guardrail servers provide a lightweight mechanism for inspecting agent payloads before a wrapped
+tool call executes. However, several gaps remain when relying on in-band guardrail servers for network operational supervision:
+
+- No Out-of-Band Preemption: Because enforcement relies on SDK decorators executing synchronously inside the agent's own call path, an
+  external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent—nor can it
+  enforce boundaries on unwrapped execution paths.
+
+- Payload Inspection vs. Network Blast Radius: Pluggable evaluators focus primarily on lexical, structural, or safety content checks
+  on model inputs and outputs rather than evaluating stateful multi-step trajectories, target device topology, or cumulative network
+  blast radius.
+
+- No Standardized Intervention Receipts: While the guardrail server logs inline allow, deny, or steer verdicts for wrapped calls, it
+  does not define domain-agnostic supervisory state transitions distinguishing request acknowledgment from applied infrastructure effect,
+  partial execution, or rollback readiness.
+
+- Inline Synchronous Coupling: In-band decorators assume synchronous call-time evaluation within a single agent process, lacking
+  standardized interfaces for asynchronous human-in-the-loop escalation holds or policy reconciliation across multiple independent
+  Supervisory Systems.
+
+Therefore, further clarification is needed on how out-of-band supervisory control, network-semantic risk evaluation, and standardized
+intervention receipts complement in-band guardrail servers for Network Operations Agents. Existing guardrail servers such as Agent
+Control should be reused for inline payload and tool-call validation where applicable; ICON-specific work should focus on the
+out-of-band supervisory interfaces, enforcement seams, and outcome-verification records around them.
 
 ### Gap in Agent Drift Analysis
 
@@ -382,56 +419,17 @@ Therefore, further clarification is needed on the network-oriented Quality Gates
 Operations Agents. Such clarification should build on existing Quality Gate risk concepts rather than redefine safety evaluation
 from scratch.
 
+### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
+
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
+|---|---|---|
+|AI Guardrails (Sec. 3.2.1)|Boundary filtering on LLM inputs, outputs, and discrete tool invocations (e.g., NeMo Guardrails)|Lacks network-specific policy semantics, cumulative multi-step sequence evaluation, externalized memory boundary tracking, and standardized supervisory reporting|
+|In-Band Guardrail Servers (Sec. 3.2.2)|Centralized inline payload/schema validation and logging via SDK decorators (e.g., Agent Control)|Coupled synchronously inside the agent process; cannot preempt unresponsive/non-cooperative agents, evaluate network blast radius, or issue intervention receipts|
+|Agent Drift Analysis (Sec. 3.2.3)|Statistical detection of goal, context, reasoning, and collaboration drift over time|Does not map behavioral drift to network operational impact, standardize drift telemetry attributes, or link deviations to immediate runtime intervention|
+|Quality Gates (Sec. 3.2.4)|Stage-transition pre-conditions and risk/readiness checks (e.g., LangGraph edges, ADK callbacks)|Workflow-bound and pre-execution focused; lacks continuous mid-execution supervision, vendor-neutral external control interfaces, and dynamic policy updates|
+{: #tab-guardrail-summary title="Summary of Existing Mechanisms, Reused Capabilities, and Remaining ICON Gaps"}
+
 ## Identity, Policy & Human Consent
-
-### Gap in the Existing Intervention Approaches
-
-Agent Runtime Intervention provides structured mechanisms to pause, redirect, roll back, or terminate an autonomous agent's
-execution when it encounters infinite reasoning loops, behavioral drift, operational deadlocks, or policy boundary violations.
-Unlike brute-force infrastructure overrides - such as process termination or credential revocation, which destroy execution
-state and can leave network configurations partially applied - runtime intervention aims to support graceful task suspension,
-state-aware recovery, and mid-workflow command or human-in-the-loop (HITL) guidance injection. In current practice, intervention
-is realized through three primary approaches: repurposed infrastructure-level controls (process kills or account suspension),
-framework-specific interaction primitives (such as native checkpointing and pause/resume hooks in LangGraph or iteration limits
-in CrewAI), and emerging external kill-switch toolkits (such as the Microsoft Agent Control Toolkit), which remain largely
-bound to single-vendor or single-framework ecosystems.
-
-For Network Operations Agents, intervention needs to take account of the potential impact of operations on network resources,
-device configurations, and network services. Existing intervention approaches provide useful mechanisms, but several aspects
-require further clarification:
-
-- Lack of Standardized Supervision-to-Agent Intervention Interfaces: A consistent interaction mechanism between the Supervisory
-  System and a Network Operations Agent for initiating intervention is not necessarily defined. Intervention mechanisms are
-  often embedded within individual agent frameworks or execution environments, meaning the information and interaction semantics
-  needed for an external Supervisory System to initiate intervention and obtain feedback differ across implementations.
-
-- Insufficient Network-Specific Intervention Semantics: Intervention requirements extend beyond simply stopping an agent.
-  Depending on the operational situation, it may be necessary to suspend ongoing operations, prevent subsequent operations,
-  or apply other graded control actions. The types and semantics of intervention applicable to network operations need further
-  clarification.
-
-
-- Ambiguity in In-Flight Network Operation Status: Interrupting an agent does not necessarily indicate the status of operations
-  that have already been initiated. An operation may have completed, been partially applied, or been interrupted while in progress.
-  The Supervisory System needs sufficient information to understand the status of relevant operations and their potential impact
-  on network state.
-
-- Asynchronous Feedback and Multi-Component Enforcement Guarantees: Feedback on intervention execution needs to accommodate
-  asynchronous, bounded-latency operation rather than assuming synchronous real-time control. The Supervisory System must be
-  able to distinguish acknowledging receipt of an intervention request from confirming whether and how it took effect given
-  the agent's current execution context—including completed, partial, failed, superseded, or unknown outcomes. Furthermore,
-  because an agent's workflow may span heterogeneous execution components (such as orchestration frameworks, sandboxes, tool
-  interfaces, and delegated sub-agents) with different lifecycles, intervention feedback must clarify the target, execution
-  scope, and enforcement guarantees established by the response so the supervisor knows whether downstream operations remain
-  active.
-
-- Unclear Coordination with Network State Recovery: Simply interrupting an agent may not be sufficient when its previous
-  operations have already affected network state. In such cases, an appropriate network recovery action may be required.
-  The relationship between agent intervention and existing network management or control mechanisms for recovery therefore
-  needs to be considered.
-
-Therefore, further clarification is needed on the intervention types, interaction semantics, execution status, and feedback
-requirements for Network Operations Agents, including coordination with relevant network recovery capabilities where necessary.
 
 ### Gap in the Existing Identity and Access Management Approaches
 
@@ -472,7 +470,6 @@ all the information associations required for supervising individual network ope
 Therefore, further clarification is needed on how identity and authorization information can be associated with network
 operations and made available to the Supervisory System, while reusing existing identity and access management mechanisms
 where applicable.
-
 
 ### Gap in External Policy Decision Points (Cedar and Rego)
 
@@ -548,6 +545,15 @@ enforcement plane, and network operational context for Network Operations Agents
 as A2H should be reused for multi-channel human notification and consent delivery where applicable; ICON-specific work should
 focus on the supervisory control, out-of-band enforcement, and outcome-verification interfaces around them.
 
+### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
+
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
+|---|---|---|
+|IAM & Workload Identity (Sec. 3.3.1)|Least-privilege workload identities, short-lived tokens, and delegated scopes (WIMSE, OAuth 2.0, JWT)|Lacks per-operation agent instance binding, ordered per-check decision traceability, standardized multi-hop delegation chains, and cross-domain policy correlation|
+|External Policy Engines (PDPs) (Sec. 3.3.2)|Expressive declarative policy authoring and stateless allow/deny/defer verdicts (Cedar, OPA/Rego)|Point-in-time evaluation only; lacks cumulative trajectory blast-radius tracking, standardized network context inputs, multi-supervisor precedence, and effect confirmation|
+|Agent-to-Human (A2H) (Sec. 3.3.3)|Channel-agnostic operator notifications and cryptographically signed human consent (JWS/WebAuthn)|Agent-initiated outbound tool only; lacks inbound supervisor preemption, out-of-band enforcement holds, network risk context schemas, and effect verification|
+{: #tab-policy-summary title="Summary of Existing Mechanisms, Reused Capabilities, and Remaining ICON Gaps"}
+
 ## Runtime Isolation & Intervention
 
 ### Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
@@ -582,36 +588,62 @@ supervisory control, and standardized observability bindings for Network Operati
 OpenShell should be reused as local containment and enforcement mechanisms where applicable; ICON-specific work should focus on the
 supervisory semantics, control interfaces, and audit correlations around them.
 
-## Gap in In-Band Guardrail Servers (Agent Control)
+### Gap in the Existing Intervention Approaches
 
-In-band guardrail servers—such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
-By wrapping model invocations or tool calls through an SDK decorator, these systems intercept inputs and outputs in line, evaluate them
-against pluggable rule evaluators (for example, prompt-injection detection, personally identifiable information (PII) filtering, or
-schema validation), and log evaluation decisions on the server.
+Agent Runtime Intervention provides structured mechanisms to pause, redirect, roll back, or terminate an autonomous agent's
+execution when it encounters infinite reasoning loops, behavioral drift, operational deadlocks, or policy boundary violations.
+Unlike brute-force infrastructure overrides - such as process termination or credential revocation, which destroy execution
+state and can leave network configurations partially applied - runtime intervention aims to support graceful task suspension,
+state-aware recovery, and mid-workflow command or human-in-the-loop (HITL) guidance injection. In current practice, intervention
+is realized through three primary approaches: repurposed infrastructure-level controls (process kills or account suspension),
+framework-specific interaction primitives (such as native checkpointing and pause/resume hooks in LangGraph or iteration limits
+in CrewAI), and emerging external kill-switch toolkits (such as the Microsoft Agent Control Toolkit), which remain largely
+bound to single-vendor or single-framework ecosystems.
 
-For Network Operations Agents, in-band guardrail servers provide a lightweight mechanism for inspecting agent payloads before a wrapped
-tool call executes. However, several gaps remain when relying on in-band guardrail servers for network operational supervision:
+For Network Operations Agents, intervention needs to take account of the potential impact of operations on network resources,
+device configurations, and network services. Existing intervention approaches provide useful mechanisms, but several aspects
+require further clarification:
 
-- No Out-of-Band Preemption: Because enforcement relies on SDK decorators executing synchronously inside the agent's own call path, an
-  external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent—nor can it
-  enforce boundaries on unwrapped execution paths.
+- Lack of Standardized Supervision-to-Agent Intervention Interfaces: A consistent interaction mechanism between the Supervisory
+  System and a Network Operations Agent for initiating intervention is not necessarily defined. Intervention mechanisms are
+  often embedded within individual agent frameworks or execution environments, meaning the information and interaction semantics
+  needed for an external Supervisory System to initiate intervention and obtain feedback differ across implementations.
 
-- Payload Inspection vs. Network Blast Radius: Pluggable evaluators focus primarily on lexical, structural, or safety content checks
-  on model inputs and outputs rather than evaluating stateful multi-step trajectories, target device topology, or cumulative network
-  blast radius.
+- Insufficient Network-Specific Intervention Semantics: Intervention requirements extend beyond simply stopping an agent.
+  Depending on the operational situation, it may be necessary to suspend ongoing operations, prevent subsequent operations,
+  or apply other graded control actions. The types and semantics of intervention applicable to network operations need further
+  clarification.
 
-- No Standardized Intervention Receipts: While the guardrail server logs inline allow, deny, or steer verdicts for wrapped calls, it
-  does not define domain-agnostic supervisory state transitions distinguishing request acknowledgment from applied infrastructure effect,
-  partial execution, or rollback readiness.
 
-- Inline Synchronous Coupling: In-band decorators assume synchronous call-time evaluation within a single agent process, lacking
-  standardized interfaces for asynchronous human-in-the-loop escalation holds or policy reconciliation across multiple independent
-  Supervisory Systems.
+- Ambiguity in In-Flight Network Operation Status: Interrupting an agent does not necessarily indicate the status of operations
+  that have already been initiated. An operation may have completed, been partially applied, or been interrupted while in progress.
+  The Supervisory System needs sufficient information to understand the status of relevant operations and their potential impact
+  on network state.
 
-Therefore, further clarification is needed on how out-of-band supervisory control, network-semantic risk evaluation, and standardized
-intervention receipts complement in-band guardrail servers for Network Operations Agents. Existing guardrail servers such as Agent
-Control should be reused for inline payload and tool-call validation where applicable; ICON-specific work should focus on the
-out-of-band supervisory interfaces, enforcement seams, and outcome-verification records around them.
+- Asynchronous Feedback and Multi-Component Enforcement Guarantees: Feedback on intervention execution needs to accommodate
+  asynchronous, bounded-latency operation rather than assuming synchronous real-time control. The Supervisory System must be
+  able to distinguish acknowledging receipt of an intervention request from confirming whether and how it took effect given
+  the agent's current execution context—including completed, partial, failed, superseded, or unknown outcomes. Furthermore,
+  because an agent's workflow may span heterogeneous execution components (such as orchestration frameworks, sandboxes, tool
+  interfaces, and delegated sub-agents) with different lifecycles, intervention feedback must clarify the target, execution
+  scope, and enforcement guarantees established by the response so the supervisor knows whether downstream operations remain
+  active.
+
+- Unclear Coordination with Network State Recovery: Simply interrupting an agent may not be sufficient when its previous
+  operations have already affected network state. In such cases, an appropriate network recovery action may be required.
+  The relationship between agent intervention and existing network management or control mechanisms for recovery therefore
+  needs to be considered.
+
+Therefore, further clarification is needed on the intervention types, interaction semantics, execution status, and feedback
+requirements for Network Operations Agents, including coordination with relevant network recovery capabilities where necessary.
+
+### Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps
+
+| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
+|---|---|---|
+|Sandbox Runtimes (Sec. 3.4.1)|Non-bypassable OS/network containment via syscalls, filesystem rules, and L7 proxies (NVIDIA OpenShell)|Operates at OS/HTTP layer without network-management semantics, multi-agent/domain coordination, standardized intervention receipts, or ICON audit bindings|
+|Existing Intervention Tools (Sec. 3.4.2)|Process termination, credential revocation, or framework-specific pause/checkpoint hooks (LangGraph, CrewAI)|Framework-locked; lacks vendor-neutral supervision interfaces, network-graded actions, in-flight operation status, scoped outcome guarantees, and network rollback coordination|
+{: #tab-intervention-summary title="Summary of Existing Mechanisms, Reused Capabilities, and Remaining ICON Gaps"}
 
 # Standardization Considerations
 
