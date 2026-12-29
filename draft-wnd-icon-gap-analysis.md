@@ -428,9 +428,9 @@ where applicable.
 
 ## Gap in Agent-to-Human (A2H) Protocol
 
-The Agent-to-Human (A2H) protocol {{?A2H}} defines an open, channel-agnostic communication and consent interface that enables
+The Agent-to-Human (A2H) protocol {{A2H}} defines an open, channel-agnostic communication and consent interface that enables
 autonomous agents to interact with human reviewers across messaging channels (such as SMS, push notifications, voice, or email).
-Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT—A2H allows an agent to
+Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT - A2H allows an agent to
 pause its own workflow, request human input or cryptographically signed approval (e.g., via JWS or WebAuthn), and track
 message-delivery states (PENDING, SENT, WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).
 
@@ -463,7 +463,7 @@ focus on the supervisory control, out-of-band enforcement, and outcome-verificat
 
 ## Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
 
-Sandbox runtime environments—such as NVIDIA OpenShell {{?NVIDIA-OPENSHELL}} - operate as OS- and network-level Policy Enforcement Points (PEPs) for
+Sandbox runtime environments—such as NVIDIA OpenShell {{NVIDIA-OPENSHELL}} - operate as OS- and network-level Policy Enforcement Points (PEPs) for
 individual agent workloads within an enforcement plane. By isolating the agent inside a network-severed sandbox and enforcing
 Linux Landlock filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules outside the agent's process space, sandbox
 runtimes provide non-bypassable containment and emit host- and proxy-level boundary telemetry (process executions, filesystem
@@ -496,7 +496,7 @@ supervisory semantics, control interfaces, and audit correlations around them.
 ## Gap in External Policy Decision Points (Cedar and Rego)
 
 Operational and safety policies can be authored in declarative policy languages such as Rego (evaluated by Open Policy Agent, OPA) or
-Cedar {{?CEDAR}}. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
+Cedar {{CEDAR}}. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
 engine. Instead, engines such as Cedar and OPA {{?OPA-REGO}} act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
 policy-evaluation functions consumed by ICON's supervisory and enforcement planes—including pre-action authorization checks, deterministic
 guardrail validation, least-privilege access evaluation, rule precedence resolution, and structured decision logging.
