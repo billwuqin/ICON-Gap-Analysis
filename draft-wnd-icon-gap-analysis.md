@@ -470,6 +470,37 @@ multi-supervisor conflict resolution, and outcome-bound audit records required a
 Existing policy languages and evaluation engines such as Rego and Cedar should be reused where applicable; ICON-specific work should
 focus on the interoperable supervisory seams and enforcement interfaces around them.
 
+## Gap in In-Band Guardrail Servers (Agent Control)
+
+In-band guardrail servers—such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
+By wrapping model invocations or tool calls through an SDK decorator, these systems intercept inputs and outputs in line, evaluate them
+against pluggable rule evaluators (for example, prompt-injection detection, personally identifiable information (PII) filtering, or
+schema validation), and log evaluation decisions on the server.
+
+For Network Operations Agents, in-band guardrail servers provide a lightweight mechanism for inspecting agent payloads before a wrapped
+tool call executes. However, several gaps remain when relying on in-band guardrail servers for network operational supervision:
+
+- No Out-of-Band Preemption: Because enforcement relies on SDK decorators executing synchronously inside the agent's own call path, an
+  external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent—nor can it
+  enforce boundaries on unwrapped execution paths.
+
+- Payload Inspection vs. Network Blast Radius: Pluggable evaluators focus primarily on lexical, structural, or safety content checks
+  on model inputs and outputs rather than evaluating stateful multi-step trajectories, target device topology, or cumulative network
+  blast radius.
+
+- No Standardized Intervention Receipts: While the guardrail server logs inline allow, deny, or steer verdicts for wrapped calls, it
+  does not define domain-agnostic supervisory state transitions distinguishing request acknowledgment from applied infrastructure effect,
+  partial execution, or rollback readiness.
+
+- Inline Synchronous Coupling: In-band decorators assume synchronous call-time evaluation within a single agent process, lacking
+  standardized interfaces for asynchronous human-in-the-loop escalation holds or policy reconciliation across multiple independent
+  Supervisory Systems.
+
+Therefore, further clarification is needed on how out-of-band supervisory control, network-semantic risk evaluation, and standardized
+intervention receipts complement in-band guardrail servers for Network Operations Agents. Existing guardrail servers such as Agent
+Control should be reused for inline payload and tool-call validation where applicable; ICON-specific work should focus on the
+out-of-band supervisory interfaces, enforcement seams, and outcome-verification records around them.
+
 ## Gap in the AUDIT Architecture Approach
 
 The AUDIT architecture addresses agent delegation and interaction traceability. It provides
