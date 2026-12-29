@@ -364,6 +364,42 @@ Therefore, further clarification is needed on how identity and authorization inf
 operations and made available to the Supervisory System, while reusing existing identity and access management mechanisms
 where applicable.
 
+## Gap in Agent-to-Human (A2H) Protocol
+
+The Agent-to-Human (A2H) protocol {{A2H}} defines an open, channel-agnostic communication and consent interface that enables
+autonomous agents to interact with human reviewers across messaging channels (such as SMS, push notifications, voice, or email).
+Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT—A2H allows an agent to
+pause its own workflow, request human input or cryptographically signed approval (e.g., via JWS or WebAuthn), and track
+message-delivery states (PENDING, SENT, WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).
+
+For Network Operations Agents, A2H provides a useful transport mechanism for delivering human-in-the-loop approval prompts and
+capturing signed operator consent. However, several gaps remain when relying on A2H for network operational supervision:
+
+- Agent-Initiated vs. Supervisor-Initiated Control: A2H is designed as an outbound tool invoked voluntarily by the agent when
+  it chooses to seek human input. It does not provide an inbound control interface for an external Supervisory System to
+  preemptively pause, constrain, redirect, or terminate an unresponsive, drifting, or policy-violating agent.
+
+- No Independent Enforcement Plane: A2H returns signed approval or rejection responses back to the calling agent, assuming the
+  agent runtime will honor the human decision. It does not enforce execution holds on an independent, out-of-band enforcement
+  plane capable of blocking unauthorized tool invocations or network configuration changes if the agent disregards or bypasses
+  the response.
+
+- No Receipt-vs-Effect Confirmation: A2H tracks the lifecycle of human communication intents (such as whether a prompt was
+  delivered or answered) rather than the execution state of underlying network operations. It does not verify whether a subsequent
+  network action completed, partially applied, failed, or degraded service-level indicators, nor does it support domain-agnostic
+  intervention receipts distinguishing request acknowledgment from applied infrastructure effect.
+
+
+- Missing Network Risk Context: A2H defines generic payload schemas for human prompts and consent verification, without
+  standardizing the network-specific risk context—such as target devices, configuration diffs, topology blast radius, or
+  rollback readiness—required for an operator or Supervisory System to make informed approval decisions during live network
+  operations.
+
+Therefore, further clarification is needed on how human-approval channels integrate with an out-of-band Supervisory System,
+enforcement plane, and network operational context for Network Operations Agents. Existing human-interaction protocols such
+as A2H should be reused for multi-channel human notification and consent delivery where applicable; ICON-specific work should
+focus on the supervisory control, out-of-band enforcement, and outcome-verification interfaces around them.
+
 ## Gap in the AUDIT Architecture Approach
 
 The AUDIT architecture addresses agent delegation and interaction traceability. It provides a basis
