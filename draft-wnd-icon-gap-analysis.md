@@ -318,7 +318,7 @@ network-oriented operation constraints, evaluation of multi-step sequences and e
 of guardrail outcomes to the Supervisory System. Existing guardrail and policy engines should be reused where applicable; ICON-specific
 work should focus on the network context, supervisory events, and enforcement interfaces needed around them.
 
-## Gap in In-Band Guardrail Servers (Agent Control)
+### Gap in In-Band Guardrail Servers (Agent Control)
 
 In-band guardrail servers—such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
 By wrapping model invocations or tool calls through an SDK decorator, these systems intercept inputs and outputs in line, evaluate them
