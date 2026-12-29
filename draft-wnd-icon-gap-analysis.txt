@@ -84,19 +84,27 @@ Table of Contents
        3.1.1.  Gap in OpenTelemetry for Agent Observability
        3.1.2.  Gap in AAIF for Agent Observability
        3.1.3.  Gap in the AUDIT Architecture Approach
+       3.1.4.  Summary of Existing Mechanisms and Remaining ICON
+               Supervisory Gaps
      3.2.  Guardrails, Drift & Quality Gates
        3.2.1.  Gap in AI Guardrails
-       3.2.2.  Gap in Agent Drift Analysis
-       3.2.3.  Gap in Quality gates
-     3.3.  Identity, Policy & Human Consent
-       3.3.1.  Gap in the Existing Intervention Approaches
-       3.3.2.  Gap in the Existing Identity and Access Management
+     3.3.  Gap in In-Band Guardrail Servers (Agent Control)
+       3.3.1.  Gap in Agent Drift Analysis
+       3.3.2.  Gap in Quality gates
+       3.3.3.  Summary of Existing Mechanisms and Remaining ICON
+               Supervisory Gaps
+     3.4.  Identity, Policy & Human Consent
+       3.4.1.  Gap in the Existing Identity and Access Management
                Approaches
-       3.3.3.  Gap in External Policy Decision Points (Cedar and Rego)
-       3.3.4.  Gap in Agent-to-Human (A2H) Protocol
-     3.4.  Runtime Isolation & Intervention
-       3.4.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
-     3.5.  Gap in In-Band Guardrail Servers (Agent Control)
+       3.4.2.  Gap in External Policy Decision Points (Cedar and Rego)
+       3.4.3.  Gap in Agent-to-Human (A2H) Protocol
+       3.4.4.  Summary of Existing Mechanisms and Remaining ICON
+               Supervisory Gaps
+     3.5.  Runtime Isolation & Intervention
+       3.5.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
+       3.5.2.  Gap in the Existing Intervention Approaches
+       3.5.3.  Summary of Existing Mechanisms and Remaining ICON
+               Supervisory Gaps
    4.  Standardization Considerations
      4.1.  Observability for Network Operations Agents
      4.2.  Control for Network Operations Agents
@@ -358,6 +366,44 @@ Table of Contents
    relevant information can be associated with network operation context
    and results.
 
+3.1.4.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+        Gaps
+
+   +===============+======================+===========================+
+   | Category &    | What It Already      | Remaining Supervisory Gap |
+   | Mechanism     | Provides (ICON       | for Network Operations    |
+   | (Section)     | Reuses)              |                           |
+   +===============+======================+===========================+
+   | OpenTelemetry | Vendor-neutral       | Passive collection only;  |
+   | (OTel) (Sec.  | trace/metric/log     | lacks network operational |
+   | 3.1.1)        | transport and GenAI  | context (target device,   |
+   |               | baseline attributes  | topology, operation type) |
+   |               | (prompts, tokens,    | and causal binding        |
+   |               | tool calls)          | between agent actions and |
+   |               |                      | network state changes     |
+   +---------------+----------------------+---------------------------+
+   | AAIF          | Standardized agent   | Lacks network blast-      |
+   | Observability | trace models,        | radius semantics, pre/    |
+   | (Sec. 3.1.2)  | session/turn         | post configuration-diff   |
+   |               | correlation,         | correlation, real-time    |
+   |               | trajectory           | active supervision        |
+   |               | contracts, and post- | signals, and multi-       |
+   |               | hoc audit schemas    | supervisor conflict       |
+   |               |                      | resolution                |
+   +---------------+----------------------+---------------------------+
+   | AUDIT         | Cryptographic        | Post-hoc traceability     |
+   | Architecture  | interaction          | only; lacks real-time     |
+   | (Sec. 3.1.3)  | traceability,        | operational state,        |
+   |               | identity linkage,    | runtime policy            |
+   |               | and multi-hop        | enforcement, active       |
+   |               | delegation audit     | intervention channels,    |
+   |               | records              | and network outcome       |
+   |               |                      | correlation               |
+   +---------------+----------------------+---------------------------+
+
+      Table 1: Summary of Existing Mechanisms, Reused Capabilities,
+                         and Remaining ICON Gaps
+
 3.2.  Guardrails, Drift & Quality Gates
 
 3.2.1.  Gap in AI Guardrails
@@ -428,7 +474,55 @@ Table of Contents
    applicable; ICON-specific work should focus on the network context,
    supervisory events, and enforcement interfaces needed around them.
 
-3.2.2.  Gap in Agent Drift Analysis
+3.3.  Gap in In-Band Guardrail Servers (Agent Control)
+
+   In-band guardrail servers—such as Agent Control - centralize policy
+   management while enforcing checks inside the agent's execution flow.
+   By wrapping model invocations or tool calls through an SDK decorator,
+   these systems intercept inputs and outputs in line, evaluate them
+   against pluggable rule evaluators (for example, prompt-injection
+   detection, personally identifiable information (PII) filtering, or
+   schema validation), and log evaluation decisions on the server.
+
+   For Network Operations Agents, in-band guardrail servers provide a
+   lightweight mechanism for inspecting agent payloads before a wrapped
+   tool call executes.  However, several gaps remain when relying on in-
+   band guardrail servers for network operational supervision:
+
+   *  No Out-of-Band Preemption: Because enforcement relies on SDK
+      decorators executing synchronously inside the agent's own call
+      path, an external Supervisory System cannot preempt, pause, or
+      terminate an unresponsive, deadlocked, or non-cooperative
+      agent—nor can it enforce boundaries on unwrapped execution paths.
+
+   *  Payload Inspection vs. Network Blast Radius: Pluggable evaluators
+      focus primarily on lexical, structural, or safety content checks
+      on model inputs and outputs rather than evaluating stateful multi-
+      step trajectories, target device topology, or cumulative network
+      blast radius.
+
+   *  No Standardized Intervention Receipts: While the guardrail server
+      logs inline allow, deny, or steer verdicts for wrapped calls, it
+      does not define domain-agnostic supervisory state transitions
+      distinguishing request acknowledgment from applied infrastructure
+      effect, partial execution, or rollback readiness.
+
+   *  Inline Synchronous Coupling: In-band decorators assume synchronous
+      call-time evaluation within a single agent process, lacking
+      standardized interfaces for asynchronous human-in-the-loop
+      escalation holds or policy reconciliation across multiple
+      independent Supervisory Systems.
+
+   Therefore, further clarification is needed on how out-of-band
+   supervisory control, network-semantic risk evaluation, and
+   standardized intervention receipts complement in-band guardrail
+   servers for Network Operations Agents.  Existing guardrail servers
+   such as Agent Control should be reused for inline payload and tool-
+   call validation where applicable; ICON-specific work should focus on
+   the out-of-band supervisory interfaces, enforcement seams, and
+   outcome-verification records around them.
+
+3.3.1.  Gap in Agent Drift Analysis
 
    Agent Drift Detection addresses the gradual degradation of an
    autonomous agent's performance, decision-making quality, and
@@ -485,7 +579,7 @@ Table of Contents
    association between behavioral deviations, network operational
    context, and subsequent supervisory actions.
 
-3.2.3.  Gap in Quality gates
+3.3.2.  Gap in Quality gates
 
    Quality Gates, adapted from CI/CD practices in DevOps, are stage-
    transition checkpoints that define pre-conditions, risk checks,
@@ -543,9 +637,327 @@ Table of Contents
    Quality Gate risk concepts rather than redefine safety evaluation
    from scratch.
 
-3.3.  Identity, Policy & Human Consent
+3.3.3.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+        Gaps
 
-3.3.1.  Gap in the Existing Intervention Approaches
+    +============+====================+===============================+
+    | Category & | What It Already    | Remaining Supervisory Gap for |
+    | Mechanism  | Provides (ICON     | Network Operations            |
+    | (Section)  | Reuses)            |                               |
+    +============+====================+===============================+
+    | AI         | Boundary filtering | Lacks network-specific policy |
+    | Guardrails | on LLM inputs,     | semantics, cumulative multi-  |
+    | (Sec.      | outputs, and       | step sequence evaluation,     |
+    | 3.2.1)     | discrete tool      | externalized memory boundary  |
+    |            | invocations (e.g., | tracking, and standardized    |
+    |            | NeMo Guardrails)   | supervisory reporting         |
+    +------------+--------------------+-------------------------------+
+    | In-Band    | Centralized inline | Coupled synchronously inside  |
+    | Guardrail  | payload/schema     | the agent process; cannot     |
+    | Servers    | validation and     | preempt unresponsive/non-     |
+    | (Sec.      | logging via SDK    | cooperative agents, evaluate  |
+    | 3.2.2)     | decorators (e.g.,  | network blast radius, or      |
+    |            | Agent Control)     | issue intervention receipts   |
+    +------------+--------------------+-------------------------------+
+    | Agent      | Statistical        | Does not map behavioral drift |
+    | Drift      | detection of goal, | to network operational        |
+    | Analysis   | context,           | impact, standardize drift     |
+    | (Sec.      | reasoning, and     | telemetry attributes, or link |
+    | 3.2.3)     | collaboration      | deviations to immediate       |
+    |            | drift over time    | runtime intervention          |
+    +------------+--------------------+-------------------------------+
+    | Quality    | Stage-transition   | Workflow-bound and pre-       |
+    | Gates      | pre-conditions and | execution focused; lacks      |
+    | (Sec.      | risk/readiness     | continuous mid-execution      |
+    | 3.2.4)     | checks (e.g.,      | supervision, vendor-neutral   |
+    |            | LangGraph edges,   | external control interfaces,  |
+    |            | ADK callbacks)     | and dynamic policy updates    |
+    +------------+--------------------+-------------------------------+
+
+       Table 2: Summary of Existing Mechanisms, Reused Capabilities,
+                          and Remaining ICON Gaps
+
+3.4.  Identity, Policy & Human Consent
+
+3.4.1.  Gap in the Existing Identity and Access Management Approaches
+
+   Agent Identity and Authorization Mechanisms address the limitations
+   of traditional Identity and Access Management (IAM) models- which
+   assume static human users or deterministic software processes - by
+   governing dynamic, autonomous agents at the identity, runtime-
+   isolation, and policy-decision layers.  In current deployments, these
+   mechanisms combine runtime sandbox isolation, least-privilege
+   workload identities and short-lived credentials (such as WIMSE
+   [I-D.ietf-wimse-arch], OAuth 2.0 [RFC6749] scopes, and narrow-scope
+   JWTs), and external Policy Decision Points (PDPs) that dynamically
+   adjust permissions based on real-time behavioral trust scores.
+   Rather than embedding custom access control inside the agent
+   framework, emerging architectures decouple policy evaluation into an
+   external authorization layer that returns explicit outcomes—including
+   allow, deny, or deferral ("held for human decision") for high-impact
+   actions—enabling a supervision plane to pause execution for human-in-
+   the-loop approval and record the end-to-end approval chain.
+
+   For Network Operations Agents, identity and authorization information
+   is essential to determining whether an agent is permitted to perform
+   a particular network operation.  However, existing identity and
+   access management approaches do not necessarily define all the
+   information associations required for supervising individual network
+   operations:
+
+   *  Missing Explicit Binding Between Agent Identity and Individual
+      Operations: The relationship between agent identity and individual
+      network operations needs to be made explicit.  The Supervisory
+      System must be able to identify which specific agent instance
+      initiated a particular operation, especially when multiple agents
+      or external execution components are involved.
+
+   *  Incomplete Authorization Context and Granular Decision
+      Traceability: Existing identity and policy systems typically treat
+      access decisions as binary verdicts (permit or deny) at the point
+      of execution, without natively conveying intermediate states -
+      such as holding a high-risk network operation pending explicit
+      human-in-the-loop approval—or preserving the ordered record of
+      individual policy checks evaluated (including whether each check
+      was attempted, its result, and any human approval outcome) so the
+      Supervisory System can trace a network change back to its exact
+      authorization chain.
+
+   *  Unstandardized Representation of Delegated Authority: Delegated
+      operations introduce additional complexity.  When an agent invokes
+      another agent or an external capability to perform an operation,
+      the relationship between the initiating agent, the delegated
+      entity, and the authorization scope under which the operation is
+      performed must be represented consistently.
+
+   *  Cross-Domain Identity and Policy Model Heterogeneity: Different
+      identity and authorization models may be used across agent
+      frameworks and network management domains.  Further clarification
+      is needed on the information and interaction requirements that
+      allow the Supervisory System to interpret and correlate identity
+      and authorization records across heterogeneous environments.
+
+   Therefore, further clarification is needed on how identity and
+   authorization information can be associated with network operations
+   and made available to the Supervisory System, while reusing existing
+   identity and access management mechanisms where applicable.
+
+3.4.2.  Gap in External Policy Decision Points (Cedar and Rego)
+
+   Operational and safety policies can be authored in declarative policy
+   languages such as Rego (evaluated by Open Policy Agent, OPA) or Cedar
+   [CEDAR].  Within the ICON architecture, the Policy Control Component
+   is policy-language agnostic and does not mandate a specific
+   evaluation engine.  Instead, engines such as Cedar and OPA [OPA-REGO]
+   act as pluggable, external Policy Decision Points (PDPs) that fulfill
+   discrete policy-evaluation functions consumed by ICON's supervisory
+   and enforcement planes—including pre-action authorization checks,
+   deterministic guardrail validation, least-privilege access
+   evaluation, rule precedence resolution, and structured decision
+   logging.
+
+   For Network Operations Agents, external PDPs provide a mature
+   foundation for evaluating individual policy rules.  However, several
+   gaps remain when relying on them for continuous network operational
+   supervision:
+
+   *  Point-in-Time Verdicts vs. Continuous Runtime Intervention:
+      External PDPs evaluate individual tool calls or proposed actions
+      at discrete interception points, returning stateless decisions
+      (permit, deny, or deferral).  They do not provide out-of-band
+      supervisory control interfaces to continuously monitor an ongoing
+      multi-step workflow or pause, throttle, redirect, or terminate an
+      active agent when network state degrades mid-execution.
+
+   *  Static Guardrail Checks vs. Cumulative Trajectory Risk: While PDPs
+      enforce deterministic bounds on individual operations (such as
+      command filtering or maintenance-window checks), they do not
+      natively track stateful execution trajectories or evaluate
+      cumulative blast radius across a sequence of individually
+      permitted operations that collectively violate network invariants.
+
+   *  Unstandardized Network Context and Delegated Authority Inputs:
+      Although engines such as Cedar and OPA evaluate Principal, Action,
+      Resource, and Context attributes, they do not standardize the
+      input schema for network operational context—such as topology
+      scope, blast radius, or multi-hop human-to-agent delegation
+      chains—required for consistent policy evaluation across
+      heterogeneous implementations.
+
+   *  Single-Engine Precedence vs. Multi-Supervisor Conflict Resolution:
+      Built-in evaluation semantics (such as Cedar's forbid-overrides-
+      permit model or custom Rego rules) resolve rule conflicts within a
+      single policy store, but they do not address policy reconciliation
+      or precedence across multiple independent Supervisory Systems
+      governing shared or multi-domain network infrastructure.
+
+   *  Engine-Specific Logs vs. Receipt-vs-Effect Confirmation: OPA
+      Decision Logs and Cedar evaluation traces capture which policy
+      rules were evaluated in engine-specific formats, without binding
+      those records to a vendor-neutral ICON supervisory record or
+      confirming whether the authorized network action actually
+      completed, partially applied, failed, or degraded service-level
+      indicators.
+
+   Therefore, further clarification is needed on the standardized
+   network context inputs, deferral and runtime intervention interfaces,
+   multi-supervisor conflict resolution, and outcome-bound audit records
+   required around external PDPs for Network Operations Agents.
+   Existing policy languages and evaluation engines such as Rego and
+   Cedar should be reused where applicable; ICON-specific work should
+   focus on the interoperable supervisory seams and enforcement
+   interfaces around them.
+
+3.4.3.  Gap in Agent-to-Human (A2H) Protocol
+
+   The Agent-to-Human (A2H) protocol [A2H] defines an open, channel-
+   agnostic communication and consent interface that enables autonomous
+   agents to interact with human reviewers across messaging channels
+   (such as SMS, push notifications, voice, or email).  Through
+   structured interaction intents—including INFORM, COLLECT, AUTHORIZE,
+   ESCALATE, and SEND_RESULT - A2H allows an agent to pause its own
+   workflow, request human input or cryptographically signed approval
+   (e.g., via JWS or WebAuthn), and track message-delivery states
+   (PENDING, SENT, WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).
+
+   For Network Operations Agents, A2H provides a useful transport
+   mechanism for delivering human-in-the-loop approval prompts and
+   capturing signed operator consent.  However, several gaps remain when
+   relying on A2H for network operational supervision:
+
+   *  Agent-Initiated vs. Supervisor-Initiated Control: A2H is designed
+      as an outbound tool invoked voluntarily by the agent when it
+      chooses to seek human input.  It does not provide an inbound
+      control interface for an external Supervisory System to
+      preemptively pause, constrain, redirect, or terminate an
+      unresponsive, drifting, or policy-violating agent.
+
+   *  No Independent Enforcement Plane: A2H returns signed approval or
+      rejection responses back to the calling agent, assuming the agent
+      runtime will honor the human decision.  It does not enforce
+      execution holds on an independent, out-of-band enforcement plane
+      capable of blocking unauthorized tool invocations or network
+      configuration changes if the agent disregards or bypasses the
+      response.
+
+   *  No Receipt-vs-Effect Confirmation: A2H tracks the lifecycle of
+      human communication intents (such as whether a prompt was
+      delivered or answered) rather than the execution state of
+      underlying network operations.  It does not verify whether a
+      subsequent network action completed, partially applied, failed, or
+      degraded service-level indicators, nor does it support domain-
+      agnostic intervention receipts distinguishing request
+      acknowledgment from applied infrastructure effect.
+
+   *  Missing Network Risk Context: A2H defines generic payload schemas
+      for human prompts and consent verification, without standardizing
+      the network-specific risk context—such as target devices,
+      configuration diffs, topology blast radius, or rollback
+      readiness—required for an operator or Supervisory System to make
+      informed approval decisions during live network operations.
+
+   Therefore, further clarification is needed on how human-approval
+   channels integrate with an out-of-band Supervisory System,
+   enforcement plane, and network operational context for Network
+   Operations Agents.  Existing human-interaction protocols such as A2H
+   should be reused for multi-channel human notification and consent
+   delivery where applicable; ICON-specific work should focus on the
+   supervisory control, out-of-band enforcement, and outcome-
+   verification interfaces around them.
+
+3.4.4.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+        Gaps
+
+   +================+====================+============================+
+   | Category &     | What It Already    | Remaining Supervisory Gap  |
+   | Mechanism      | Provides (ICON     | for Network Operations     |
+   | (Section)      | Reuses)            |                            |
+   +================+====================+============================+
+   | IAM & Workload | Least-privilege    | Lacks per-operation agent  |
+   | Identity (Sec. | workload           | instance binding, ordered  |
+   | 3.3.1)         | identities, short- | per-check decision         |
+   |                | lived tokens, and  | traceability, standardized |
+   |                | delegated scopes   | multi-hop delegation       |
+   |                | (WIMSE, OAuth 2.0, | chains, and cross-domain   |
+   |                | JWT)               | policy correlation         |
+   +----------------+--------------------+----------------------------+
+   | External       | Expressive         | Point-in-time evaluation   |
+   | Policy Engines | declarative policy | only; lacks cumulative     |
+   | (PDPs) (Sec.   | authoring and      | trajectory blast-radius    |
+   | 3.3.2)         | stateless          | tracking, standardized     |
+   |                | allow/deny/defer   | network context inputs,    |
+   |                | verdicts (Cedar,   | multi-supervisor           |
+   |                | OPA/Rego)          | precedence, and effect     |
+   |                |                    | confirmation               |
+   +----------------+--------------------+----------------------------+
+   | Agent-to-Human | Channel-agnostic   | Agent-initiated outbound   |
+   | (A2H) (Sec.    | operator           | tool only; lacks inbound   |
+   | 3.3.3)         | notifications and  | supervisor preemption,     |
+   |                | cryptographically  | out-of-band enforcement    |
+   |                | signed human       | holds, network risk        |
+   |                | consent (JWS/      | context schemas, and       |
+   |                | WebAuthn)          | effect verification        |
+   +----------------+--------------------+----------------------------+
+
+      Table 3: Summary of Existing Mechanisms, Reused Capabilities,
+                         and Remaining ICON Gaps
+
+3.5.  Runtime Isolation & Intervention
+
+3.5.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
+
+   Sandbox runtime environments—such as NVIDIA OpenShell
+   [NVIDIA-OPENSHELL] - operate as OS- and network-level Policy
+   Enforcement Points (PEPs) for individual agent workloads within an
+   enforcement plane.  By isolating the agent inside a network-severed
+   sandbox and enforcing Linux Landlock filesystem rules, seccomp
+   syscall filters, and L7 HTTP proxy rules outside the agent's process
+   space, sandbox runtimes provide non-bypassable containment and emit
+   host- and proxy-level boundary telemetry (process executions,
+   filesystem access, and proxy allow/deny logs).
+
+   For Network Operations Agents, sandbox runtimes provide a strong
+   local enforcement boundary for containing untrusted or compromised
+   workloads.  However, several gaps remain when relying on host-level
+   sandboxes for network operational supervision:
+
+   *  Missing Network-Semantic Awareness: Sandbox policies operate at
+      the OS and transport/HTTP layer (syscalls, file paths, domains,
+      and URLs) rather than understanding network-management semantics.
+      A proxy rule can permit an HTTP POST to a controller API endpoint
+      without distinguishing a read-only telemetry query from a high-
+      impact BGP policy change or evaluating target device blast radius.
+
+   *  No Cross-Agent or Multi-Domain Coordination: Host-level sandboxes
+      enforce local containment per workload instance.  They do not
+      coordinate policies, cumulative risk budgets, or conflict
+      resolution across multi-agent workflows or multiple Supervisory
+      Systems spanning heterogeneous network domains.
+
+   *  No Standardized Intervention Receipts: While a sandbox supervisor
+      can halt a local container or block proxy egress, it does not
+      expose an interoperable supervisory control interface with domain-
+      agnostic intervention states—distinguishing request acknowledgment
+      from applied effect, partial execution, or the need for
+      transactional network rollback.
+
+   *  Unstandardized Audit and Telemetry Bindings: Sandbox logs capture
+      low-level OS and proxy events in runtime-specific formats rather
+      than binding each boundary decision to a vendor-neutral ICON
+      supervisory record linking the agent instance, delegated authority
+      chain, trajectory step, and post-change network state
+      verification.
+
+   Therefore, further clarification is needed on how sandbox-level PEPs
+   integrate with network-aware policy evaluation, cross-domain
+   supervisory control, and standardized observability bindings for
+   Network Operations Agents.  Existing sandbox runtimes such as NVIDIA
+   OpenShell should be reused as local containment and enforcement
+   mechanisms where applicable; ICON-specific work should focus on the
+   supervisory semantics, control interfaces, and audit correlations
+   around them.
+
+3.5.2.  Gap in the Existing Intervention Approaches
 
    Agent Runtime Intervention provides structured mechanisms to pause,
    redirect, roll back, or terminate an autonomous agent's execution
@@ -622,294 +1034,34 @@ Table of Contents
    for Network Operations Agents, including coordination with relevant
    network recovery capabilities where necessary.
 
-3.3.2.  Gap in the Existing Identity and Access Management Approaches
+3.5.3.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+        Gaps
 
-   Agent Identity and Authorization Mechanisms address the limitations
-   of traditional Identity and Access Management (IAM) models- which
-   assume static human users or deterministic software processes - by
-   governing dynamic, autonomous agents at the identity, runtime-
-   isolation, and policy-decision layers.  In current deployments, these
-   mechanisms combine runtime sandbox isolation, least-privilege
-   workload identities and short-lived credentials (such as WIMSE
-   [I-D.ietf-wimse-arch], OAuth 2.0 [RFC6749] scopes, and narrow-scope
-   JWTs), and external Policy Decision Points (PDPs) that dynamically
-   adjust permissions based on real-time behavioral trust scores.
-   Rather than embedding custom access control inside the agent
-   framework, emerging architectures decouple policy evaluation into an
-   external authorization layer that returns explicit outcomes—including
-   allow, deny, or deferral ("held for human decision") for high-impact
-   actions—enabling a supervision plane to pause execution for human-in-
-   the-loop approval and record the end-to-end approval chain.
+   +==============+======================+============================+
+   | Category &   | What It Already      | Remaining Supervisory Gap  |
+   | Mechanism    | Provides (ICON       | for Network Operations     |
+   | (Section)    | Reuses)              |                            |
+   +==============+======================+============================+
+   | Sandbox      | Non-bypassable OS/   | Operates at OS/HTTP layer  |
+   | Runtimes     | network containment  | without network-management |
+   | (Sec. 3.4.1) | via syscalls,        | semantics, multi-agent/    |
+   |              | filesystem rules,    | domain coordination,       |
+   |              | and L7 proxies       | standardized intervention  |
+   |              | (NVIDIA OpenShell)   | receipts, or ICON audit    |
+   |              |                      | bindings                   |
+   +--------------+----------------------+----------------------------+
+   | Existing     | Process termination, | Framework-locked; lacks    |
+   | Intervention | credential           | vendor-neutral supervision |
+   | Tools (Sec.  | revocation, or       | interfaces, network-graded |
+   | 3.4.2)       | framework-specific   | actions, in-flight         |
+   |              | pause/checkpoint     | operation status, scoped   |
+   |              | hooks (LangGraph,    | outcome guarantees, and    |
+   |              | CrewAI)              | network rollback           |
+   |              |                      | coordination               |
+   +--------------+----------------------+----------------------------+
 
-   For Network Operations Agents, identity and authorization information
-   is essential to determining whether an agent is permitted to perform
-   a particular network operation.  However, existing identity and
-   access management approaches do not necessarily define all the
-   information associations required for supervising individual network
-   operations:
-
-   *  Missing Explicit Binding Between Agent Identity and Individual
-      Operations: The relationship between agent identity and individual
-      network operations needs to be made explicit.  The Supervisory
-      System must be able to identify which specific agent instance
-      initiated a particular operation, especially when multiple agents
-      or external execution components are involved.
-
-   *  Incomplete Authorization Context and Granular Decision
-      Traceability: Existing identity and policy systems typically treat
-      access decisions as binary verdicts (permit or deny) at the point
-      of execution, without natively conveying intermediate states -
-      such as holding a high-risk network operation pending explicit
-      human-in-the-loop approval—or preserving the ordered record of
-      individual policy checks evaluated (including whether each check
-      was attempted, its result, and any human approval outcome) so the
-      Supervisory System can trace a network change back to its exact
-      authorization chain.
-
-   *  Unstandardized Representation of Delegated Authority: Delegated
-      operations introduce additional complexity.  When an agent invokes
-      another agent or an external capability to perform an operation,
-      the relationship between the initiating agent, the delegated
-      entity, and the authorization scope under which the operation is
-      performed must be represented consistently.
-
-   *  Cross-Domain Identity and Policy Model Heterogeneity: Different
-      identity and authorization models may be used across agent
-      frameworks and network management domains.  Further clarification
-      is needed on the information and interaction requirements that
-      allow the Supervisory System to interpret and correlate identity
-      and authorization records across heterogeneous environments.
-
-   Therefore, further clarification is needed on how identity and
-   authorization information can be associated with network operations
-   and made available to the Supervisory System, while reusing existing
-   identity and access management mechanisms where applicable.
-
-3.3.3.  Gap in External Policy Decision Points (Cedar and Rego)
-
-   Operational and safety policies can be authored in declarative policy
-   languages such as Rego (evaluated by Open Policy Agent, OPA) or Cedar
-   [CEDAR].  Within the ICON architecture, the Policy Control Component
-   is policy-language agnostic and does not mandate a specific
-   evaluation engine.  Instead, engines such as Cedar and OPA [OPA-REGO]
-   act as pluggable, external Policy Decision Points (PDPs) that fulfill
-   discrete policy-evaluation functions consumed by ICON's supervisory
-   and enforcement planes—including pre-action authorization checks,
-   deterministic guardrail validation, least-privilege access
-   evaluation, rule precedence resolution, and structured decision
-   logging.
-
-   For Network Operations Agents, external PDPs provide a mature
-   foundation for evaluating individual policy rules.  However, several
-   gaps remain when relying on them for continuous network operational
-   supervision:
-
-   *  Point-in-Time Verdicts vs. Continuous Runtime Intervention:
-      External PDPs evaluate individual tool calls or proposed actions
-      at discrete interception points, returning stateless decisions
-      (permit, deny, or deferral).  They do not provide out-of-band
-      supervisory control interfaces to continuously monitor an ongoing
-      multi-step workflow or pause, throttle, redirect, or terminate an
-      active agent when network state degrades mid-execution.
-
-   *  Static Guardrail Checks vs. Cumulative Trajectory Risk: While PDPs
-      enforce deterministic bounds on individual operations (such as
-      command filtering or maintenance-window checks), they do not
-      natively track stateful execution trajectories or evaluate
-      cumulative blast radius across a sequence of individually
-      permitted operations that collectively violate network invariants.
-
-   *  Unstandardized Network Context and Delegated Authority Inputs:
-      Although engines such as Cedar and OPA evaluate Principal, Action,
-      Resource, and Context attributes, they do not standardize the
-      input schema for network operational context—such as topology
-      scope, blast radius, or multi-hop human-to-agent delegation
-      chains—required for consistent policy evaluation across
-      heterogeneous implementations.
-
-   *  Single-Engine Precedence vs. Multi-Supervisor Conflict Resolution:
-      Built-in evaluation semantics (such as Cedar's forbid-overrides-
-      permit model or custom Rego rules) resolve rule conflicts within a
-      single policy store, but they do not address policy reconciliation
-      or precedence across multiple independent Supervisory Systems
-      governing shared or multi-domain network infrastructure.
-
-   *  Engine-Specific Logs vs. Receipt-vs-Effect Confirmation: OPA
-      Decision Logs and Cedar evaluation traces capture which policy
-      rules were evaluated in engine-specific formats, without binding
-      those records to a vendor-neutral ICON supervisory record or
-      confirming whether the authorized network action actually
-      completed, partially applied, failed, or degraded service-level
-      indicators.
-
-   Therefore, further clarification is needed on the standardized
-   network context inputs, deferral and runtime intervention interfaces,
-   multi-supervisor conflict resolution, and outcome-bound audit records
-   required around external PDPs for Network Operations Agents.
-   Existing policy languages and evaluation engines such as Rego and
-   Cedar should be reused where applicable; ICON-specific work should
-   focus on the interoperable supervisory seams and enforcement
-   interfaces around them.
-
-3.3.4.  Gap in Agent-to-Human (A2H) Protocol
-
-   The Agent-to-Human (A2H) protocol [A2H] defines an open, channel-
-   agnostic communication and consent interface that enables autonomous
-   agents to interact with human reviewers across messaging channels
-   (such as SMS, push notifications, voice, or email).  Through
-   structured interaction intents—including INFORM, COLLECT, AUTHORIZE,
-   ESCALATE, and SEND_RESULT - A2H allows an agent to pause its own
-   workflow, request human input or cryptographically signed approval
-   (e.g., via JWS or WebAuthn), and track message-delivery states
-   (PENDING, SENT, WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).
-
-   For Network Operations Agents, A2H provides a useful transport
-   mechanism for delivering human-in-the-loop approval prompts and
-   capturing signed operator consent.  However, several gaps remain when
-   relying on A2H for network operational supervision:
-
-   *  Agent-Initiated vs. Supervisor-Initiated Control: A2H is designed
-      as an outbound tool invoked voluntarily by the agent when it
-      chooses to seek human input.  It does not provide an inbound
-      control interface for an external Supervisory System to
-      preemptively pause, constrain, redirect, or terminate an
-      unresponsive, drifting, or policy-violating agent.
-
-   *  No Independent Enforcement Plane: A2H returns signed approval or
-      rejection responses back to the calling agent, assuming the agent
-      runtime will honor the human decision.  It does not enforce
-      execution holds on an independent, out-of-band enforcement plane
-      capable of blocking unauthorized tool invocations or network
-      configuration changes if the agent disregards or bypasses the
-      response.
-
-   *  No Receipt-vs-Effect Confirmation: A2H tracks the lifecycle of
-      human communication intents (such as whether a prompt was
-      delivered or answered) rather than the execution state of
-      underlying network operations.  It does not verify whether a
-      subsequent network action completed, partially applied, failed, or
-      degraded service-level indicators, nor does it support domain-
-      agnostic intervention receipts distinguishing request
-      acknowledgment from applied infrastructure effect.
-
-   *  Missing Network Risk Context: A2H defines generic payload schemas
-      for human prompts and consent verification, without standardizing
-      the network-specific risk context—such as target devices,
-      configuration diffs, topology blast radius, or rollback
-      readiness—required for an operator or Supervisory System to make
-      informed approval decisions during live network operations.
-
-   Therefore, further clarification is needed on how human-approval
-   channels integrate with an out-of-band Supervisory System,
-   enforcement plane, and network operational context for Network
-   Operations Agents.  Existing human-interaction protocols such as A2H
-   should be reused for multi-channel human notification and consent
-   delivery where applicable; ICON-specific work should focus on the
-   supervisory control, out-of-band enforcement, and outcome-
-   verification interfaces around them.
-
-3.4.  Runtime Isolation & Intervention
-
-3.4.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
-
-   Sandbox runtime environments—such as NVIDIA OpenShell
-   [NVIDIA-OPENSHELL] - operate as OS- and network-level Policy
-   Enforcement Points (PEPs) for individual agent workloads within an
-   enforcement plane.  By isolating the agent inside a network-severed
-   sandbox and enforcing Linux Landlock filesystem rules, seccomp
-   syscall filters, and L7 HTTP proxy rules outside the agent's process
-   space, sandbox runtimes provide non-bypassable containment and emit
-   host- and proxy-level boundary telemetry (process executions,
-   filesystem access, and proxy allow/deny logs).
-
-   For Network Operations Agents, sandbox runtimes provide a strong
-   local enforcement boundary for containing untrusted or compromised
-   workloads.  However, several gaps remain when relying on host-level
-   sandboxes for network operational supervision:
-
-   *  Missing Network-Semantic Awareness: Sandbox policies operate at
-      the OS and transport/HTTP layer (syscalls, file paths, domains,
-      and URLs) rather than understanding network-management semantics.
-      A proxy rule can permit an HTTP POST to a controller API endpoint
-      without distinguishing a read-only telemetry query from a high-
-      impact BGP policy change or evaluating target device blast radius.
-
-   *  No Cross-Agent or Multi-Domain Coordination: Host-level sandboxes
-      enforce local containment per workload instance.  They do not
-      coordinate policies, cumulative risk budgets, or conflict
-      resolution across multi-agent workflows or multiple Supervisory
-      Systems spanning heterogeneous network domains.
-
-   *  No Standardized Intervention Receipts: While a sandbox supervisor
-      can halt a local container or block proxy egress, it does not
-      expose an interoperable supervisory control interface with domain-
-      agnostic intervention states—distinguishing request acknowledgment
-      from applied effect, partial execution, or the need for
-      transactional network rollback.
-
-   *  Unstandardized Audit and Telemetry Bindings: Sandbox logs capture
-      low-level OS and proxy events in runtime-specific formats rather
-      than binding each boundary decision to a vendor-neutral ICON
-      supervisory record linking the agent instance, delegated authority
-      chain, trajectory step, and post-change network state
-      verification.
-
-   Therefore, further clarification is needed on how sandbox-level PEPs
-   integrate with network-aware policy evaluation, cross-domain
-   supervisory control, and standardized observability bindings for
-   Network Operations Agents.  Existing sandbox runtimes such as NVIDIA
-   OpenShell should be reused as local containment and enforcement
-   mechanisms where applicable; ICON-specific work should focus on the
-   supervisory semantics, control interfaces, and audit correlations
-   around them.
-
-3.5.  Gap in In-Band Guardrail Servers (Agent Control)
-
-   In-band guardrail servers—such as Agent Control - centralize policy
-   management while enforcing checks inside the agent's execution flow.
-   By wrapping model invocations or tool calls through an SDK decorator,
-   these systems intercept inputs and outputs in line, evaluate them
-   against pluggable rule evaluators (for example, prompt-injection
-   detection, personally identifiable information (PII) filtering, or
-   schema validation), and log evaluation decisions on the server.
-
-   For Network Operations Agents, in-band guardrail servers provide a
-   lightweight mechanism for inspecting agent payloads before a wrapped
-   tool call executes.  However, several gaps remain when relying on in-
-   band guardrail servers for network operational supervision:
-
-   *  No Out-of-Band Preemption: Because enforcement relies on SDK
-      decorators executing synchronously inside the agent's own call
-      path, an external Supervisory System cannot preempt, pause, or
-      terminate an unresponsive, deadlocked, or non-cooperative
-      agent—nor can it enforce boundaries on unwrapped execution paths.
-
-   *  Payload Inspection vs. Network Blast Radius: Pluggable evaluators
-      focus primarily on lexical, structural, or safety content checks
-      on model inputs and outputs rather than evaluating stateful multi-
-      step trajectories, target device topology, or cumulative network
-      blast radius.
-
-   *  No Standardized Intervention Receipts: While the guardrail server
-      logs inline allow, deny, or steer verdicts for wrapped calls, it
-      does not define domain-agnostic supervisory state transitions
-      distinguishing request acknowledgment from applied infrastructure
-      effect, partial execution, or rollback readiness.
-
-   *  Inline Synchronous Coupling: In-band decorators assume synchronous
-      call-time evaluation within a single agent process, lacking
-      standardized interfaces for asynchronous human-in-the-loop
-      escalation holds or policy reconciliation across multiple
-      independent Supervisory Systems.
-
-   Therefore, further clarification is needed on how out-of-band
-   supervisory control, network-semantic risk evaluation, and
-   standardized intervention receipts complement in-band guardrail
-   servers for Network Operations Agents.  Existing guardrail servers
-   such as Agent Control should be reused for inline payload and tool-
-   call validation where applicable; ICON-specific work should focus on
-   the out-of-band supervisory interfaces, enforcement seams, and
-   outcome-verification records around them.
+      Table 4: Summary of Existing Mechanisms, Reused Capabilities,
+                         and Remaining ICON Gaps
 
 4.  Standardization Considerations
 
