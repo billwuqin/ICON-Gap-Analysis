@@ -510,20 +510,21 @@ multi-supervisor conflict resolution, and outcome-bound audit records required a
 Existing policy languages and evaluation engines such as Rego and Cedar should be reused where applicable; ICON-specific work should
 focus on the interoperable supervisory seams and enforcement interfaces around them.
 
-### Gap in Agent-to-Human (A2H) Protocol
+### Gap in Agent-to-Human (A2H) Protocol and Human Escalation Mechanism
 
-The Agent-to-Human (A2H) protocol {{A2H}} defines an open, channel-agnostic communication and consent interface that enables
-autonomous agents to interact with human reviewers across messaging channels (such as SMS, push notifications, voice, or email).
-Through structured interaction intents—including INFORM, COLLECT, AUTHORIZE, ESCALATE, and SEND_RESULT - A2H allows an agent to
-pause its own workflow, request human input or cryptographically signed approval (e.g., via JWS or WebAuthn), and track
-message-delivery states (PENDING, SENT, WAITING_INPUT, ANSWERED, EXPIRED, or CANCELLED).
+The Agent-to-Human (A2H) protocol {{A2H}} provides a channel-agnostic human communication and consent interface, supporting
+structured intents such as INFORM, COLLECT, AUTHORIZE, ESCALATE and SEND_RESULT, together with message lifecycle
+tracking and cryptographically signed approval flows. Human Escalation Mechanism (HEM) enables agent-initiated human
+escalation. Together they support human-in-the-loop approval for network operations agents.
 
 For Network Operations Agents, A2H provides a useful transport mechanism for delivering human-in-the-loop approval prompts and
-capturing signed operator consent. However, several gaps remain when relying on A2H for network operational supervision:
+capturing signed operator consent, while HEM enables agent-initiated escalation to route safety-critical or undecidable operational
+issues to human reviewers. However, several gaps remain when relying on A2H/HEM for network operational supervision:
 
-- Agent-Initiated vs. Supervisor-Initiated Control: A2H is designed as an outbound tool invoked voluntarily by the agent when
-  it chooses to seek human input. It does not provide an inbound control interface for an external Supervisory System to
-  preemptively pause, constrain, redirect, or terminate an unresponsive, drifting, or policy-violating agent.
+- Agent-Initiated vs. Supervisor-Initiated Control: A2H and associated escalation flows are designed to be invoked voluntarily by the
+ agent when it chooses to seek human input or escalate a decision. They do not provide an inbound control interface for an external
+ Supervisory System to preemptively pause, constrain, redirect, or terminate an unresponsive, drifting, or policy-violating agent, especially
+ in cases where the agent itself does not recognize a safety violation.
 
 - No Independent Enforcement Plane: A2H returns signed approval or rejection responses back to the calling agent, assuming the
   agent runtime will honor the human decision. It does not enforce execution holds on an independent, out-of-band enforcement
@@ -540,7 +541,7 @@ capturing signed operator consent. However, several gaps remain when relying on 
   rollback readiness—required for an operator or Supervisory System to make informed approval decisions during live network
   operations.
 
-Therefore, further clarification is needed on how human-approval channels integrate with an out-of-band Supervisory System,
+Therefore, further clarification is needed on how human-approval  and escalation channels integrate with an out-of-band Supervisory System,
 enforcement plane, and network operational context for Network Operations Agents. Existing human-interaction protocols such
 as A2H should be reused for multi-channel human notification and consent delivery where applicable; ICON-specific work should
 focus on the supervisory control, out-of-band enforcement, and outcome-verification interfaces around them.
