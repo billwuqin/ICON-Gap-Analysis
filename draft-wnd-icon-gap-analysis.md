@@ -512,7 +512,7 @@ focus on the interoperable supervisory seams and enforcement interfaces around t
 
 ### Gap in Agent-to-Human (A2H) Protocol and Human Escalation Mechanism
 
-The Agent-to-Human (A2H) protocol provides a channel-agnostic human communication and consent interface, supporting
+The Agent-to-Human (A2H) protocol {{A2H}} provides a channel-agnostic human communication and consent interface, supporting
 structured intents such as INFORM, COLLECT, AUTHORIZE, ESCALATE and SEND_RESULT, together with message lifecycle
 tracking and cryptographically signed approval flows. Human Escalation Mechanism (HEM) enables agent-initiated human
 escalation. Together they support human-in-the-loop approval for network operations agents.
