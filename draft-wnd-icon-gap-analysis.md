@@ -1,6 +1,6 @@
 ---
-title: "Gap Analysis of Observability, Control, and Intervention for Network Operations Agents in Autonomous Networks"
-abbrev: "Network Operations Agent Gap Analysis"
+title: "Gap Analysis of Observability, Control, and Intervention for Networked Autonomous Agents"
+abbrev: "ICON Gap Analysis"
 category: info
 
 docname: draft-wnd-icon-gap-analysis-latest
@@ -125,25 +125,80 @@ informative:
 
 --- abstract
 
-With the development of autonomous networks, AI agents are increasingly involved in network analysis, decision-making, and operational activities. A Network Operations Agent may analyze network conditions and invoke network management or control capabilities to perform operations that affect network resources, device configurations, or network services. These operations require appropriate observability, control, and intervention capabilities to ensure that agent behavior remains within defined boundaries and that potential risks can be addressed.
+With the development of autonomous networks and networked service
+operations, autonomous agents are increasingly involved in network
+analysis, decision-making, configuration changes, and service assurance.
+Such agents may invoke network management and control capabilities that
+affect devices, network resources, configurations, services, and
+customers. Their workflows can be long-running, non-deterministic, and
+distributed across tools, domains, and delegated agents, so that static
+input/output guardrails and post-hoc logs alone may not provide timely
+runtime supervision.
 
-Existing work, including OpenTelemetry, AI Guardrails, Agent Drift Analysis, and approaches to agent intervention, identity and access management, and auditability, provides technical foundations for agent observability and governance. However, their applicability to network operations scenarios needs further analysis, particularly with regard to the operational characteristics and potential impact of network operations.
+Existing work, including agent observability frameworks, AI guardrails,
+policy engines, drift and quality-gate mechanisms, identity and
+authorization protocols, audit architectures, sandbox enforcement, and
+agent intervention tools, provides important technical foundations.
+However, these mechanisms do not yet provide a consistent supervisory
+model for correlating agent execution with network state, authorization
+decisions, operational constraints, intervention acceptance and effect,
+partial execution, and recovery outcomes.
 
-This document analyzes the gaps between existing approaches and the requirements for Network Operations Agents in autonomous networks. It also identifies potential standardization considerations for the IETF work on Agent Observability, Intervention, and Control (ICON), with a focus on network-oriented observability information, behavior control, runtime intervention, and coordination between a Supervisory System and Network Operations Agents.
+This document analyzes the gaps between existing approaches and the
+observability, control, and intervention requirements for networked
+autonomous agents. Network operations are used as a representative
+demonstrating domain. The analysis identifies potential ICON
+standardization considerations for the Agent Supervisory Plane, the
+Agent Enforcement Plane, and their interfaces, while reusing existing
+telemetry, identity, authorization, audit, agent communication, and
+network-management mechanisms where applicable.
 
 --- middle
 
 # Introduction
 
-With the development of autonomous networks, AI agents are increasingly being applied to network analysis, decision-making, and operational activities. A Network Operations Agent can analyze network conditions and invoke network management or control capabilities to perform operations such as fault handling, network resource adjustment, performance analysis, and network optimization.
+With the development of autonomous networks, AI agents are increasingly
+being applied to network analysis, decision-making, and operational
+activities. A Network Operations Agent can analyze network conditions and
+invoke network management or control capabilities to perform operations
+such as fault handling, resource adjustment, performance analysis, and
+network optimization. In heterogeneous, multi-vendor, and multi-domain
+environments, these operations may be organized as long-running workflows
+involving multiple tools, controllers, sub-agents, and human roles. The
+ICON use cases illustrate both single-agent guardrail scenarios and
+multi-agent interaction scenarios in which deviations can propagate across
+delegated tasks and network changes.
 
-Unlike general information processing, operations performed by a Network Operations Agent may affect network resources, device configurations, and network services. Some operations may have a significant impact on network operation. Therefore, recording only an agent's inputs, outputs, and execution logs may be insufficient to meet the observability and governance requirements {{?I-D.mcw-opsawg-icon-requirements}} of autonomous network operations.
+Unlike general information processing, operations performed by a Network
+Operations Agent may affect network resources, device configurations, and
+network services. Some operations may have a significant impact on network
+operation. In addition, successful completion of an API call or tool
+invocation does not necessarily imply successful network convergence or
+restoration of the intended service state. Therefore, recording only an
+agent's inputs, outputs, and execution logs is insufficient to meet the
+observability and governance requirements
+{{?I-D.mcw-opsawg-icon-requirements}} of autonomous network operations.
 
-The behavior of a Network Operations Agent needs to be observable so that a Supervisory System can understand its operational status, relevant context, operation events, and results. Its operations also need to be subject to appropriate control so that the agent acts within defined permissions and behavior boundaries. When abnormal behavior, unexpected deviations, or potential risks occur, the Supervisory System needs to be able to initiate intervention and obtain feedback on the intervention results.
+The behavior of a networked autonomous agent needs to be observable so
+that a Supervisory System can understand its operational status, relevant
+context, operation events, authorization decisions, and results. Its
+operations also need to be subject to appropriate control so that the
+agent acts within defined permissions, resource limits, approval
+requirements, and behavioral boundaries. When abnormal behavior,
+unexpected deviations, or potential risks occur, the Supervisory System
+needs to initiate intervention and obtain feedback that distinguishes
+acceptance of a request, enforcement at an execution boundary, and the
+resulting state of in-flight or already applied network operations.
 
 Existing work has addressed different aspects of agent observability and governance, including OpenTelemetry-based observability, AI Guardrails, Agent Drift Analysis, intervention approaches, identity and access management, and auditability. These efforts provide useful technical foundations. However, the requirements {{?I-D.mcw-opsawg-icon-requirements}} for applying these approaches to Network Operations Agents need to be further clarified.
 
-This document analyzes the gaps between existing approaches and the requirements for Network Operations Agents in autonomous network operations scenarios. Based on this analysis, it identifies potential areas for standardization within ICON, focusing on the observability, control, and intervention of Network Operations Agents and the interactions between the Supervisory System and the agents.
+This document analyzes the gaps between existing approaches and the
+requirements for supervising networked autonomous agents, with network
+operations as a representative use-case domain. Based on this analysis, it
+identifies potential areas for standardization within ICON, focusing on
+the interactions between the Agent Supervisory Plane and Agent
+Enforcement Plane and on the observability, control, intervention, and
+recovery information exchanged across those planes.
 
 # Conventions and Definitions
 
