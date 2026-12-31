@@ -33,11 +33,11 @@ author:
   -
     fullname: Justin Kintzele
     organization: J. DIESEL NY
-    Email: jkintzele@jdieselny.com
+    email: jkintzele@jdieselny.com
   -
     fullname: Hesham ElBakoury
     organization: Individual
-    Email: helbakoury@gmail.com
+    email: helbakoury@gmail.com
 
 normative:
 
@@ -58,36 +58,6 @@ informative:
   OWASP-ACS:
     title: "Agent Control Standard (ACS)"
     target: "https://genai.owasp.org/resource/agent-control-standard-acs/"
-
-
-  I-D.mcw-opsawg-icon-requirements:
-    title: "Requirements for Autonomous Agent Observability, Intervention and Control (ICON)"
-    author:
-      - ins: D. King
-      - ins: Q. Wu
-      - ins: D. Ceccarelli
-    date: 2026
-    seriesinfo:
-      Internet-Draft: draft-mcw-opsawg-icon-requirements-04
-
-  I-D.ietf-wimse-arch:
-    title: "Workload Identity in a Multi System Environment (WIMSE) Architecture"
-    author:
-      - ins: J. A. Salowey
-      - ins: Y. Rosomakho
-      - ins: H. Tschofenig
-    date: 2026-11
-    seriesinfo:
-      Internet-Draft: draft-ietf-wimse-arch-09
-
-  I-D.kuehlewind-audit-architecture:
-    title: "An Architecture for Auditing Agent Delegation and Interactions"
-    author:
-      - ins: M. Kuehlewind
-      - ins: H. Birkholz
-    date: 2026-09
-    seriesinfo:
-      Internet-Draft: draft-kuehlewind-audit-architecture-01
 
   A2H:
     title: "Agent-to-Human (A2H) Protocol Specification"
