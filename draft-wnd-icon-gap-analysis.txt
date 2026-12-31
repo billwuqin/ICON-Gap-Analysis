@@ -1100,10 +1100,17 @@ Table of Contents
    |              | (NVIDIA OpenShell)   | receipts, or ICON audit    |
    |              |                      | bindings                   |
    +--------------+----------------------+----------------------------+
+   | Self-Managed | Direct agent         | Mutable transcripts blur   |
+   | Agent        | management of shell  | memory and audit logs;     |
+   | Harnesses    | execution,           | direct shell access evades |
+   | (Sec. 3.4.2) | persistent state,    | inline SDK checks; bare    |
+   |              | and conversation     | pause/stop verbs lack      |
+   |              | history (Freehand)   | cross-domain state clarity |
+   +--------------+----------------------+----------------------------+
    | Existing     | Process termination, | Framework-locked; lacks    |
    | Intervention | credential           | vendor-neutral supervision |
    | Tools (Sec.  | revocation, or       | interfaces, network-graded |
-   | 3.4.2)       | framework-specific   | actions, in-flight         |
+   | 3.4.3)       | framework-specific   | actions, in-flight         |
    |              | pause/checkpoint     | operation status, scoped   |
    |              | hooks (LangGraph,    | outcome guarantees, and    |
    |              | CrewAI)              | network rollback           |
