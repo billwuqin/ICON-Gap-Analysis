@@ -5,11 +5,13 @@
 Network Working Group                                            C. Zhou
 Internet-Draft                                                   D. Chen
 Intended status: Informational                              China Mobile
-Expires: 3 July 2027                                               X. Li
+Expires: 4 July 2027                                               X. Li
                                                                   Huawei
                                                              J. Kintzele
                                                             J. DIESEL NY
-                                                        30 December 2026
+                                                            H. ElBakoury
+                                                              Individual
+                                                        31 December 2026
 
 
   Gap Analysis of Observability, Control, and Intervention for Network
@@ -59,7 +61,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 July 2027.
+   This Internet-Draft will expire on 4 July 2027.
 
 Copyright Notice
 
@@ -103,8 +105,9 @@ Table of Contents
                Supervisory Gaps
      3.4.  Runtime Isolation & Intervention
        3.4.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
-       3.4.2.  Gap in the Existing Intervention Approaches
-       3.4.3.  Summary of Existing Mechanisms and Remaining ICON
+       3.4.2.  Gap in Self-Managed Agent Harnesses (Freehand)
+       3.4.3.  Gap in the Existing Intervention Approaches
+       3.4.4.  Summary of Existing Mechanisms and Remaining ICON
                Supervisory Gaps
    4.  Standardization Considerations
      4.1.  Observability for Network Operations Agents
@@ -962,7 +965,49 @@ Table of Contents
    supervisory semantics, control interfaces, and audit correlations
    around them.
 
-3.4.2.  Gap in the Existing Intervention Approaches
+3.4.2.  Gap in Self-Managed Agent Harnesses (Freehand)
+
+   Self-managed agent harness designs—such as Freehand [Freehand]—grant
+   capable autonomous agents direct control over their own shell
+   environment, persistent memory, and execution transcript rather than
+   confining them to static, pre-programmed orchestration graphs.  While
+   this autonomy improves adaptability in complex operational tasks, it
+   introduces critical governance gaps when applied to Network
+   Operations Agents:
+
+   *  *Collapse of Working Memory and Operational Record:* Because the
+      supervised agent can compact, summarize, or edit its own
+      transcript, working memory and the operational record collapse
+      into the same mutable artifact.  An external Supervisory System or
+      post-incident auditor cannot distinguish routine context
+      compaction from suppressed telemetry or altered evidence, making
+      independent boundary capture mandatory.
+
+   *  *Bypass of In-Process Guardrails via Direct Shell and Memory
+      Access:* When an agent can dynamically compose shell commands or
+      modify persistent memory stores outside predefined tool wrappers,
+      inline SDK guardrails cannot reliably bound blast radius or
+      enforce separation of duties.  Enforcement must occur out-of-band
+      at mediating gateways, sandboxes, and network interfaces.
+
+   *  *Ambiguous Intervention States Across Heterogeneous Domains:* Bare
+      intervention labels such as "pause" or "stop" lack consistent
+      operational meaning across data center, mobile, and operational
+      technology (OT) environments.  Without separating domain-agnostic
+      supervisory state transitions (request receipt versus applied
+      effect, including partial, failed, superseded, or unknown
+      outcomes) from domain-specific actuation payloads, a Supervisory
+      System cannot determine whether in-flight network operations
+      remain active or require compensating rollback.
+
+   Therefore, further clarification is needed on how out-of-band
+   boundary capture, external enforcement planes, and domain-agnostic
+   intervention semantics govern self-managed agent harnesses in network
+   operations.  ICON should build on external boundary enforcement and
+   standardized supervisory protocols rather than relying on the agent
+   harness to self-report or self-police.
+
+3.4.3.  Gap in the Existing Intervention Approaches
 
    Agent Runtime Intervention provides structured mechanisms to pause,
    redirect, roll back, or terminate an autonomous agent's execution
@@ -1039,7 +1084,7 @@ Table of Contents
    for Network Operations Agents, including coordination with relevant
    network recovery capabilities where necessary.
 
-3.4.3.  Summary of Existing Mechanisms and Remaining ICON Supervisory
+3.4.4.  Summary of Existing Mechanisms and Remaining ICON Supervisory
         Gaps
 
    +==============+======================+============================+
@@ -1315,6 +1360,9 @@ Table of Contents
    [CEDAR]    Cedar Policy Authors, "Cedar Policy Language Reference
               Guide", 2026, <https://cedarpolicy.com>.
 
+   [Freehand] "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+              December 2026, <https://arxiv.org/abs/2612.02442>.
+
    [I-D.ietf-wimse-arch]
               Salowey, J. A., Rosomakho, Y., and H. Tschofenig,
               "Workload Identity in a Multi System Environment (WIMSE)
@@ -1505,3 +1553,7 @@ Authors' Addresses
 
    Justin Kintzele
    J. DIESEL NY
+
+
+   Hesham ElBakoury
+   Individual
