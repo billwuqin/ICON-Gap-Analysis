@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-29T05:27:59.967608+00:00",
+  "timestamp": "2026-12-31T04:36:16.829994+00:00",
   "repo": "billwuqin/ICON-Gap-Analysis",
   "labels": [
     {
@@ -391,26 +391,426 @@
       "id": "PR_kwDOWbyO688AAAABbFXcEA",
       "title": "reformat GAPs to improve readibility - Update draft-wnd-icon-gap-anal\u2026",
       "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/10",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "cheneyzhoucheng",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "\u2026ysis.md\n\n1) reformat GAPs to improve readibility; 2) un-bold texts since it is not required for IETF txt draft.",
       "createdAt": "2026-12-29T03:58:53Z",
-      "updatedAt": "2026-12-29T03:58:53Z",
+      "updatedAt": "2026-12-29T07:10:46Z",
       "baseRepository": "billwuqin/ICON-Gap-Analysis",
       "baseRefName": "main",
       "baseRefOid": "4048b29494f1290deb5404183836beb334f22edf",
       "headRepository": "billwuqin/ICON-Gap-Analysis",
       "headRefName": "chengzhou-patch-3",
       "headRefOid": "80f4ed189e7c6ed79e7fe3f4a5cf461a95abab5a",
-      "closedAt": null,
+      "closedAt": "2026-12-29T07:10:46Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 11,
+      "id": "PR_kwDOWbyO688AAAABbHxUow",
+      "title": "Add section on Gap in Agent-to-Human (A2H) Protocol",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/11",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-29T07:15:35Z",
+      "updatedAt": "2026-12-29T08:22:43Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "2b1443a36b83ef8c864452d985132faa2abba1a0",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-7",
+      "headRefOid": "11a91edda2496fb10fbadb8ee32edd71822c86f2",
+      "closedAt": "2026-12-29T07:19:39Z",
+      "mergedAt": "2026-12-29T07:19:39Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "d524aaa92c4d2c163fe3944c4eabf4edd29c237d"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhe_0Tw",
+          "commit": {
+            "abbreviatedOid": "11a91ed"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-29T08:22:43Z",
+          "updatedAt": "2026-12-29T08:22:43Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "id": "PR_kwDOWbyO688AAAABbH3PXA",
+      "title": "Add gap analysis on Sandbox Runtime Enforcement",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/12",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-29T07:22:23Z",
+      "updatedAt": "2026-12-29T08:23:32Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "d524aaa92c4d2c163fe3944c4eabf4edd29c237d",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-8",
+      "headRefOid": "05c91babd47a67febc5e11fe27d558ef1e950c8a",
+      "closedAt": "2026-12-29T07:25:08Z",
+      "mergedAt": "2026-12-29T07:25:08Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "a9356ae47633394824ccef6868a54d8171dbc0d8"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhfAeCw",
+          "commit": {
+            "abbreviatedOid": "05c91ba"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-29T08:23:32Z",
+          "updatedAt": "2026-12-29T08:23:32Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "id": "PR_kwDOWbyO688AAAABbH5TUA",
+      "title": "Reformating Audit-Gap section - Update draft-wnd-icon-gap-analysis.md",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/13",
+      "state": "MERGED",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Reformating Audit-Gap section, and un-bold texts which are not allowed for IETF txt drafts.",
+      "createdAt": "2026-12-29T07:24:36Z",
+      "updatedAt": "2026-12-29T07:26:12Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "d524aaa92c4d2c163fe3944c4eabf4edd29c237d",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "chengzhou-patch-4",
+      "headRefOid": "416d7b29a9512820e2a9ac7d8af4003fe263d494",
+      "closedAt": "2026-12-29T07:26:12Z",
+      "mergedAt": "2026-12-29T07:26:12Z",
+      "mergedBy": "cheneyzhoucheng",
+      "mergeCommit": {
+        "oid": "23874fc8d76d60d2c16e821268c584a7c76cd748"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 14,
+      "id": "PR_kwDOWbyO688AAAABbH95KQ",
+      "title": "Gap in External Policy Decision Points (Cedar and Rego)",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/14",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-29T07:29:13Z",
+      "updatedAt": "2026-12-29T08:24:39Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "23874fc8d76d60d2c16e821268c584a7c76cd748",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-9",
+      "headRefOid": "ccd445e7655145c14c1c5c889c84f962fa1caa7d",
+      "closedAt": "2026-12-29T07:31:51Z",
+      "mergedAt": "2026-12-29T07:31:51Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "42715e5bffd99c8bce21b9685f85b1268efbc5ca"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhfBMBA",
+          "commit": {
+            "abbreviatedOid": "ccd445e"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-29T08:24:39Z",
+          "updatedAt": "2026-12-29T08:24:39Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "id": "PR_kwDOWbyO688AAAABbID7Zw",
+      "title": "Gap in In-Band Guardrail Servers",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/15",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-29T07:35:31Z",
+      "updatedAt": "2026-12-29T08:25:20Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "42715e5bffd99c8bce21b9685f85b1268efbc5ca",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-10",
+      "headRefOid": "458cce2e70c4a97822f39c6cb65e3e43ea27b9ff",
+      "closedAt": "2026-12-29T07:37:22Z",
+      "mergedAt": "2026-12-29T07:37:22Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "ad9e1cdfb8087a6da184814e94fd39e17310ddac"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhfBniQ",
+          "commit": {
+            "abbreviatedOid": "458cce2"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-29T08:25:20Z",
+          "updatedAt": "2026-12-29T08:25:20Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "id": "PR_kwDOWbyO688AAAABbJWYbQ",
+      "title": "Existing Mechanisms Classification",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/16",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-29T09:04:26Z",
+      "updatedAt": "2026-12-29T09:05:14Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "9cdba0ba50a6777d5c93032eabb0e0931c380ec4",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-11",
+      "headRefOid": "57c6a6c714b87b8ee59a42e28c455a26db987d98",
+      "closedAt": "2026-12-29T09:05:14Z",
+      "mergedAt": "2026-12-29T09:05:14Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "4c7ad5115dd9c838bcce046141ff6097cbd0f4cb"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 17,
+      "id": "PR_kwDOWbyO688AAAABbJsyXg",
+      "title": "Add summary table",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/17",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-29T09:28:02Z",
+      "updatedAt": "2026-12-29T09:32:32Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "4c7ad5115dd9c838bcce046141ff6097cbd0f4cb",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "billwuqin-patch-12",
+      "headRefOid": "b2c6b9011c804869297fce3b537a7f54f287912b",
+      "closedAt": "2026-12-29T09:32:32Z",
+      "mergedAt": "2026-12-29T09:32:32Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "74c46b7aa2b34c6b3efcc17c687357315a4c2364"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhfq_Jw",
+          "commit": {
+            "abbreviatedOid": "a3bce4c"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-29T09:28:36Z",
+          "updatedAt": "2026-12-29T09:28:36Z",
+          "comments": [
+            {
+              "originalPosition": 241,
+              "body": "````suggestion\n| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |\n````",
+              "createdAt": "2026-12-29T09:28:36Z",
+              "updatedAt": "2026-12-29T09:28:36Z"
+            },
+            {
+              "originalPosition": 153,
+              "body": "````suggestion\n| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |\n````",
+              "createdAt": "2026-12-29T09:28:36Z",
+              "updatedAt": "2026-12-29T09:28:36Z"
+            },
+            {
+              "originalPosition": 125,
+              "body": "````suggestion\n| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |\n````",
+              "createdAt": "2026-12-29T09:28:36Z",
+              "updatedAt": "2026-12-29T09:28:36Z"
+            },
+            {
+              "originalPosition": 6,
+              "body": "````suggestion\n| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |\n````",
+              "createdAt": "2026-12-29T09:28:36Z",
+              "updatedAt": "2026-12-29T09:28:36Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOWbyO688AAAABhfrz8Q",
+          "commit": {
+            "abbreviatedOid": "03eba25"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-29T09:29:53Z",
+          "updatedAt": "2026-12-29T09:29:53Z",
+          "comments": [
+            {
+              "originalPosition": 153,
+              "body": "````suggestion\n| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |\n````",
+              "createdAt": "2026-12-29T09:29:53Z",
+              "updatedAt": "2026-12-29T09:29:53Z"
+            },
+            {
+              "originalPosition": 125,
+              "body": "````suggestion\n| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |\n````",
+              "createdAt": "2026-12-29T09:29:53Z",
+              "updatedAt": "2026-12-29T09:29:53Z"
+            },
+            {
+              "originalPosition": 6,
+              "body": "````suggestion\n| Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |\n````",
+              "createdAt": "2026-12-29T09:29:53Z",
+              "updatedAt": "2026-12-29T09:29:53Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "id": "PR_kwDOWbyO688AAAABbLbPxQ",
+      "title": "Add Summary of Requirements-to-Gap Mapping - Update draft-wnd-icon-ga\u2026",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/18",
+      "state": "MERGED",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "\u2026p-analysis.md\n\nAdd Summary of Requirements-to-Gap Mapping in Appendix.",
+      "createdAt": "2026-12-29T11:23:11Z",
+      "updatedAt": "2026-12-29T11:23:54Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "cf6f0a3fe76d205ea9930d880cebdf862fcead30",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "chengzhou-patch-5",
+      "headRefOid": "c51a2db177a4880ebaf5f9664b47a6f990bdf08c",
+      "closedAt": "2026-12-29T11:23:54Z",
+      "mergedAt": "2026-12-29T11:23:54Z",
+      "mergedBy": "cheneyzhoucheng",
+      "mergeCommit": {
+        "oid": "25f9d899a6d24f7c8141c52ba80cd5b8df968fc9"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 19,
+      "id": "PR_kwDOWbyO688AAAABbaJ-4A",
+      "title": "Enhance A2H protocol description with HEM details",
+      "url": "https://github.com/billwuqin/ICON-Gap-Analysis/pull/19",
+      "state": "MERGED",
+      "author": "Dreamer-danyang",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Expanded the section on the Agent-to-Human (A2H) protocol to include the Human Escalation Mechanism (HEM) and clarified their roles in network operations. Addressed gaps in A2H regarding human approval and supervisory control.",
+      "createdAt": "2026-12-30T03:09:42Z",
+      "updatedAt": "2026-12-30T08:20:22Z",
+      "baseRepository": "billwuqin/ICON-Gap-Analysis",
+      "baseRefName": "main",
+      "baseRefOid": "25f9d899a6d24f7c8141c52ba80cd5b8df968fc9",
+      "headRepository": "billwuqin/ICON-Gap-Analysis",
+      "headRefName": "danyang-patch-2",
+      "headRefOid": "f453d28d06690752d66e7f4ccf5901c23f977f1e",
+      "closedAt": "2026-12-30T08:20:22Z",
+      "mergedAt": "2026-12-30T08:20:22Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "fbf00eec6b48c6481ac844e949b2c7fe399df76b"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWbyO688AAAABhrJxqw",
+          "commit": {
+            "abbreviatedOid": "7adb714"
+          },
+          "author": "billwuqin",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-30T03:18:40Z",
+          "updatedAt": "2026-12-30T03:19:15Z",
+          "comments": [
+            {
+              "originalPosition": 12,
+              "body": "```suggestion\nThe Agent-to-Human (A2H) protocol {{A2H}} provides a channel-agnostic human communication and consent interface, supporting\n```",
+              "createdAt": "2026-12-30T03:18:40Z",
+              "updatedAt": "2026-12-30T03:19:15Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
