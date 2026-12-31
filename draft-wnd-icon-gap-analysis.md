@@ -34,6 +34,10 @@ author:
     fullname: Justin Kintzele
     organization: J. DIESEL NY
     Email: jkintzele@jdieselny.com
+  -
+    fullname: Hesham ElBakoury
+    organization: Individual
+    Email: helbakoury@gmail.com
 
 normative:
 
@@ -113,6 +117,10 @@ informative:
     date: 2026-12
     target: https://docs.nvidia.com/openshell/
 
+  Freehand:
+    title: "Freehand: The Bitter Lesson Comes to Agent Harnesses"
+    target: https://arxiv.org/abs/2612.02442
+    date: December 2026
 ...
 
 --- abstract
@@ -588,6 +596,32 @@ Therefore, further clarification is needed on how sandbox-level PEPs integrate w
 supervisory control, and standardized observability bindings for Network Operations Agents. Existing sandbox runtimes such as NVIDIA
 OpenShell should be reused as local containment and enforcement mechanisms where applicable; ICON-specific work should focus on the
 supervisory semantics, control interfaces, and audit correlations around them.
+
+### Gap in Self-Managed Agent Harnesses (Freehand)
+
+Self-managed agent harness designs—such as Freehand {{Freehand}}—grant capable autonomous agents direct control over their own shell
+environment, persistent memory, and execution transcript rather than confining them to static, pre-programmed orchestration graphs.
+While this autonomy improves adaptability in complex operational tasks, it introduces critical governance gaps when applied to
+Network Operations Agents:
+
+- **Collapse of Working Memory and Operational Record:** Because the supervised agent can compact, summarize, or edit its own transcript,
+  working memory and the operational record collapse into the same mutable artifact. An external Supervisory System or post-incident
+  auditor cannot distinguish routine context compaction from suppressed telemetry or altered evidence, making independent boundary
+  capture mandatory.
+
+- **Bypass of In-Process Guardrails via Direct Shell and Memory Access:** When an agent can dynamically compose shell commands or modify
+  persistent memory stores outside predefined tool wrappers, inline SDK guardrails cannot reliably bound blast radius or enforce separation
+  of duties. Enforcement must occur out-of-band at mediating gateways, sandboxes, and network interfaces.
+
+- **Ambiguous Intervention States Across Heterogeneous Domains:** Bare intervention labels such as "pause" or "stop" lack consistent
+  operational meaning across data center, mobile, and operational technology (OT) environments. Without separating domain-agnostic
+  supervisory state transitions (request receipt versus applied effect, including partial, failed, superseded, or unknown outcomes)
+  from domain-specific actuation payloads, a Supervisory System cannot determine whether in-flight network operations remain active or
+  require compensating rollback.
+
+Therefore, further clarification is needed on how out-of-band boundary capture, external enforcement planes, and domain-agnostic intervention
+semantics govern self-managed agent harnesses in network operations. ICON should build on external boundary enforcement and standardized
+supervisory protocols rather than relying on the agent harness to self-report or self-police.
 
 ### Gap in the Existing Intervention Approaches
 
