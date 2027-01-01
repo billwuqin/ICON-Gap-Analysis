@@ -205,8 +205,8 @@ autonomous networks.
 
 ### Gap in OpenTelemetry for Agent Observability
 
-OpenTelemetry provides vendor-neutral mechanisms for collecting, correlating, and exporting telemetry data—including traces,
-metrics, and logs—across distributed components. Within this framework, the OpenTelemetry GenAI semantic conventions define
+OpenTelemetry provides vendor-neutral mechanisms for collecting, correlating, and exporting telemetry data-including traces,
+metrics, and logs-across distributed components. Within this framework, the OpenTelemetry GenAI semantic conventions define
 baseline attributes for capturing LLM calls, prompts, token usage, and basic tool invocations.
 
 For Network Operations Agents, OpenTelemetry provides a foundational transport and instrumentation layer for capturing runtime
@@ -353,7 +353,7 @@ work should focus on the network context, supervisory events, and enforcement in
 
 ### Gap in In-Band Guardrail Servers (Agent Control)
 
-In-band guardrail servers—such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
+In-band guardrail servers-such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
 By wrapping model invocations or tool calls through an SDK decorator, these systems intercept inputs and outputs in line, evaluate them
 against pluggable rule evaluators (for example, prompt-injection detection, personally identifiable information (PII) filtering, or
 schema validation), and log evaluation decisions on the server.
@@ -362,7 +362,7 @@ For Network Operations Agents, in-band guardrail servers provide a lightweight m
 tool call executes. However, several gaps remain when relying on in-band guardrail servers for network operational supervision:
 
 - No Out-of-Band Preemption: Because enforcement relies on SDK decorators executing synchronously inside the agent's own call path, an
-  external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent—nor can it
+  external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent-nor can it
   enforce boundaries on unwrapped execution paths.
 
 - Payload Inspection vs. Network Blast Radius: Pluggable evaluators focus primarily on lexical, structural, or safety content checks
@@ -404,8 +404,8 @@ deviations. However, several gaps remain when applying them to network operation
 
 - Absence of Supervisory Escalation and Intervention Linkage: Identifying behavioral drift does not by itself define how the Supervisory
   System should respond. Further clarification is needed on how detected deviations are signaled to the Supervisory System and bound to
-  the relevant agent activities and operational context so that timely control or runtime intervention—rather than solely offline
-  retraining or prompt tuning—can be triggered.
+  the relevant agent activities and operational context so that timely control or runtime intervention-rather than solely offline
+  retraining or prompt tuning-can be triggered.
 
 - Unstandardized Drift Observability Semantics: The specific observability information required to support drift supervision needs to
   be defined. A Supervisory System requires standardized attributes describing detected behavioral deviations, their confidence or
@@ -416,7 +416,7 @@ Therefore, further clarification is needed on the observability information and 
 Detection in network operations scenarios, particularly the association between behavioral deviations, network operational context,
 and subsequent supervisory actions.
 
-### Gap in Quality gates
+### Gap in Quality Gates
 
 Quality Gates, adapted from CI/CD practices in DevOps, are stage-transition checkpoints that define pre-conditions, risk checks,
 approval points, and exit criteria to evaluate whether an agent's accumulated work product meets defined standards before permitting
@@ -472,8 +472,8 @@ runtime-isolation, and policy-decision layers. In current deployments, these mec
 least-privilege workload identities and short-lived credentials (such as WIMSE {{?I-D.ietf-wimse-arch}}, OAuth 2.0 {{?RFC6749}}
 scopes, and narrow-scope JWTs), and external Policy Decision Points (PDPs) that dynamically adjust permissions based on real-time
 behavioral trust scores. Rather than embedding custom access control inside the agent framework, emerging architectures decouple
-policy evaluation into an external authorization layer that returns explicit outcomes—including allow, deny, or deferral ("held
-for human decision") for high-impact actions—enabling a supervision plane to pause execution for human-in-the-loop approval and
+policy evaluation into an external authorization layer that returns explicit outcomes-including allow, deny, or deferral ("held
+for human decision") for high-impact actions-enabling a supervision plane to pause execution for human-in-the-loop approval and
 record the end-to-end approval chain.
 
 For Network Operations Agents, identity and authorization information is essential to determining whether an agent is permitted
@@ -487,7 +487,7 @@ all the information associations required for supervising individual network ope
 
 - Incomplete Authorization Context and Granular Decision Traceability: Existing identity and policy systems typically treat access
   decisions as binary verdicts (permit or deny) at the point of execution, without natively conveying intermediate states -
-  such as holding a high-risk network operation pending explicit human-in-the-loop approval—or preserving the ordered record of
+  such as holding a high-risk network operation pending explicit human-in-the-loop approval-or preserving the ordered record of
   individual policy checks evaluated (including whether each check was attempted, its result, and any human approval outcome)
   so the Supervisory System can trace a network change back to its exact authorization chain.
 
@@ -509,7 +509,7 @@ where applicable.
 Operational and safety policies can be authored in declarative policy languages such as Rego (evaluated by Open Policy Agent, OPA) or
 Cedar {{CEDAR}}. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
 engine. Instead, engines such as Cedar and OPA {{OPA-REGO}} act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
-policy-evaluation functions consumed by ICON's supervisory and enforcement planes—including pre-action authorization checks, deterministic
+policy-evaluation functions consumed by ICON's supervisory and enforcement planes-including pre-action authorization checks, deterministic
 guardrail validation, least-privilege access evaluation, rule precedence resolution, and structured decision logging.
 
 For Network Operations Agents, external PDPs provide a mature foundation for evaluating individual policy rules. However, several gaps
@@ -525,8 +525,8 @@ remain when relying on them for continuous network operational supervision:
   blast radius across a sequence of individually permitted operations that collectively violate network invariants.
 
 - Unstandardized Network Context and Delegated Authority Inputs: Although engines such as Cedar and OPA evaluate Principal, Action,
-  Resource, and Context attributes, they do not standardize the input schema for network operational context—such as topology scope,
-  blast radius, or multi-hop human-to-agent delegation chains—required for consistent policy evaluation across heterogeneous
+  Resource, and Context attributes, they do not standardize the input schema for network operational context-such as topology scope,
+  blast radius, or multi-hop human-to-agent delegation chains-required for consistent policy evaluation across heterogeneous
   implementations.
 
 - Single-Engine Precedence vs. Multi-Supervisor Conflict Resolution: Built-in evaluation semantics (such as Cedar's
@@ -570,8 +570,8 @@ issues to human reviewers. However, several gaps remain when relying on A2H/HEM 
   intervention receipts distinguishing request acknowledgment from applied infrastructure effect.
 
 - Missing Network Risk Context: A2H defines generic payload schemas for human prompts and consent verification, without
-  standardizing the network-specific risk context—such as target devices, configuration diffs, topology blast radius, or
-  rollback readiness—required for an operator or Supervisory System to make informed approval decisions during live network
+  standardizing the network-specific risk context-such as target devices, configuration diffs, topology blast radius, or
+  rollback readiness-required for an operator or Supervisory System to make informed approval decisions during live network
   operations.
 
 Therefore, further clarification is needed on how human-approval  and escalation channels integrate with an out-of-band Supervisory System,
@@ -592,7 +592,7 @@ focus on the supervisory control, out-of-band enforcement, and outcome-verificat
 
 ### Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
 
-Sandbox runtime environments—such as NVIDIA OpenShell {{NVIDIA-OPENSHELL}} - operate as OS- and network-level Policy Enforcement Points (PEPs) for
+Sandbox runtime environments-such as NVIDIA OpenShell {{NVIDIA-OPENSHELL}} - operate as OS- and network-level Policy Enforcement Points (PEPs) for
 individual agent workloads within an enforcement plane. By isolating the agent inside a network-severed sandbox and enforcing
 Linux Landlock filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules outside the agent's process space, sandbox
 runtimes provide non-bypassable containment and emit host- and proxy-level boundary telemetry (process executions, filesystem
@@ -610,7 +610,7 @@ workloads. However, several gaps remain when relying on host-level sandboxes for
   spanning heterogeneous network domains.
 
 - No Standardized Intervention Receipts: While a sandbox supervisor can halt a local container or block proxy egress, it does not
-  expose an interoperable supervisory control interface with domain-agnostic intervention states—distinguishing request acknowledgment
+  expose an interoperable supervisory control interface with domain-agnostic intervention states-distinguishing request acknowledgment
   from applied effect, partial execution, or the need for transactional network rollback.
 
 - Unstandardized Audit and Telemetry Bindings: Sandbox logs capture low-level OS and proxy events in runtime-specific formats rather
@@ -624,7 +624,7 @@ supervisory semantics, control interfaces, and audit correlations around them.
 
 ### Gap in Self-Managed Agent Harnesses (Freehand)
 
-Self-managed agent harness designs—such as Freehand {{Freehand}}—grant capable autonomous agents direct control over their own shell
+Self-managed agent harness designs-such as Freehand {{Freehand}}-grant capable autonomous agents direct control over their own shell
 environment, persistent memory, and execution transcript rather than confining them to static, pre-programmed orchestration graphs.
 While this autonomy improves adaptability in complex operational tasks, it introduces critical governance gaps when applied to
 Network Operations Agents:
@@ -683,7 +683,7 @@ require further clarification:
 - Asynchronous Feedback and Multi-Component Enforcement Guarantees: Feedback on intervention execution needs to accommodate
   asynchronous, bounded-latency operation rather than assuming synchronous real-time control. The Supervisory System must be
   able to distinguish acknowledging receipt of an intervention request from confirming whether and how it took effect given
-  the agent's current execution context—including completed, partial, failed, superseded, or unknown outcomes. Furthermore,
+  the agent's current execution context-including completed, partial, failed, superseded, or unknown outcomes. Furthermore,
   because an agent's workflow may span heterogeneous execution components (such as orchestration frameworks, sandboxes, tool
   interfaces, and delegated sub-agents) with different lifecycles, intervention feedback must clarify the target, execution
   scope, and enforcement guarantees established by the response so the supervisor knows whether downstream operations remain
