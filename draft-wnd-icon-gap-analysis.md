@@ -708,12 +708,8 @@ requirements for Network Operations Agents, including coordination with relevant
 
 # Standardization Considerations
 
-Based on the gap analysis, ICON can build on existing agent technologies and further clarify the
-requirements for observability, control, and intervention of Network Operations Agents.
-
-The standardization considerations in this section focus on the information and interaction
-requirements between a Supervisory System and Network Operations Agents. They do not intend to
-redefine general-purpose telemetry, identity management, authorization, or security mechanisms.
+Based on the gap analysis in Section 3, ICON should standardize the information models and interaction semantics exchanged across the boundary between the Agent Supervisory Plane (operated by the Supervisory System) and the Agent Enforcement Plane (comprising agent runtimes, mediating gateways, sandboxes, and tool interfaces).
+Consistent with the scope of ICON, standardization efforts should reuse existing telemetry transports (e.g., OpenTelemetry), agent trace schemas (e.g., AAIF), policy languages (e.g., Cedar and Rego), identity and authorization protocols (e.g., OAuth 2.0, WIMSE, and NACM), human consent channels (e.g., A2H), and network management interfaces rather than redefining general-purpose capabilities.
 
 ## Observability for Network Operations Agents
 
@@ -787,15 +783,25 @@ Through these considerations, ICON can provide a basis for coordinated observabi
 
 # Security Considerations
 
-The interactions between a Supervisory System and Network Operations Agents may involve agent identity, authorization information, observability information, control instructions, intervention instructions, and operation results. The security of these interactions therefore needs to be considered.
+Interactions across the Agent Supervisory Plane and Agent Enforcement Plane exchange sensitive identity assertions, delegation chains,
+network topology context, policy constraints, intervention commands, and operational outcomes.
 
-First, appropriate identity authentication and authorization mechanisms should ensure that the Supervisory System and Network Operations Agents can be identified and that relevant operations are performed only by authorized entities. The permissions associated with control and intervention operations should be appropriately constrained.
+- Mutual Authentication and Scoped Authorization: Mutual authentication and fine-grained authorization must ensure that only authorized
+  Supervisory Systems can issue policy updates or intervention instructions, with permissions strictly scoped by domain, target resource,
+  and separation of duties. Compromised or non-cooperative agents must not be able to forge supervisory verdicts, bypass out-of-band
+  enforcement points, or escalate privileges across multi-hop delegations.
 
-Second, the integrity and authenticity of information exchanged between the Supervisory System and Network Operations Agents should be protected. This includes observability information, control-related information, intervention instructions, and corresponding feedback. Existing secure transport and message-protection mechanisms can be reused for this purpose.
+- Channel and Message Protection: All control, intervention, and observability channels must guarantee confidentiality, integrity,
+  authenticity, and replay protection—particularly for asynchronous intervention commands and human approval tokens—reusing existing
+  secure transport and message-signing mechanisms (e.g., TLS, JWS, and WIMSE workload identities).
 
-In addition, relevant operation and interaction records may be needed to support auditability and accountability. Such records may include agent identity, authorization information, operation events, control outcomes, intervention instructions, and operation results.
+- Tamper-Evident Auditability and Data Minimization: Because self-managed agent harnesses may compact or alter internal transcripts,
+  tamper-evident, append-only audit records must be captured at independent enforcement boundaries. These records must bind agent
+  identity, delegation provenance, evaluated policies, intervention receipts, and network outcomes while applying data minimization
+  and redaction to sensitive payload fields.
 
-ICON should reuse existing security mechanisms where applicable and focus on the security requirements associated with observability, control, intervention, and their interactions, rather than redefining general-purpose identity authentication, authorization, and secure transport mechanisms.
+ICON should reuse existing IETF security, identity, and audit protocols where applicable and focus on securing the supervisory control,
+intervention, and boundary-capture interfaces specific to Network Operations Agents.
 
 # IANA Considerations
 
