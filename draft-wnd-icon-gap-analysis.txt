@@ -5,13 +5,13 @@
 Network Working Group                                            C. Zhou
 Internet-Draft                                                   D. Chen
 Intended status: Informational                              China Mobile
-Expires: 4 July 2027                                               X. Li
+Expires: 5 July 2027                                               X. Li
                                                                   Huawei
                                                              J. Kintzele
                                                             J. DIESEL NY
                                                             H. ElBakoury
                                                               Individual
-                                                        31 December 2026
+                                                          1 January 2027
 
 
  Gap Analysis of Observability, Control, and Intervention for Networked
@@ -64,11 +64,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 July 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -95,7 +95,7 @@ Table of Contents
        3.2.1.  Gap in AI Guardrails
        3.2.2.  Gap in In-Band Guardrail Servers (Agent Control)
        3.2.3.  Gap in Agent Drift Analysis
-       3.2.4.  Gap in Quality gates
+       3.2.4.  Gap in Quality Gates
        3.2.5.  Summary of Existing Mechanisms and Remaining ICON
                Supervisory Gaps
      3.3.  Identity, Policy & Human Consent
@@ -249,8 +249,8 @@ Table of Contents
 3.1.1.  Gap in OpenTelemetry for Agent Observability
 
    OpenTelemetry provides vendor-neutral mechanisms for collecting,
-   correlating, and exporting telemetry data—including traces, metrics,
-   and logs—across distributed components.  Within this framework, the
+   correlating, and exporting telemetry data-including traces, metrics,
+   and logs-across distributed components.  Within this framework, the
    OpenTelemetry GenAI semantic conventions define baseline attributes
    for capturing LLM calls, prompts, token usage, and basic tool
    invocations.
@@ -498,7 +498,7 @@ Table of Contents
 
 3.2.2.  Gap in In-Band Guardrail Servers (Agent Control)
 
-   In-band guardrail servers—such as Agent Control - centralize policy
+   In-band guardrail servers-such as Agent Control - centralize policy
    management while enforcing checks inside the agent's execution flow.
    By wrapping model invocations or tool calls through an SDK decorator,
    these systems intercept inputs and outputs in line, evaluate them
@@ -514,8 +514,8 @@ Table of Contents
    *  No Out-of-Band Preemption: Because enforcement relies on SDK
       decorators executing synchronously inside the agent's own call
       path, an external Supervisory System cannot preempt, pause, or
-      terminate an unresponsive, deadlocked, or non-cooperative
-      agent—nor can it enforce boundaries on unwrapped execution paths.
+      terminate an unresponsive, deadlocked, or non-cooperative agent-
+      nor can it enforce boundaries on unwrapped execution paths.
 
    *  Payload Inspection vs. Network Blast Radius: Pluggable evaluators
       focus primarily on lexical, structural, or safety content checks
@@ -585,8 +585,8 @@ Table of Contents
       Supervisory System should respond.  Further clarification is
       needed on how detected deviations are signaled to the Supervisory
       System and bound to the relevant agent activities and operational
-      context so that timely control or runtime intervention—rather than
-      solely offline retraining or prompt tuning—can be triggered.
+      context so that timely control or runtime intervention-rather than
+      solely offline retraining or prompt tuning-can be triggered.
 
    *  Unstandardized Drift Observability Semantics: The specific
       observability information required to support drift supervision
@@ -601,7 +601,7 @@ Table of Contents
    association between behavioral deviations, network operational
    context, and subsequent supervisory actions.
 
-3.2.4.  Gap in Quality gates
+3.2.4.  Gap in Quality Gates
 
    Quality Gates, adapted from CI/CD practices in DevOps, are stage-
    transition checkpoints that define pre-conditions, risk checks,
@@ -715,9 +715,9 @@ Table of Contents
    adjust permissions based on real-time behavioral trust scores.
    Rather than embedding custom access control inside the agent
    framework, emerging architectures decouple policy evaluation into an
-   external authorization layer that returns explicit outcomes—including
+   external authorization layer that returns explicit outcomes-including
    allow, deny, or deferral ("held for human decision") for high-impact
-   actions—enabling a supervision plane to pause execution for human-in-
+   actions-enabling a supervision plane to pause execution for human-in-
    the-loop approval and record the end-to-end approval chain.
 
    For Network Operations Agents, identity and authorization information
@@ -739,7 +739,7 @@ Table of Contents
       access decisions as binary verdicts (permit or deny) at the point
       of execution, without natively conveying intermediate states -
       such as holding a high-risk network operation pending explicit
-      human-in-the-loop approval—or preserving the ordered record of
+      human-in-the-loop approval-or preserving the ordered record of
       individual policy checks evaluated (including whether each check
       was attempted, its result, and any human approval outcome) so the
       Supervisory System can trace a network change back to its exact
@@ -773,7 +773,7 @@ Table of Contents
    evaluation engine.  Instead, engines such as Cedar and OPA [OPA-REGO]
    act as pluggable, external Policy Decision Points (PDPs) that fulfill
    discrete policy-evaluation functions consumed by ICON's supervisory
-   and enforcement planes—including pre-action authorization checks,
+   and enforcement planes-including pre-action authorization checks,
    deterministic guardrail validation, least-privilege access
    evaluation, rule precedence resolution, and structured decision
    logging.
@@ -801,9 +801,9 @@ Table of Contents
    *  Unstandardized Network Context and Delegated Authority Inputs:
       Although engines such as Cedar and OPA evaluate Principal, Action,
       Resource, and Context attributes, they do not standardize the
-      input schema for network operational context—such as topology
+      input schema for network operational context-such as topology
       scope, blast radius, or multi-hop human-to-agent delegation
-      chains—required for consistent policy evaluation across
+      chains-required for consistent policy evaluation across
       heterogeneous implementations.
 
    *  Single-Engine Precedence vs. Multi-Supervisor Conflict Resolution:
@@ -876,10 +876,10 @@ Table of Contents
 
    *  Missing Network Risk Context: A2H defines generic payload schemas
       for human prompts and consent verification, without standardizing
-      the network-specific risk context—such as target devices,
-      configuration diffs, topology blast radius, or rollback
-      readiness—required for an operator or Supervisory System to make
-      informed approval decisions during live network operations.
+      the network-specific risk context-such as target devices,
+      configuration diffs, topology blast radius, or rollback readiness-
+      required for an operator or Supervisory System to make informed
+      approval decisions during live network operations.
 
    Therefore, further clarification is needed on how human-approval and
    escalation channels integrate with an out-of-band Supervisory System,
@@ -931,7 +931,7 @@ Table of Contents
 
 3.4.1.  Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)
 
-   Sandbox runtime environments—such as NVIDIA OpenShell
+   Sandbox runtime environments-such as NVIDIA OpenShell
    [NVIDIA-OPENSHELL] - operate as OS- and network-level Policy
    Enforcement Points (PEPs) for individual agent workloads within an
    enforcement plane.  By isolating the agent inside a network-severed
@@ -962,7 +962,7 @@ Table of Contents
    *  No Standardized Intervention Receipts: While a sandbox supervisor
       can halt a local container or block proxy egress, it does not
       expose an interoperable supervisory control interface with domain-
-      agnostic intervention states—distinguishing request acknowledgment
+      agnostic intervention states-distinguishing request acknowledgment
       from applied effect, partial execution, or the need for
       transactional network rollback.
 
@@ -984,7 +984,7 @@ Table of Contents
 
 3.4.2.  Gap in Self-Managed Agent Harnesses (Freehand)
 
-   Self-managed agent harness designs—such as Freehand [Freehand]—grant
+   Self-managed agent harness designs-such as Freehand [Freehand]-grant
    capable autonomous agents direct control over their own shell
    environment, persistent memory, and execution transcript rather than
    confining them to static, pre-programmed orchestration graphs.  While
@@ -1079,7 +1079,7 @@ Table of Contents
       synchronous real-time control.  The Supervisory System must be
       able to distinguish acknowledging receipt of an intervention
       request from confirming whether and how it took effect given the
-      agent's current execution context—including completed, partial,
+      agent's current execution context-including completed, partial,
       failed, superseded, or unknown outcomes.  Furthermore, because an
       agent's workflow may span heterogeneous execution components (such
       as orchestration frameworks, sandboxes, tool interfaces, and

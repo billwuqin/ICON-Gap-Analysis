@@ -1074,11 +1074,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">ICON Gap Analysis</td>
-<td class="right">December 2026</td>
+<td class="right">January 2027</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Zhou, et al.</td>
-<td class="center">Expires 4 July 2027</td>
+<td class="center">Expires 5 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1091,12 +1091,12 @@ svg {
 <dd class="internet-draft">draft-wnd-icon-gap-analysis-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-31" class="published">31 December 2026</time>
+<time datetime="2027-01-01" class="published">1 January 2027</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-07-04">4 July 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-05">5 July 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1170,7 +1170,7 @@ network-management mechanisms where applicable.<a href="#section-abstract-3" cla
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 4 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1179,7 +1179,7 @@ network-management mechanisms where applicable.<a href="#section-abstract-3" cla
 <a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
         </h2>
 <p id="section-boilerplate.2-1">
-            Copyright (c) 2026 IETF Trust and the persons identified as the
+            Copyright (c) 2027 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.2-2">
             This document is subject to BCP 78 and the IETF Trust's Legal
@@ -1238,7 +1238,7 @@ network-management mechanisms where applicable.<a href="#section-abstract-3" cla
                     <p id="section-toc.1-1.3.2.2.2.3.1"><a href="#section-3.2.3" class="auto internal xref">3.2.3</a>.  <a href="#name-gap-in-agent-drift-analysis" class="internal xref">Gap in Agent Drift Analysis</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.4">
-                    <p id="section-toc.1-1.3.2.2.2.4.1"><a href="#section-3.2.4" class="auto internal xref">3.2.4</a>.  <a href="#name-gap-in-quality-gates" class="internal xref">Gap in Quality gates</a></p>
+                    <p id="section-toc.1-1.3.2.2.2.4.1"><a href="#section-3.2.4" class="auto internal xref">3.2.4</a>.  <a href="#name-gap-in-quality-gates" class="internal xref">Gap in Quality Gates</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.5">
                     <p id="section-toc.1-1.3.2.2.2.5.1"><a href="#section-3.2.5" class="auto internal xref">3.2.5</a>.  <a href="#name-summary-of-existing-mechanism" class="internal xref">Summary of Existing Mechanisms and Remaining ICON Supervisory Gaps</a></p>
@@ -1437,8 +1437,8 @@ autonomous networks.<a href="#section-3-2" class="pilcrow">¶</a></p>
           <h4 id="name-gap-in-opentelemetry-for-ag">
 <a href="#section-3.1.1" class="section-number selfRef">3.1.1. </a><a href="#name-gap-in-opentelemetry-for-ag" class="section-name selfRef">Gap in OpenTelemetry for Agent Observability</a>
           </h4>
-<p id="section-3.1.1-1">OpenTelemetry provides vendor-neutral mechanisms for collecting, correlating, and exporting telemetry data—including traces,
-metrics, and logs—across distributed components. Within this framework, the OpenTelemetry GenAI semantic conventions define
+<p id="section-3.1.1-1">OpenTelemetry provides vendor-neutral mechanisms for collecting, correlating, and exporting telemetry data-including traces,
+metrics, and logs-across distributed components. Within this framework, the OpenTelemetry GenAI semantic conventions define
 baseline attributes for capturing LLM calls, prompts, token usage, and basic tool invocations.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1.1-2">For Network Operations Agents, OpenTelemetry provides a foundational transport and instrumentation layer for capturing runtime
 execution. However, several aspects remain insufficient to support the supervision of network operations:<a href="#section-3.1.1-2" class="pilcrow">¶</a></p>
@@ -1651,7 +1651,7 @@ work should focus on the network context, supervisory events, and enforcement in
           <h4 id="name-gap-in-in-band-guardrail-se">
 <a href="#section-3.2.2" class="section-number selfRef">3.2.2. </a><a href="#name-gap-in-in-band-guardrail-se" class="section-name selfRef">Gap in In-Band Guardrail Servers (Agent Control)</a>
           </h4>
-<p id="section-3.2.2-1">In-band guardrail servers—such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
+<p id="section-3.2.2-1">In-band guardrail servers-such as Agent Control - centralize policy management while enforcing checks inside the agent's execution flow.
 By wrapping model invocations or tool calls through an SDK decorator, these systems intercept inputs and outputs in line, evaluate them
 against pluggable rule evaluators (for example, prompt-injection detection, personally identifiable information (PII) filtering, or
 schema validation), and log evaluation decisions on the server.<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
@@ -1660,7 +1660,7 @@ tool call executes. However, several gaps remain when relying on in-band guardra
 <ul class="normal">
 <li class="normal" id="section-3.2.2-3.1">
               <p id="section-3.2.2-3.1.1">No Out-of-Band Preemption: Because enforcement relies on SDK decorators executing synchronously inside the agent's own call path, an
-external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent—nor can it
+external Supervisory System cannot preempt, pause, or terminate an unresponsive, deadlocked, or non-cooperative agent-nor can it
 enforce boundaries on unwrapped execution paths.<a href="#section-3.2.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.2.2-3.2">
@@ -1711,8 +1711,8 @@ network operational impact therefore needs to be explicitly modeled.<a href="#se
             <li class="normal" id="section-3.2.3-3.2">
               <p id="section-3.2.3-3.2.1">Absence of Supervisory Escalation and Intervention Linkage: Identifying behavioral drift does not by itself define how the Supervisory
 System should respond. Further clarification is needed on how detected deviations are signaled to the Supervisory System and bound to
-the relevant agent activities and operational context so that timely control or runtime intervention—rather than solely offline
-retraining or prompt tuning—can be triggered.<a href="#section-3.2.3-3.2.1" class="pilcrow">¶</a></p>
+the relevant agent activities and operational context so that timely control or runtime intervention-rather than solely offline
+retraining or prompt tuning-can be triggered.<a href="#section-3.2.3-3.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.2.3-3.3">
               <p id="section-3.2.3-3.3.1">Unstandardized Drift Observability Semantics: The specific observability information required to support drift supervision needs to
@@ -1728,7 +1728,7 @@ and subsequent supervisory actions.<a href="#section-3.2.3-4" class="pilcrow">¶
 <div id="gap-in-quality-gates">
 <section id="section-3.2.4">
           <h4 id="name-gap-in-quality-gates">
-<a href="#section-3.2.4" class="section-number selfRef">3.2.4. </a><a href="#name-gap-in-quality-gates" class="section-name selfRef">Gap in Quality gates</a>
+<a href="#section-3.2.4" class="section-number selfRef">3.2.4. </a><a href="#name-gap-in-quality-gates" class="section-name selfRef">Gap in Quality Gates</a>
           </h4>
 <p id="section-3.2.4-1">Quality Gates, adapted from CI/CD practices in DevOps, are stage-transition checkpoints that define pre-conditions, risk checks,
 approval points, and exit criteria to evaluate whether an agent's accumulated work product meets defined standards before permitting
@@ -1831,8 +1831,8 @@ runtime-isolation, and policy-decision layers. In current deployments, these mec
 least-privilege workload identities and short-lived credentials (such as WIMSE <span>[<a href="#I-D.ietf-wimse-arch" class="cite xref">I-D.ietf-wimse-arch</a>]</span>, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>
 scopes, and narrow-scope JWTs), and external Policy Decision Points (PDPs) that dynamically adjust permissions based on real-time
 behavioral trust scores. Rather than embedding custom access control inside the agent framework, emerging architectures decouple
-policy evaluation into an external authorization layer that returns explicit outcomes—including allow, deny, or deferral ("held
-for human decision") for high-impact actions—enabling a supervision plane to pause execution for human-in-the-loop approval and
+policy evaluation into an external authorization layer that returns explicit outcomes-including allow, deny, or deferral ("held
+for human decision") for high-impact actions-enabling a supervision plane to pause execution for human-in-the-loop approval and
 record the end-to-end approval chain.<a href="#section-3.3.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.3.1-2">For Network Operations Agents, identity and authorization information is essential to determining whether an agent is permitted
 to perform a particular network operation. However, existing identity and access management approaches do not necessarily define
@@ -1847,7 +1847,7 @@ involved.<a href="#section-3.3.1-3.1.1" class="pilcrow">¶</a></p>
             <li class="normal" id="section-3.3.1-3.2">
               <p id="section-3.3.1-3.2.1">Incomplete Authorization Context and Granular Decision Traceability: Existing identity and policy systems typically treat access
 decisions as binary verdicts (permit or deny) at the point of execution, without natively conveying intermediate states -
-such as holding a high-risk network operation pending explicit human-in-the-loop approval—or preserving the ordered record of
+such as holding a high-risk network operation pending explicit human-in-the-loop approval-or preserving the ordered record of
 individual policy checks evaluated (including whether each check was attempted, its result, and any human approval outcome)
 so the Supervisory System can trace a network change back to its exact authorization chain.<a href="#section-3.3.1-3.2.1" class="pilcrow">¶</a></p>
 </li>
@@ -1876,7 +1876,7 @@ where applicable.<a href="#section-3.3.1-4" class="pilcrow">¶</a></p>
 <p id="section-3.3.2-1">Operational and safety policies can be authored in declarative policy languages such as Rego (evaluated by Open Policy Agent, OPA) or
 Cedar <span>[<a href="#CEDAR" class="cite xref">CEDAR</a>]</span>. Within the ICON architecture, the Policy Control Component is policy-language agnostic and does not mandate a specific evaluation
 engine. Instead, engines such as Cedar and OPA <span>[<a href="#OPA-REGO" class="cite xref">OPA-REGO</a>]</span> act as pluggable, external Policy Decision Points (PDPs) that fulfill discrete
-policy-evaluation functions consumed by ICON's supervisory and enforcement planes—including pre-action authorization checks, deterministic
+policy-evaluation functions consumed by ICON's supervisory and enforcement planes-including pre-action authorization checks, deterministic
 guardrail validation, least-privilege access evaluation, rule precedence resolution, and structured decision logging.<a href="#section-3.3.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.3.2-2">For Network Operations Agents, external PDPs provide a mature foundation for evaluating individual policy rules. However, several gaps
 remain when relying on them for continuous network operational supervision:<a href="#section-3.3.2-2" class="pilcrow">¶</a></p>
@@ -1894,8 +1894,8 @@ blast radius across a sequence of individually permitted operations that collect
 </li>
             <li class="normal" id="section-3.3.2-3.3">
               <p id="section-3.3.2-3.3.1">Unstandardized Network Context and Delegated Authority Inputs: Although engines such as Cedar and OPA evaluate Principal, Action,
-Resource, and Context attributes, they do not standardize the input schema for network operational context—such as topology scope,
-blast radius, or multi-hop human-to-agent delegation chains—required for consistent policy evaluation across heterogeneous
+Resource, and Context attributes, they do not standardize the input schema for network operational context-such as topology scope,
+blast radius, or multi-hop human-to-agent delegation chains-required for consistent policy evaluation across heterogeneous
 implementations.<a href="#section-3.3.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.3.2-3.4">
@@ -1949,8 +1949,8 @@ intervention receipts distinguishing request acknowledgment from applied infrast
 </li>
             <li class="normal" id="section-3.3.3-3.4">
               <p id="section-3.3.3-3.4.1">Missing Network Risk Context: A2H defines generic payload schemas for human prompts and consent verification, without
-standardizing the network-specific risk context—such as target devices, configuration diffs, topology blast radius, or
-rollback readiness—required for an operator or Supervisory System to make informed approval decisions during live network
+standardizing the network-specific risk context-such as target devices, configuration diffs, topology blast radius, or
+rollback readiness-required for an operator or Supervisory System to make informed approval decisions during live network
 operations.<a href="#section-3.3.3-3.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
@@ -2011,7 +2011,7 @@ focus on the supervisory control, out-of-band enforcement, and outcome-verificat
           <h4 id="name-gap-in-sandbox-runtime-enfo">
 <a href="#section-3.4.1" class="section-number selfRef">3.4.1. </a><a href="#name-gap-in-sandbox-runtime-enfo" class="section-name selfRef">Gap in Sandbox Runtime Enforcement (NVIDIA OpenShell)</a>
           </h4>
-<p id="section-3.4.1-1">Sandbox runtime environments—such as NVIDIA OpenShell <span>[<a href="#NVIDIA-OPENSHELL" class="cite xref">NVIDIA-OPENSHELL</a>]</span> - operate as OS- and network-level Policy Enforcement Points (PEPs) for
+<p id="section-3.4.1-1">Sandbox runtime environments-such as NVIDIA OpenShell <span>[<a href="#NVIDIA-OPENSHELL" class="cite xref">NVIDIA-OPENSHELL</a>]</span> - operate as OS- and network-level Policy Enforcement Points (PEPs) for
 individual agent workloads within an enforcement plane. By isolating the agent inside a network-severed sandbox and enforcing
 Linux Landlock filesystem rules, seccomp syscall filters, and L7 HTTP proxy rules outside the agent's process space, sandbox
 runtimes provide non-bypassable containment and emit host- and proxy-level boundary telemetry (process executions, filesystem
@@ -2031,7 +2031,7 @@ spanning heterogeneous network domains.<a href="#section-3.4.1-3.2.1" class="pil
 </li>
             <li class="normal" id="section-3.4.1-3.3">
               <p id="section-3.4.1-3.3.1">No Standardized Intervention Receipts: While a sandbox supervisor can halt a local container or block proxy egress, it does not
-expose an interoperable supervisory control interface with domain-agnostic intervention states—distinguishing request acknowledgment
+expose an interoperable supervisory control interface with domain-agnostic intervention states-distinguishing request acknowledgment
 from applied effect, partial execution, or the need for transactional network rollback.<a href="#section-3.4.1-3.3.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.4.1-3.4">
@@ -2051,7 +2051,7 @@ supervisory semantics, control interfaces, and audit correlations around them.<a
           <h4 id="name-gap-in-self-managed-agent-h">
 <a href="#section-3.4.2" class="section-number selfRef">3.4.2. </a><a href="#name-gap-in-self-managed-agent-h" class="section-name selfRef">Gap in Self-Managed Agent Harnesses (Freehand)</a>
           </h4>
-<p id="section-3.4.2-1">Self-managed agent harness designs—such as Freehand <span>[<a href="#Freehand" class="cite xref">Freehand</a>]</span>—grant capable autonomous agents direct control over their own shell
+<p id="section-3.4.2-1">Self-managed agent harness designs-such as Freehand <span>[<a href="#Freehand" class="cite xref">Freehand</a>]</span>-grant capable autonomous agents direct control over their own shell
 environment, persistent memory, and execution transcript rather than confining them to static, pre-programmed orchestration graphs.
 While this autonomy improves adaptability in complex operational tasks, it introduces critical governance gaps when applied to
 Network Operations Agents:<a href="#section-3.4.2-1" class="pilcrow">¶</a></p>
@@ -2120,7 +2120,7 @@ on network state.<a href="#section-3.4.3-3.3.1" class="pilcrow">¶</a></p>
               <p id="section-3.4.3-3.4.1">Asynchronous Feedback and Multi-Component Enforcement Guarantees: Feedback on intervention execution needs to accommodate
 asynchronous, bounded-latency operation rather than assuming synchronous real-time control. The Supervisory System must be
 able to distinguish acknowledging receipt of an intervention request from confirming whether and how it took effect given
-the agent's current execution context—including completed, partial, failed, superseded, or unknown outcomes. Furthermore,
+the agent's current execution context-including completed, partial, failed, superseded, or unknown outcomes. Furthermore,
 because an agent's workflow may span heterogeneous execution components (such as orchestration frameworks, sandboxes, tool
 interfaces, and delegated sub-agents) with different lifecycles, intervention feedback must clarify the target, execution
 scope, and enforcement guarantees established by the response so the supervisor knows whether downstream operations remain
