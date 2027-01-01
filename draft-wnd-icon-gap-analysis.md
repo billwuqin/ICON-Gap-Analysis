@@ -713,73 +713,105 @@ Consistent with the scope of ICON, standardization efforts should reuse existing
 
 ## Observability for Network Operations Agents
 
-ICON should clarify the observability information required by a Supervisory System to understand the runtime behavior of Network Operations Agents.
+ICON should clarify the network-specific observability information and correlation bindings required by a Supervisory System to
+evaluate runtime agent behavior without exposing proprietary model weights or full internal reasoning traces.
 
-Existing observability mechanisms, including OpenTelemetry, should be considered for reuse. On this basis, ICON should identify the information that is relevant to network operations and clarify how such information can be provided to the Supervisory System.
+Building on OpenTelemetry and AAIF trace schemas, ICON should standardize:
 
-The information to be considered may include:
+- Agent status: Runtime lifecycle state of the Network Operations Agent instance, active sub-agent delegations, and boundary
+  health across orchestrators, sandboxes, and mediating gateways.
 
-- Agent status: Information about the current operational status of the Network Operations Agent.
-- Operational context: Contextual information relevant to the agent's current network operations, including the operational objective and relevant network context.
-- Operation events: Information about operations initiated by the agent, including operation types, targets, and related events.
-- Execution progress: Information about the progress and status of operations being performed.
-- Anomaly information: Information about abnormal behavior, unexpected deviations, or potential risks identified during agent operation.
-- Operation results: Information about the results of operations performed by the agent.
+- Operational context: Network-specific context accompanying agent activity, including operational intent, target network devices
+  or services, topology scope, estimated blast radius, and provenance of externalized shared memory reads or writes.
 
-ICON should also clarify the association and correlation requirements for such information, so that the Supervisory System can understand the relationship between agent status, operational context, operation events, anomalies, and operation results.
+- Operation events: Independent, out-of-band boundary capture of invoked management or control operations—including operation type,
+  parameter bindings, configuration diffs, and authorization chain—so self-managed agent harnesses cannot suppress records via
+  transcript compaction.
 
-The objective is to enable the Supervisory System to obtain sufficient and relevant information to understand agent behavior and support subsequent control and intervention, without requiring the exposure of the agent's complete internal reasoning process.
+- Execution progress: Granular lifecycle state of multi-step workflows and in-flight network changes, paired with authoritative
+  time-domain alignment and telemetry loss or backpressure indicators.
+
+- Anomaly information: Standardized telemetry attributes for Agent Drift (across goal, context, reasoning, and collaboration dimensions)
+  and policy near-misses, including severity, confidence, and affected network resources.
+
+- Operation results: Infrastructure-level outcomes distinguishing API/tool invocation success from pre- and post-change network state,
+  service-level convergence, and partial device failures.
+
+ICON should also mandate uniform correlation identifiers linking agent identity, delegation chains, trajectory steps, configuration diffs,
+and network alarms so the Supervisory System can trace forward from agent intent to network impact and backward from infrastructure faults
+to responsible actions.
 
 ## Control for Network Operations Agents
 
-ICON should clarify how the behavior of Network Operations Agents can be constrained within defined operation permissions and behavior boundaries.
+ICON should clarify how a Supervisory System constrains Network Operations Agents within network-aware permissions and behavioral boundaries
+across both pre-action gates and continuous multi-step execution. Reusing external Policy Decision Points (PDPs), sandboxes, and IAM
+protocols, ICON should standardize:
 
-The control requirements should consider the characteristics of network operations, including the operation type, target, and potential impact. The Supervisory System should be able to apply predefined control policies and ensure that operations initiated by an agent are handled according to the applicable constraints.
+- Definition of operation permissions and behavior boundaries: Domain-specific policy context schemas conveying target topology, blast radius,
+  rate/concurrency limits, temporal validity, and multi-hop human-to-agent delegation scopes so policy checks evaluate network impact rather
+  than raw payload syntax alone.
 
-The control considerations may include:
+- Application of control policies: Out-of-band enforcement semantics at mediating gateways and sandboxes—supporting not only allow and deny
+  verdicts, but also asynchronous deferral holds for human-in-the-loop approval (e.g., via A2H) and continuous trajectory evaluation across
+  sequences of individually permitted steps.
 
-- Definition of operation permissions and behavior boundaries: Clarify the permitted operation types, applicable targets, and relevant constraints for a Network Operations Agent.
-- Application of control policies: Clarify how control policies are applied to operations initiated by the agent, including how operations that do not comply with the applicable constraints are handled.
-- Feedback on control outcomes: Clarify how the outcomes of control checks are reported to the Supervisory System, including whether an operation is allowed, rejected, or otherwise handled.
-- Association with operational context: Clarify how control information is associated with the relevant agent, operation, and network context.
+- Feedback on control outcomes: Vendor-neutral decision records reporting whether each policy check and human approval step was evaluated,
+  permitted, rejected, or held, along with ordered rule provenance.
 
-ICON should focus on the control requirements and interaction semantics applicable to Network Operations Agents. Existing guardrail, policy enforcement, and identity and access management mechanisms should be reused where applicable, avoiding the duplication of general-purpose capabilities.
+- Association with operational context: Explicit binding between policy verdicts, dynamic boundary adaptations, active agent instances,
+  and the specific network state or configuration change under evaluation.
+
+ICON should also address precedence and conflict resolution when multiple independent Supervisory Systems evaluate concurrent operations over
+shared network infrastructure.
 
 ## Intervention for Network Operations Agents
 
-ICON should clarify how a Supervisory System can initiate intervention when a Network Operations Agent exhibits abnormal behavior, deviates from expected behavior, or presents a potential risk.
+ICON should clarify how a Supervisory System initiates and verifies runtime intervention when a Network Operations Agent exhibits behavioral
+drift, violates trajectory invariants, or threatens network stability.
 
-Intervention is distinct from control. Control establishes and applies operation permissions and behavior boundaries, while intervention provides a means to respond when abnormal behavior, deviations, or risks are identified during agent operation.
+Distinct from preventive control, runtime intervention governs active, mid-workflow remediation across heterogeneous execution components:
 
-The intervention considerations may include:
+- Intervention conditions: Standardized triggers linking detected Agent Drift, cumulative blast-radius breaches, degraded network state,
+  or operator escalation to timely supervisory preemption.
 
-- Intervention conditions: Clarify the conditions under which intervention may be initiated, including abnormal behavior, unexpected deviations, and potential risks.
-- Intervention operations: Clarify the types of intervention that may be required, such as suspending or stopping agent operations, or initiating an appropriate recovery action where necessary.
-- Intervention instructions: Clarify the information and semantics required for intervention instructions issued by the Supervisory System.
-- Intervention execution: Clarify how the Network Operations Agent or relevant execution mechanisms receive and process intervention instructions.
-- Intervention feedback: Clarify how the result of an intervention is reported to the Supervisory System, including whether the instruction was received and executed and what the resulting operational status is.
+- Intervention operations: Graded, domain-agnostic supervisory primitives beyond brute-force process termination—including workflow pause,
+  step-level cancellation, dynamic scope narrowing, context or intent refinement, and graceful termination—paired with domain-specific
+  actuation payloads.
 
-For intervention operations that require network recovery capabilities, the coordination with the relevant network management or control mechanisms may also need to be considered.
+- Intervention instructions: Unambiguous instruction semantics identifying target agent instances, enforcement boundaries (orchestrator,
+  sandbox, or tool gateway), scope of preemption, and validity constraints.
 
-ICON should focus on the interaction requirements and feedback mechanisms needed to support intervention in network operations scenarios, while reusing existing intervention capabilities where applicable.
+- Intervention execution: Out-of-band delivery and processing rules ensuring non-cooperative, deadlocked, or self-managed agent harnesses
+  cannot ignore or bypass supervisory holds.
+
+- Intervention feedback: A receipt-vs-effect state machine distinguishing command acknowledgment (receipt) from applied enforcement
+  outcome (effect), explicitly reporting completed, partial, failed, superseded, or unknown states for in-flight network operations.
+
+Where intervention halts partially applied network changes, ICON should specify how intervention receipts expose rollback readiness and
+remaining state to coordinate compensating recovery through existing network management or control planes.
 
 ## Interaction and Coordination Between the Supervisory System and Agents
 
-ICON should clarify the interaction and coordination between the Supervisory System and Network Operations Agents to support observability, control, and intervention.
+ICON should clarify the bidirectional interaction patterns, roles, and guarantees across the Agent Supervisory Plane and Agent Enforcement
+Plane to coordinate observability, control, and intervention.
 
-The Supervisory System is responsible for obtaining and processing observability information, applying control policies, and initiating intervention when necessary. A Network Operations Agent provides relevant runtime information, performs operations within the applicable boundaries, and responds to control and intervention instructions.
+- Observability information reporting: Out-of-band telemetry export from enforcement boundaries and agent runtimes to the Supervisory System,
+  including resilience mechanisms for buffering, ordering, and gap detection under backpressure.
 
-The interaction and coordination considerations may include:
+- Control interaction: Decoupled policy-evaluation and dynamic boundary-update exchanges allowing the Supervisory System to push updated
+  constraints, revocation signals, or human approval outcomes to enforcement points mid-workflow.
 
-- Observability information reporting: Clarify how the Network Operations Agent provides runtime status, operational context, operation events, anomaly information, and operation results to the Supervisory System.
-- Control interaction: Clarify how the Supervisory System communicates control policies or control-related instructions and how the agent or relevant execution mechanism reports the outcomes.
-- Intervention interaction: Clarify how the Supervisory System initiates intervention and how the agent or relevant execution mechanism reports instruction receipt, processing status, and intervention results.
-- Information association: Clarify how observability information, control interactions, intervention instructions, and operation results are associated with the relevant agent and operation.
-- Feedback and status updates: Clarify how the Network Operations Agent provides feedback so that the Supervisory System can understand the outcome of control and intervention actions.
+- Intervention interaction: Asynchronous, bounded-latency control channels enabling the Supervisory System to preempt active workflows and
+  track multi-component enforcement receipts without relying on synchronous in-process callbacks.
 
-The interaction mechanism should define the responsibilities of the Supervisory System and the Network Operations Agent, the interaction directions, and the semantics of relevant information and instructions.
+- Information association: Shared, immutable correlation identifiers binding observability events, policy verdicts, human consent records,
+  intervention instructions, and network state outcomes into a single verifiable lifecycle graph.
 
-Through these considerations, ICON can provide a basis for coordinated observability, control, and intervention between the Supervisory System and Network Operations Agents.
+- Feedback and status updates: Structured state-transition reporting so the Supervisory System maintains accurate awareness of both agent
+  execution state and underlying network convergence across federated or multi-supervisor domains.
+
+Through these considerations, ICON provides an interoperable supervisory foundation that pairs existing agent ecosystems with deterministic
+network governance.
 
 # Security Considerations
 
