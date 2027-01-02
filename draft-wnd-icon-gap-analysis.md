@@ -47,6 +47,10 @@ informative:
     title: "OpenTelemetry"
     target: "https://opentelemetry.io/"
 
+  OTelGenAI:
+    title: "OpenTelemetry Semantic Conventions for Generative AI"
+    target: "https://github.com/open-telemetry/semantic-conventions-genai"
+
   AAIF-O-T:
     title: "Observability & Traceability Working Group Charter"
     target: "https://github.com/aaif/wg-observability-and-traceability/blob/main/charter/CHARTER.md"
@@ -206,8 +210,11 @@ autonomous networks.
 ### Gap in OpenTelemetry for Agent Observability
 
 OpenTelemetry provides vendor-neutral mechanisms for collecting, correlating, and exporting telemetry data-including traces,
-metrics, and logs-across distributed components. Within this framework, the OpenTelemetry GenAI semantic conventions define
-baseline attributes for capturing LLM calls, prompts, token usage, and basic tool invocations.
+metrics, and logs-across distributed components. Within this framework, the OpenTelemetry GenAI semantic conventions {{OTelGenAI}}
+define common names and structure for the spans, metrics, and events that describe model, agent, and tool operations. They cover
+model calls, token usage, agent invocation, planning, transfers between agents, tool execution, retrieval, memory, and evaluation
+results, as well as calls over MCP and A2A. Prompts, model outputs, and tool arguments and results are captured only when a user
+opts in. These conventions currently have Development status and can change.
 
 For Network Operations Agents, OpenTelemetry provides a foundational transport and instrumentation layer for capturing runtime
 execution. However, several aspects remain insufficient to support the supervision of network operations:
@@ -305,7 +312,7 @@ context and results.
 
 | Category & Mechanism (Section) | What It Already Provides (ICON Reuses)  | Remaining Supervisory Gap for Network Operations |
 |---|---|---|
-|OpenTelemetry (OTel) (Sec. 3.1.1)|Vendor-neutral trace/metric/log transport and GenAI baseline attributes (prompts, tokens, tool calls)|Passive collection only; lacks network operational context (target device, topology, operation type) and causal binding between agent actions and network state changes|
+|OpenTelemetry (OTel) (Sec. 3.1.1)|Vendor-neutral trace/metric/log transport and GenAI conventions for model, agent, tool, retrieval, memory, evaluation, MCP, and A2A telemetry|Passive collection only; lacks network operational context (target device, topology, operation type) and causal binding between agent actions and network state changes|
 |AAIF Observability (Sec. 3.1.2)|Standardized agent trace models, session/turn correlation, trajectory contracts, and post-hoc audit schemas|Lacks network blast-radius semantics, pre/post configuration-diff correlation, real-time active supervision signals, and multi-supervisor conflict resolution|
 |AUDIT Architecture (Sec. 3.1.3)|Cryptographic interaction traceability, identity linkage, and multi-hop delegation audit records|Post-hoc traceability only; lacks real-time operational state, runtime policy enforcement, active intervention channels, and network outcome correlation|
 {: #tab-observability-summary title="Summary of Existing Mechanisms, Reused Capabilities, and Remaining ICON Gaps"}
